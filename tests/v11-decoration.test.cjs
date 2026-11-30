@@ -88,3 +88,16 @@ test('图片大图预览使用当前输入地址并保留未应用表单内容',
  const {A,go,scope}=setup();go('A10');const c=select(A,'banner'),probe=probeForm(scope,go('A10'));probe.set({'slideImage-0':'assets/new-preview.jpg','slideTitle-0':'预览前正在编辑'});let body='';A.modal=(title,html)=>{body=html;};
  A.actions['v11-image-preview']({src:c.slides[0].image,index:0});assert.ok(probe.reads>0);assert.match(body,/src="assets\/new-preview.jpg"/);assert.equal(c.slides[0].title,'预览前正在编辑');
 });
+
+test('装修画布不叠加组件名称，正式标题和组件编辑操作保留',()=>{
+ const {A,go}=setup();
+ for(const route of ['A10','A32','M12']){
+  go(route);const first=A.v11Decoration.draft(route==='A10'?'home':'services').components[0];A.actions['v07-decor-select']({id:first.id});
+  let h=go(route);assert.doesNotMatch(h,/class="studio-block-label"/,route);
+  assert.match(h,/class="studio-block /);assert.match(h,/data-action="v07-decor-select"/);
+  assert.match(h,/class="studio-config"/);assert.match(h,/data-form="v11-decor-content"/);
+ }
+ go('A10');const c=select(A,'today'),h=go('A10');
+ assert.match(h,/<h3>今日可约<\/h3>/);assert.match(h,/data-action="v07-decor-move"/);assert.match(h,/data-action="v07-decor-delete"/);
+ assert.ok(h.includes('<b>'+c.title+'</b>'),'右侧配置区继续标识当前组件');
+});
