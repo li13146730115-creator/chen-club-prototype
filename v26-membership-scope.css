@@ -1,0 +1,15 @@
+/* 会员权益来源与平台会员卡，局限于后台新增内容。 */
+.v26-policy-note{padding:13px 16px;margin:0 0 18px;border:1px solid #e8dfd4;border-radius:4px;background:#faf7f2;color:#7c6653;font-size:13px;line-height:1.7}
+.v26-source{display:inline-block;border-radius:3px;padding:2px 7px;font-size:12px;line-height:1.7;background:#f1ece5;color:#847765;white-space:nowrap}
+.v26-source.platform{background:#edf3f8;color:#52718a}.v26-source.shop{background:#f5eee4;color:#946c3f}
+.v26-coupon-context{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#8a8075;font-size:13px}
+.v26-card-editor .v20-coupon-choices>label{align-items:center;gap:12px}.v26-card-editor .v20-coupon-choices>label>div{flex:1;min-width:0}
+.v26-gift-field{font-size:12px;color:#80776a;width:90px;flex:0 0 90px}.v26-gift-field input{display:block;width:84px;margin-top:5px;padding:7px 8px;border:1px solid #ddd5cb;border-radius:4px;background:#fff}
+.v26-card-editor{max-width:1100px}.v26-readonly{background:white;border:1px solid #ebe5dc;padding:25px;max-width:900px}.v26-readonly>p{margin:20px 0;color:#8d7e6c}
+.v26-member-source{margin-bottom:18px;padding:10px 16px;background:#faf8f4;border:1px solid #ece5da}.v26-member-source small{color:#948a7c;font-size:12px}
+.v26-member-projects{grid-column:1/-1;min-width:0;margin:0;padding:14px 16px;border:1px solid #e5e5e5;border-radius:4px;background:#fafafa;color:#606266}
+.v26-member-projects legend{padding:0 6px;font-size:14px}.v26-member-projects legend small{margin-left:6px;color:#999;font-weight:400}
+.v26-member-projects>div{display:flex;gap:24px;flex-wrap:wrap;padding:5px 0}.v26-member-projects label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}.v26-member-projects input[type=checkbox]{width:16px;height:16px;accent-color:#409eff}.v26-member-projects small{display:block;color:#909399;font-size:12px;line-height:1.7}
+.v26-project-plans{margin-bottom:20px}.v26-project-plans>h4{margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid #ebeef5;font-size:14px;color:#606266}.v26-project-plans .v20-coupon-choices{margin:0}
+.v12-member-editor .v12-member-plans{display:block!important}.v26-project-plans .v20-coupon-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.v26-project-plans .v20-coupon-choices>label{min-width:0;align-items:flex-start}
+.v26-member-projects legend small{display:inline;font-size:12px}
