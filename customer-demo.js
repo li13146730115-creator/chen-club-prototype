@@ -21,8 +21,22 @@
   A.offer=quote;
   function image(s){return 'assets/home-'+(/泳|泡池/.test(s.name)?'pool':/茶|棋牌/.test(s.name)?'tea':/私教/.test(s.kind)?'coach':/SPA|女王/.test(s.name)?'spa':/艺廊|阅读|花植/.test(s.name)?'gallery':'dining')+'.jpg';}
   function sourceProduct(r,p){return {id:'SOURCE-'+r[0],project:p,name:r[2]+' · '+r[3],category:/私教|课/.test(r[3])?'课程价目':/原价|SPA/.test(r[7]+r[2])?'康养价目':/茶室/.test(r[2])?'茶室茶品':'场景价目',price:r[5]===null?(r[6]===null?'待确认':r[6]+'元起'):(r[5]+' '+r[7]),amount:r[5]===null?null:r[5]*100,member:r[4]+'；'+(r[10]||''),stock:'排期／库存待维护',image:/SPA/.test(r[2])?'assets/home-spa.jpg':/茶/.test(r[2])?'assets/home-tea.jpg':'assets/home-dining.jpg',status:'已上架',sourcePrice:r[0],source:r[11],unit:r[7],duration:r[8],detail:r[10],priceConfirmed:r[5]!==null&&!/原价|起|未写|附加/.test(r[7])};}
+  // 演示样单随日期顺延；只移动仍与系统初始排期一致且未经操作的待履约样单。
+  function refreshSchedule(s){
+    var today=dateAt(0),addDays=function(day,n){var d=new Date(day+'T12:00:00Z');if(!Number.isFinite(d.getTime()))return '';d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+    (s.orders||[]).forEach(function(o){
+      var match=/^CUSTOMER-((?:BJX|ZJX)\d+)-([04])$/.exec(o.id),svc=match&&A.services.find(function(x){return x.id===match[1]&&x.project===o.project;});
+      if(!svc||!o.customerDemo||!o.demoSchedule||o.status!=='待履约'||!o.paid||o.children||o.cardOrder||o.orderScene||o.paymentGroup||o.verifiedAt||o.refunded||o.refundPending)return;
+      if((s.logs||[]).some(function(log){return !log.customerDemo&&String(log.detail||'').includes(o.id);}))return;
+      var index=Number(match[2]),baseline=o.demoScheduleBaseline||{date:addDays(String(o.created||'').slice(0,10),index+3),time:['09:00','11:00','14:00','16:00','18:00'][index],resource:svc.id+'-1'};
+      if(o.date!==baseline.date||o.time!==baseline.time||o.resource!==baseline.resource)return;
+      if(o.date<today)o.date=dateAt(index+1);
+      o.demoScheduleBaseline={date:o.date,time:o.time,resource:o.resource};
+    });
+    return s;
+  }
   function migrate(s){
-    if(s.customerDemoVersion===VERSION)return s;
+    if(s.customerDemoVersion===VERSION)return refreshSchedule(s);
     var V=s.v02||(s.v02={});V.v03=V.v03||{};V.v03.merchantProducts=V.v03.merchantProducts||{};
     // 只替换系统产生的旧样例，不改用户手工创建的交易与配置。
     var oldOrder=function(o){return /^DEMO-(V02|BJ|ZJ)-/.test(o.id)||o.customerDemo===true;};
@@ -101,7 +115,7 @@
     s.profile=s.profile||{name:'林女士',nickname:'林女士',phone:'138****0001',avatar:'林'};
     s.projectAccess=s.projectAccess||{bj:true,zx:true,zj:true};s.addresses=s.addresses||[];s.grantKeys=s.grantKeys||[];
     V.seededOrders=true;V.proxy=V.proxy||{};V.grant=V.grant||{};s.customerDemoVersion=VERSION;
-    return s;
+    return refreshSchedule(s);
   }
   A.customerDemo={migrate:migrate,quote:quote,version:VERSION,sourceProduct:sourceProduct};
   migrate(A.S);var originalSeed=C.seed;C.seed=function(){return migrate(originalSeed());};A.save();

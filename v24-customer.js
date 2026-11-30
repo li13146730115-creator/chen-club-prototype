@@ -7,10 +7,27 @@ function customerName(phone,id){const base='顾客'+phone.slice(-4);let name=bas
 function restoreCustomer(m){A.S.guest=false;A.S.identity=m.identity;A.S.memberRole='visitor';Object.assign(A.S.profile,{nickname:m.name,phone:m.phone,avatar:m.avatar||''});}
 function clearIntent(){B.v24LoginIntent=null;B.v16LoginReturn=null;}
 function enterProject(){const m=session();if(m&&!B.v24CustomerSession.loggedOut)restoreCustomer(m);else{A.S.guest=true;A.S.identity='na';A.S.memberRole='visitor';Object.assign(A.S.profile,{nickname:'游客',phone:'',avatar:''});}}
+function leaveProject(){
+ if(!inProject()){
+  B.v24Profiles??={};B.v24Profiles[shop()]=copy(A.S.profile);
+  B.v24ProjectSessions??={};B.v24ProjectSessions[shop()]={profile:copy(A.S.profile),guest:A.S.guest,identity:A.S.identity,memberRole:A.S.memberRole};
+ }
+ clearIntent();B.checkout=null;B.specDraft=null;B.walletUse=null;
+}
+function restoreProject(){
+ if(inProject())return enterProject();
+ const saved=B.v24ProjectSessions?.[shop()],cached=saved?.profile||B.v24Profiles?.[shop()],m=M.members().find(m=>m.name===cached?.nickname)||M.members()[0];
+ if(saved){A.S.guest=saved.guest;A.S.identity=saved.identity;A.S.memberRole=saved.memberRole;}
+ else{A.S.guest=false;A.S.identity=m?.identity||'ma';A.S.memberRole=({bj:'owner',zx:'family'}[shop()])||m?.memberRole;}
+ if(cached)Object.assign(A.S.profile,cached);else if(m)Object.assign(A.S.profile,{nickname:m.name,phone:m.phone,avatar:m.avatar||''});
+}
+A.projectContext={leave:leaveProject,enter:restoreProject};
 const projectSelect=A.actions['project-select'];
-A.actions['project-select']=d=>{if(!A.projects[d.id])return projectSelect(d);B.v24Profiles??={};if(!inProject())B.v24Profiles[shop()]=copy(A.S.profile);clearIntent();B.checkout=null;B.specDraft=null;B.walletUse=null;projectSelect(d);if(inProject())enterProject();else{const cached=B.v24Profiles[shop()],m=M.members()[0];if(cached)Object.assign(A.S.profile,cached);else if(m)Object.assign(A.S.profile,{nickname:m.name,phone:m.phone,avatar:m.avatar||''});}A.save();A.render();};
+A.actions['project-select']=d=>{if(!A.projects[d.id])return projectSelect(d);leaveProject();projectSelect(d);restoreProject();A.save();A.render();};
 A.switchOwnerProject=id=>A.actions['project-select']({id});
 if(inProject()&&!B.v24Initialized)enterProject();B.v24Initialized=true;
+// 修复旧版后台切换只改变项目、遗留中建游客资料的缓存，主动退出账号不受影响。
+if(!B.v24ProjectContextVersion){if(!inProject()&&A.S.guest&&A.S.profile.nickname==='游客'&&!A.S.profile.phone&&B.v24Profiles?.[shop()]?.nickname!=='游客'&&B.v24Profiles?.[shop()]?.phone)restoreProject();B.v24ProjectContextVersion=1;}
 const me=A.v08.me;A.v08.me=()=>guest()?null:inProject()&&session()&&!B.v24CustomerSession.loggedOut?session():me();
 const ownerScope=()=>inProject()&&A.route.startsWith('U')&&(guest()||A.v08.me()?.v24Customer);
 const currentOrders=A.currentOrders;A.currentOrders=(...args)=>{const rows=currentOrders(...args);return ownerScope()?rows.filter(o=>!A.S.guest&&o.memberId===A.v08.me()?.id):rows;};

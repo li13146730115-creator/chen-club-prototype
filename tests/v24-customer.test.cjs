@@ -100,3 +100,29 @@ test('中建新顾客无法通过退款表单提交其他会员的订单',()=>{
  assert.throws(()=>A.forms['review-refund']({id:other.id,amount:'28',reason:'测试',line:''}),/当前账号|不属于/);
  assert.equal(JSON.stringify(other),before);
 });
+
+test('后台会所切换从中建返回北京时恢复会员状态及近期预约',()=>{
+ const{A,go,nodes}=load();go('U01');const original=JSON.stringify(A.S.profile);
+ nodes.project.onchange({target:{value:'zj'}});assert.equal(A.S.guest,true);
+ go('A10');nodes.project.onchange({target:{value:'bj'}});
+ assert.equal(A.S.project,'bj');assert.equal(A.S.guest,false);
+ assert.equal(JSON.stringify(A.S.profile),original);assert.equal(A.S.identity,'ma');
+ for(const route of ['U01','U05'])assert.match(go(route),/class="v08-recent-date"/);
+});
+
+test('旧缓存中残留的中建游客状态恢复原项目账号，主动退出账号仍保持退出',()=>{
+ const storage={},first=load([],{storage}),A=first.A,profile=JSON.parse(JSON.stringify(A.S.profile));
+ A.v07.B.v24Profiles={bj:profile};delete A.v07.B.v24ProjectContextVersion;
+ A.S.guest=true;A.S.identity='na';A.S.memberRole='visitor';Object.assign(A.S.profile,{nickname:'游客',phone:'',avatar:''});A.save();
+ const second=load([],{storage});assert.equal(second.A.S.guest,false);assert.equal(second.A.S.profile.nickname,profile.nickname);
+ assert.match(second.go('U01'),/class="v08-recent-date"/);
+ second.A.actions.logout();const third=load([],{storage});assert.equal(third.A.S.guest,true);assert.match(third.go('U01'),/暂无近期预约/);
+});
+
+test('切换项目保留各项目主动退出的状态，中建游客不会继承会员预约',()=>{
+ const{A,go,nodes}=load();go('U01');A.actions.logout();
+ A.actions['project-select']({id:'zx'});assert.equal(A.S.guest,false);
+ A.actions['project-select']({id:'bj'});assert.equal(A.S.guest,true);
+ go('A10');nodes.project.onchange({target:{value:'zj'}});assert.equal(A.S.guest,true);
+ for(const route of ['U01','U05'])assert.doesNotMatch(go(route),/class="v08-recent-date"/);
+});
