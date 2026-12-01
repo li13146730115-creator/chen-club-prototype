@@ -5,9 +5,9 @@ test('AI 文字轮廓仅保留宸CLUB六个字形路径，不含左侧图标与�
  const file=path.join(base,'assets/brand-reference/chen-wordmark.svg');assert.ok(fs.existsSync(file),'缺少AI字形资源');const svg=fs.readFileSync(file,'utf8');
  assert.equal((svg.match(/<path\b/g)||[]).length,6);assert.doesNotMatch(svg,/<image\b|<text\b/);assert.match(svg,/<title>宸CLUB<\/title>/);
 });
-test('首页和移动状态栏沿用AI字形并显示宸CLUB，项目名称和业务数据保留',()=>{
+test('首页固定导航沿用AI字形并显示宸CLUB，状态栏展示系统信息，项目及业务数据保留',()=>{
  const{A,go}=setup();const before=JSON.stringify({projects:A.projects,services:A.services,orders:A.S.orders,assets:A.S.assets});
- const h=go('U01');assert.match(h,/<a class="wordmark"[^]*?v20-brand-wordmark/);assert.match(h,/class="device-status"[^]*?aria-label="宸CLUB"/);
+ const h=go('U01');assert.match(h,/<a class="wordmark"[^]*?v20-brand-wordmark/);assert.match(h,/class="v27-miniapp-nav[^]*?<main class="mobile-screen"/);const status=h.match(/<div class="device-status">([\s\S]*?)<\/div>/)[1];assert.match(status,/系统信号与电量/);assert.doesNotMatch(status,/v20-brand-wordmark/);
  assert.doesNotMatch(h,/CHEN CLUB|辰\s*CLUB|宸\s+(?:<span>)?CLUB/i);assert.ok(h.includes('北京宸园'));
  assert.equal(JSON.stringify({projects:A.projects,services:A.services,orders:A.S.orders,assets:A.S.assets}),before);
 });
