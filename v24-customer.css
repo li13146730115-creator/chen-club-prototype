@@ -27,3 +27,36 @@
 .v24-login-product{display:flex;align-items:center;gap:10px;padding:5px 0}.v24-login-product>img{width:48px;height:48px;object-fit:cover;border-radius:5px}.v24-login-product>div{flex:1;min-width:0}.v24-login-product b{font:500 12px/1.6 var(--sans)}.v24-login-product small{display:block;margin-top:4px;font-size:10px;color:#968168}.v24-login-product>span{font:13px var(--brand-number,var(--sans));white-space:nowrap}
 .v24-login-cancel{display:block;width:100%;padding:14px 0;border:0;background:transparent;font:12px var(--sans);color:#91785b;text-align:center;cursor:pointer}.v24-login-note{margin:16px 0 0;font:10px/1.7 var(--sans);text-align:center;color:#a69682}
 .v24-no-membership button:focus-visible,.v24-shop-entry:focus-visible,.v24-shop-product:focus-visible,.v24-login-cancel:focus-visible{outline:2px solid #856850;outline-offset:3px}
+/* 4.41.0 中建项目首次登录：头像入口、品牌登录页与手机号确认。 */
+.v24-profile-login{width:100%;min-height:64px;gap:12px}
+.v24-profile-login>span:nth-child(2){flex:1;min-width:0}
+.v24-profile-login>i{flex:none;margin-left:auto;font-size:18px;opacity:.7}
+.v24-profile-login p{line-height:1.6!important;font-size:11px!important}
+.v24-profile-login:focus-visible{outline:2px solid #e2cba6;outline-offset:6px;border-radius:5px}
+.v24-customer-login{display:flex;min-height:100%;flex-direction:column;background:#fbfaf8}
+.v24-customer-login .v24-login-body{display:flex;flex:1;flex-direction:column;width:100%;max-width:none;padding:0 30px 30px;box-sizing:border-box}
+.v24-login-brand{padding:clamp(76px,17dvh,145px) 0 54px;text-align:center;color:#856850}
+.v24-login-wordmark{display:flex;align-items:center;justify-content:center;min-height:30px}
+.v24-login-wordmark .v20-brand-wordmark{width:142px;height:30px}
+.v24-login-brand h1{margin:30px 0 12px;font:400 25px/1.5 var(--brand-display,var(--serif));color:#493d32}
+.v24-login-brand p{margin:0;color:#9b8b78;font:12px/1.6 var(--brand-ui,var(--sans));letter-spacing:1px}
+.v24-login-actions>p{margin:15px 0 6px;text-align:center;color:#9b8b78;font:11px/1.7 var(--brand-ui,var(--sans))}
+.v24-login-primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 20px;border:0;border-radius:26px;background:#856850;color:#fffaf2;font:15px/1.5 var(--brand-ui,var(--sans));cursor:pointer;touch-action:manipulation}
+.v24-login-primary:active,.v24-phone-confirm:active{background:#71553e}
+.v24-login-primary:focus-visible,.v24-phone-buttons button:focus-visible{outline:2px solid #856850;outline-offset:4px}
+.device:has(.v24-customer-login) #phone-overlay .modal-backdrop{align-items:center;justify-content:center;padding:24px;background:#30271f66}
+.device:has(.v24-customer-login) #phone-overlay .modal{position:relative;width:100%;max-width:320px!important;max-height:calc(100% - 48px);margin:0;border-radius:16px;background:#fffdf9;overflow:auto}
+.device:has(.v24-customer-login) #phone-overlay .modal-head{position:absolute;inset:0 0 auto;justify-content:flex-end;padding:9px;border:0;z-index:1}
+.device:has(.v24-customer-login) #phone-overlay .modal-head h2{display:none}
+.device:has(.v24-customer-login) #phone-overlay .modal-head .close{min-width:36px;min-height:36px;color:#fff8ed}
+.device:has(.v24-customer-login) #phone-overlay .modal-body{padding:0}
+.v24-phone-authorization{text-align:center;color:#4b4036;font-family:var(--brand-ui,var(--sans))}
+.v24-phone-art{display:grid;place-items:center;height:112px;background:radial-gradient(circle at 50% 120%,#cbb28a55 0 34%,transparent 34.5% 50%,#d8c6a522 50.5% 63%,transparent 63.5%),#856850;color:#fff8eb;font-size:36px}
+.v24-phone-authorization h3{margin:23px 12px 14px;font-size:18px;font-weight:500}
+.v24-phone-authorization>p{margin:0 18px;color:#8d8070;font-size:13px;line-height:1.8}
+.v24-phone-authorization>small{display:block;margin:14px 12px 0;color:#a39380;font-size:11px}
+.v24-phone-buttons{display:flex;gap:12px;margin:24px 24px 27px}
+.v24-phone-buttons button{flex:1;min-width:0;min-height:44px;padding:10px;border:0;border-radius:24px;font:14px/1.5 var(--brand-ui,var(--sans));cursor:pointer;touch-action:manipulation}
+.v24-phone-cancel{background:#f1eee8;color:#887b6c}
+.v24-phone-confirm{background:#856850;color:#fffaf2}
+@media(max-width:350px){.v24-customer-login .v24-login-body{padding-right:24px;padding-left:24px}.v24-login-brand h1{font-size:23px}.v24-phone-buttons{margin-right:18px;margin-left:18px}}
