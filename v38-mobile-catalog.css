@@ -1,0 +1,38 @@
+/* 4.40.1 恢复4.39.1商品目录的暖白与棕金样式。 */
+.v38-catalog-shell{display:block;color:#4b4036}
+.v38-catalog-search{display:flex;align-items:center;gap:8px;min-height:42px;margin:0 0 7px;padding:0 8px 0 14px;background:#fffdf9;border:1px solid #e7dfd2;border-radius:28px;box-shadow:0 2px 9px #60482a0a}
+.v38-catalog-search>i{flex:none;color:#a08d72;font-size:17px}
+.v38-catalog-search input[name="q"]{flex:1;min-width:0;height:38px;border:0;outline:0;background:transparent;color:#4b4036;font:13px var(--brand-ui,var(--sans))}
+.v38-catalog-search input[name="q"]::placeholder{color:#a39a8c}
+.v38-catalog-search button{display:grid;place-items:center;flex:none;min-width:40px;min-height:40px;border:0;background:transparent;color:#856850;font:12px var(--brand-ui,var(--sans));cursor:pointer}
+.v38-catalog-search button[hidden]{display:none}
+.v38-catalog-sortbar{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 -18px;padding:0 18px;border-bottom:1px solid #e9e3d9;background:#fffdf9}
+.v38-catalog-sortbar>button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:54px;min-height:40px;padding:0 7px;border:0;border-radius:7px;background:transparent;color:#6f6558;font:12px var(--brand-ui,var(--sans));cursor:pointer}
+.v38-catalog-sortbar>button.on{color:#856850;font-weight:600;background:#f3eee5}
+.v38-catalog-sortbar>button small{font-size:10px;color:#9d896b}
+.v38-catalog-sortbar>.v38-catalog-view{margin-left:auto;min-width:44px;color:#807463;font-size:16px}
+.v38-catalog-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 7px;color:#776a59;font-size:11px}
+.v38-catalog-summary small{color:#a49a8b;font-size:10px;text-align:right}
+.v38-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px}
+.v38-catalog-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #ece4d9;border-radius:11px;background:#fffdf9;color:#4b4036;text-decoration:none;box-shadow:0 3px 12px #57432a0b;transition:transform .16s ease,box-shadow .16s ease}
+.v38-catalog-card:active{transform:scale(.985);box-shadow:0 1px 5px #57432a12}
+.v38-catalog-card:focus-visible{outline:2px solid #856850;outline-offset:2px}
+.v38-catalog-cover{position:relative;aspect-ratio:1/1;overflow:hidden;background:#eee8de}
+.v38-catalog-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.v38-catalog-cover>span{position:absolute;left:8px;top:8px;max-width:calc(100% - 42px);overflow:hidden;padding:4px 7px;border:1px solid #fff9;border-radius:11px;background:#fffdf3e8;color:#6f5940;font-size:9px;line-height:1.2;text-overflow:ellipsis;white-space:nowrap;backdrop-filter:blur(6px)}
+.v38-catalog-info{display:flex;min-width:0;flex:1;flex-direction:column;padding:10px 10px 11px}
+.v38-catalog-info>small{overflow:hidden;color:#9a8465;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.v38-catalog-info h3{display:-webkit-box;overflow:hidden;margin:5px 0 5px;color:#463b31;font-size:14px;font-weight:500;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.v38-catalog-info p{display:-webkit-box;overflow:hidden;min-height:28px;margin:0 0 9px;color:#988e81;font-size:10px;line-height:1.45;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.v38-catalog-card-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;padding-top:8px;border-top:1px solid #f0ebe3}
+.v38-catalog-card-foot>b{overflow:hidden;color:#8a6a3e;font-size:14px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.v38-catalog-card-foot>span{display:flex;align-items:center;gap:2px;flex:none;color:#96836a;font-size:9px;white-space:nowrap}
+.v38-catalog-grid.list-view{grid-template-columns:minmax(0,1fr);gap:10px}
+.v38-catalog-grid.list-view .v38-catalog-card{min-height:112px;flex-direction:row;align-items:stretch}
+.v38-catalog-grid.list-view .v38-catalog-cover{width:112px;min-width:112px;aspect-ratio:auto}
+.v38-catalog-grid.list-view .v38-catalog-info{padding:10px 11px}
+.v38-catalog-grid.list-view .v38-catalog-info p{min-height:0;margin-bottom:6px}
+.v38-catalog-grid.list-view .v38-catalog-card-foot{padding-top:6px}
+.v38-catalog-shell .empty{grid-column:1/-1;padding:32px 12px;border-radius:10px;background:#fffdf9;color:#8e8374;text-align:center}
+@media(max-width:350px){.v38-catalog-sortbar{gap:3px}.v38-catalog-sortbar>button{min-width:48px;padding:0 4px;font-size:11px}.v38-catalog-card-foot>span{font-size:0}.v38-catalog-card-foot>span i{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.v38-catalog-card{transition:none}}

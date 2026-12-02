@@ -1,3 +1,84 @@
+# 4.40.1 客户发布整合（2026-12-02）
+
+基于原4.37.0线上版本整合本轮最终移动端调整：其他权益中的消息/设置、今日可约及会所生活更多页；保留暖白和棕金样式。4.40.0深色试版已撤回。
+
+发布前634项测试通过，0失败；128项脚本/样式引用存在；相关JS语法和差异检查通过。详见[4.40.1发布核验](docs/qa/v4.40.1/README.md)。
+
+---
+
+# 4.40.1 恢复暖白商品列表
+
+按用户最新选择，恢复4.39.1暖白排序栏、卡片底部和浅色品类标签。4.40.0深色试版已撤回，以下历史核验仅作过程记录。
+
+---
+
+# 4.40.0 商品列表深色信息区核验
+
+评估：暖白画布和白卡保留，深棕只用于排序栏、卡片底部价格和图片品类标签。选中项使用浅金，与当前品牌主题一致。
+
+- Source: 本次修改前实时截图 `docs/qa/v4.40.0/screenshots/before.jpg`。
+- Implementation: `docs/qa/v4.40.0/screenshots/today.jpg`，会所生活 `docs/qa/v4.40.0/screenshots/club-life.jpg`。
+- Viewport/state: 375 × 812 CSS px，截图375 × 812 px，同为紫京宸园、默认排序、双列。两张截图均1x，无密度换算。
+- Full and focused comparison: `docs/qa/v4.40.0/screenshots/comparison.jpg`，并排比较筛选栏、图片标签、正文和价格区。
+- Typography: 标题、价格、描述字号不变；深色区改用米白和浅金文字。
+- Spacing: 排序栏50px，首卡下移6px；无额外标题或营销板块。单列底部价格区同步铺满。
+- Color: 深棕#493b30、浅金#dfc79d、米白#fff8eb。深棕实色区域文字对比度6.56∶1以上。
+- Images/content: 服务图片、名称、报价、详情链接均复用当前内容。
+- Responsive: 375px单/双列检查通过；320px网格无横向溢出，排序选中态清晰。
+- Validation: 目录与字体6项回归通过；git diff --check通过；浏览器控制台0错误。
+- Findings: 无待修复P0/P1/P2。限浏览器原型视觉及相关交互核验。
+
+final result: passed
+
+---
+
+**Findings**
+
+没有发现可操作的 P0、P1 或 P2 问题。上传的商城列表图以顶部搜索、排序行和双列图片卡呈现；实现沿用这一信息层级，同时保持宸CLUB暖白、棕金主题。卡片复用现有会所服务图片、报价和 U06 详情入口。
+
+- [P3] 窄屏默认仍采用双列；用户可用列表切换控制改为单列。
+
+**Evidence and comparison**
+
+- Source visual truth: `/var/folders/9n/__xqlmxn7f720www7_0y7ynr0000gn/T/codex-clipboard-7f08f4c0-36cb-4054-b709-2cd8f55c538d.png`，714 × 1586 px。按2倍设备截图推算约357 × 793 CSS px，密度为估算值。
+- Implementation viewport: 375 × 812 CSS px，浏览器截图375 × 812 px，未进行密度换算。
+- State: U18 `kind=today` 和 `kind=content`，空搜索、默认排序、双列卡片；紫京宸园演示数据。
+- Full-view evidence: `docs/qa/v4.39.1/screenshots/today.jpg`、`docs/qa/v4.39.1/screenshots/club-life.jpg`。
+- Focused evidence: 搜索、价格/预约量排序、网格/列表切换可操作；见 `today.jpg`。消息和设置分别进入 U19、U15；U12 截图见 `docs/qa/v4.39.1/screenshots/my.jpg`。
+- Typography and copy: 使用项目当前 UI 字体、服务名称、类别和报价；服务卡不显示原始表格引用文字。
+- Spacing and layout: 搜索和排序控制分别为42px、44px高；卡片双列，主图为方形，文字与价格分区显示。
+- Colors and tokens: 暖白画布、棕金强调色沿用项目主题，没有照搬参考图绿色。
+- Images: 服务图使用本地配置封面并裁切填充卡片。
+- Browser console errors: 0。
+- `node --test tests/*.test.cjs`: 634 passed, 0 failed；两个 JS 文件语法检查通过；`git diff --check` 通过。
+
+**Interaction checks**
+
+- 搜索“私教”过滤出7项；清除后恢复全部服务。
+- 价格排序在升、降序间切换；网格/列表模式可切换。
+- 更多页服务卡整卡打开对应 U06 详情。
+- “我的”消息和设置显示在“其他权益”，各占48px列表行，并保留原路由。
+
+**Comparison history**
+
+- 首轮检查发现筛选区偏高；移除项目说明行并收紧搜索和排序的纵向间距后复查。
+- 首轮数据检查发现服务描述会展示旧表格引用；替换为简洁详情提示并增加回归断言。
+
+**Implementation checklist**
+
+- [x] 消息、设置移至其他权益。
+- [x] 今日可约、会所生活列表增加搜索、排序和双列/单列切换。
+- [x] 服务卡复用项目图片、价格和详情路由。
+- [x] 375 × 812 视口截图与交互核验。
+
+真机微信客户端的最终安全区显示仍需验收。
+
+final result: passed
+
+---
+
+## Historical QA records
+
 # 4.18.1 首页与个人中心核验
 
 2026-11-18。移动375×812，PC1440×900。最新核验详见[个人中心与首页核验](个人中心与首页核验-20261118.md)，最终截图见[UI稿/V418](UI稿/V418)。

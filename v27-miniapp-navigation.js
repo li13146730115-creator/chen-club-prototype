@@ -43,7 +43,20 @@ function prepare(html,route=A.route){
    if(tone==='scan')tools='';
    originalClass=(head.open.match(/class="([^"]*)"/)?.[1]||'').split(/\s+/).filter(x=>['v05-centered-head','v16-order-head'].includes(x)).join(' ');
    content=remove(content,head);
-   if(route==='U12')tools=tools.replace(/(<a\b[^>]*aria-label="消息"[^>]*>)([\s\S]*?)(<\/a>)/,'$1$2<span>消息</span>$3').replace(/(<a\b[^>]*aria-label="设置"[^>]*>)([\s\S]*?)(<\/a>)/,'$1$2<span>设置</span>$3');
+   if(route==='U12'){
+    const personalEntry=label=>{
+     const link=tools.match(new RegExp('<a\\b(?=[^>]*aria-label="'+label+'")[^>]*>[\\s\\S]*?<\\/a>'))?.[0];
+     if(!link)return '';
+     return link.replace(/class="owner-icon-button"/,'class="v27-personal-entry"').replace('</a>','<span>'+E(label)+'</span>'+A.icon('arrow-right')+'</a>');
+    };
+    const entries=['消息','设置'].map(personalEntry).join('');
+    const otherLinks=element(content,/<(div)\b[^>]*class="[^"]*\bowner-personal-links\b[^"]*"[^>]*>/);
+    if(otherLinks&&entries){
+     const replacement=otherLinks.open+otherLinks.body+entries+'</div>';
+     content=content.slice(0,otherLinks.start)+replacement+content.slice(otherLinks.end);
+     tools='';
+    }
+   }
    if(tools)content=content.slice(0,head.start)+'<div class="v27-page-tools" aria-label="页面操作">'+tools+'</div>'+content.slice(head.start);
   }
   if(!title)title=A.pages.find(p=>p.id===route)?.title||'宸CLUB';

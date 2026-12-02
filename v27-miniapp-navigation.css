@@ -1,7 +1,7 @@
 /* 375px 小程序顶部：44px 导航，87×32 固定胶囊；页面操作不进入胶囊区域。 */
 .v27-miniapp-nav{position:relative;display:flex!important;align-items:center;flex:0 0 44px;min-height:44px!important;height:44px;padding:0 104px 0 16px!important;border:0!important;border-bottom:1px solid #ebe5dc!important;box-sizing:border-box;z-index:15;background:#fbfaf8;color:#453a30}
 .v27-miniapp-nav .v27-nav-title{position:absolute;left:50%;top:0;transform:translateX(-50%);width:calc(100% - 208px);height:44px;margin:0!important;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 16px/44px var(--brand-ui,var(--sans))!important;letter-spacing:0;text-align:center;color:inherit!important}
-.v27-miniapp-nav>.owner-back,.v27-miniapp-nav>.link{display:flex;align-items:center;justify-content:flex-start;width:32px;height:44px;min-height:44px;margin:0;padding:0;border:0;color:inherit!important;font:14px var(--brand-ui,var(--sans));text-decoration:none}
+.v27-miniapp-nav>.owner-back,.v27-miniapp-nav>.link{display:flex;align-items:center;justify-content:flex-start;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;color:inherit!important;font:14px var(--brand-ui,var(--sans));text-decoration:none}
 .v27-miniapp-nav>.owner-back i{font-size:21px}
 .v27-miniapp-nav .wordmark{display:flex;align-items:center;width:110px;height:44px;line-height:1;color:inherit}
 .v27-miniapp-nav .wordmark .v20-brand-wordmark{display:block;width:105px;height:21px}
@@ -30,9 +30,9 @@
 .v27-home-context summary::-webkit-details-marker{display:none}
 .v27-home-context summary{list-style:none;cursor:pointer}
 /* 关注、消息、设置和项目操作移至内容区，不与系统菜单同排。 */
-.v27-page-tools{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:16px;min-height:40px;padding:3px 16px;border-bottom:1px solid #eee5da;background:#fbfaf8;z-index:13;font:12px var(--brand-ui,var(--sans))}
+.v27-page-tools{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:16px;min-height:48px;padding:2px 16px;border-bottom:1px solid #eee5da;background:#fbfaf8;z-index:13;font:12px var(--brand-ui,var(--sans))}
 .v27-page-tools>div{display:flex;align-items:center;gap:18px}
-.v27-page-tools .owner-icon-button{display:flex;align-items:center;gap:6px;width:auto;min-height:34px;color:#856850;font-size:12px}
+.v27-page-tools .owner-icon-button{display:flex;align-items:center;gap:6px;width:auto;min-height:44px;color:#856850;font-size:12px}
 .v27-page-tools .owner-icon-button i{font-size:17px}
 .v27-page-tools .v11-follow-button{position:static!important;inset:auto!important;transform:none!important;height:30px;min-height:30px;margin:0!important}
 .v27-page-tools .home-project-picker{margin-right:auto;position:relative}
@@ -41,6 +41,9 @@
 .v27-miniapp-nav[data-tone="scan"]{background:#1a1613!important;color:#fff!important;border-color:#ffffff18!important}
 .v27-miniapp-nav[data-tone="scan"] .v27-capsule{color:white;background:#ffffff12;border-color:#fff5}
 .device:has(.v27-miniapp-nav[data-tone="scan"])>.device-status{background:#1a1613!important;color:white!important}
+.owner-personal-links .v27-personal-entry{min-height:48px;touch-action:manipulation}
+.owner-personal-links .v27-personal-entry:active{background:#f5f0e7}
+.owner-personal-links .v27-personal-entry:focus-visible{outline:2px solid #856850;outline-offset:-2px}
 .v27-draft-phone{display:flex;flex-direction:column;width:375px;max-width:100%;height:812px;max-height:76dvh;margin:auto;overflow:hidden;background:#fbfaf8}
 .v27-draft-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
 .v27-draft-body .home-refresh{max-width:100%;width:100%}

@@ -26,8 +26,21 @@ test('详情返回与关注、我的消息设置、权益项目选择各保留�
  assert.match(nav,/href="#\/U05"/);assert.match(nav,/<h2[^>]*>商品详情<\/h2>/);assert.doesNotMatch(nav,/data-action="favorite"/);
  assert.equal((h.match(/data-action="favorite"/g)||[]).length,1);assert.match(h,/v27-page-tools[^]*?data-action="favorite"/);
  h=go('U12');nav=between(h,'<header class="v27-miniapp-nav','<main class="mobile-screen');
- assert.doesNotMatch(nav,/aria-label="消息"|aria-label="设置"/);assert.match(h,/v27-page-tools[^]*?aria-label="消息"[^]*?aria-label="设置"/);assert.match(h,/owner-profile-card/);
+ assert.doesNotMatch(nav,/aria-label="消息"|aria-label="设置"/);assert.match(h,/owner-profile-card/);
+ assert.doesNotMatch(h,/class="v27-page-tools"|v27-my-service-head/);
+ assert.equal((h.match(/aria-label="消息"/g)||[]).length,1);assert.equal((h.match(/aria-label="设置"/g)||[]).length,1);
+ const otherLinks=h.match(/<div class="owner-personal-links">([\s\S]*?)<\/div>/)?.[1]||'';
+ assert.match(h,/其他权益[\s\S]*?class="owner-personal-links"/);
+ assert.match(otherLinks,/<a[^>]*href="#\/U19"[^>]*aria-label="消息"/);assert.match(otherLinks,/<a[^>]*href="#\/U15"[^>]*aria-label="设置"/);
+ assert.match(otherLinks,/v27-personal-entry[^>]*>[\s\S]*?<span>消息<\/span>/);assert.match(otherLinks,/v27-personal-entry[^>]*>[\s\S]*?<span>设置<\/span>/);
  h=go('U17');nav=between(h,'<header class="v27-miniapp-nav','<main class="mobile-screen');assert.doesNotMatch(nav,/home-project-picker/);assert.match(h,/v27-page-tools[^]*?home-project-picker/);
+});
+test('其他权益列表中的消息与设置保留48px以上点击行高',()=>{
+ const fs=require('node:fs'),path=require('node:path'),{A,go}=load(),html=go('U12');
+ assert.ok(A.v27Miniapp);
+ const css=fs.readFileSync(path.join(__dirname,'../v27-miniapp-navigation.css'),'utf8');
+ assert.match(html,/class="owner-personal-links"[^]*?v27-personal-entry/);
+ assert.match(css,/\.v27-personal-entry\s*\{[^}]*min-height:\s*48px/);
 });
 test('预约步骤无标题时也有安全导航，扫码页保留关闭和相机区域',()=>{
  const {A,go}=load();assert.ok(A.v27Miniapp);
