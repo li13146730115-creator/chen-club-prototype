@@ -1,0 +1,14 @@
+{
+  "bj": {
+    "payload": "CHEN CLUB / BJ / WeCom contact preview only. Not a real contact.",
+    "note": "仅用于原型展示，二维码为纯文本，不关联真实企业微信联系人"
+  },
+  "zx": {
+    "payload": "CHEN CLUB / ZX / WeCom contact preview only. Not a real contact.",
+    "note": "仅用于原型展示，二维码为纯文本，不关联真实企业微信联系人"
+  },
+  "zj": {
+    "payload": "CHEN CLUB / ZJ / WeCom contact preview only. Not a real contact.",
+    "note": "仅用于原型展示，二维码为纯文本，不关联真实企业微信联系人"
+  }
+}

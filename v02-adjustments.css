@@ -4,3 +4,34 @@
 
 .device:not(.owner-device) #phone-overlay{position:absolute;inset:0;pointer-events:none;z-index:150;overflow:hidden;border-radius:inherit}.device:not(.owner-device) #phone-overlay:empty{display:none}.device:not(.owner-device) #phone-overlay .modal-backdrop{position:absolute;inset:0;padding:18px;display:flex;align-items:center;justify-content:center;pointer-events:auto;background:#11221c80;backdrop-filter:blur(4px)}.device:not(.owner-device) #phone-overlay .modal{width:100%;max-width:335px;max-height:calc(100% - 36px);border-radius:14px}.device:not(.owner-device) #phone-overlay .modal-head{padding:14px}.device:not(.owner-device) #phone-overlay .modal-body{padding:16px}
 
+
+/* 4.42.0 联系会所：工作人员企微码与手机号集中展示。 */
+.v42-club-contact{color:#4b4036;font-family:var(--brand-ui,var(--sans))}
+.v42-contact-intro{padding:20px 3px 24px}
+.v42-contact-intro>small{font-size:10px;letter-spacing:2px;color:#9a8469}
+.v42-contact-intro h1{margin:10px 0 9px;font:400 27px/1.5 var(--brand-display,var(--serif));color:#594735}
+.v42-contact-intro>p{margin:0;color:#a09382;font-size:11px;line-height:1.7}
+.v42-contact-card{overflow:hidden;border:1px solid #e8dfd2;border-radius:14px;background:#fffdf9;box-shadow:0 5px 18px #614c3510}
+.v42-contact-person{display:flex;align-items:center;gap:12px;margin:0 20px;padding:21px 0 19px;border-bottom:1px solid #eee7dc}
+.v42-contact-person>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#f2eadd;color:#92754f;font-size:23px}
+.v42-contact-person h2{margin:0 0 5px;font-size:16px;font-weight:500;line-height:1.4}
+.v42-contact-person p{margin:0;color:#a0927f;font-size:11px;line-height:1.5}
+.v42-contact-preview-label{margin-left:auto;padding:4px 7px;border-radius:4px;background:#f4eee4;color:#b09b7b;font-size:9px;white-space:nowrap}
+.v42-contact-wecom{padding:22px 16px 25px;text-align:center}
+.v42-contact-wecom h3{margin:0 0 17px;color:#76634d;font-size:12px;font-weight:400}
+.v42-contact-qr{width:184px;height:184px;max-width:100%;margin:0 auto;padding:8px;box-sizing:border-box;border:1px solid #e9e0d2;border-radius:9px;background:white}
+.v42-contact-qr img{display:block;width:100%;height:100%;object-fit:contain}
+.v42-contact-qr-empty{display:flex;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:1px dashed #d9cbb8;border-radius:4px;background:#faf7f0;color:#b3a38c}
+.v42-contact-qr-empty i{font-size:42px;font-weight:400}
+.v42-contact-qr-empty span{font-size:12px}
+.v42-contact-wecom>p{margin:16px 0 0;font-size:10px;line-height:1.7;color:#ab9d8a}
+.v42-contact-phone{display:flex;align-items:center;gap:11px;min-height:76px;padding:13px 18px;box-sizing:border-box;border-top:1px solid #eee7dc;background:#fcf9f3;color:#745a3f;text-decoration:none;touch-action:manipulation}
+.v42-contact-phone-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#efe6d7;font-size:17px}
+.v42-contact-phone>span:nth-child(2){min-width:0}
+.v42-contact-phone small{display:block;margin-bottom:6px;font-size:10px;color:#a08c72}
+.v42-contact-phone b{display:block;font-size:17px;line-height:1.3;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v42-contact-call{margin-left:auto;white-space:nowrap;font-size:10px}
+.v42-contact-phone.is-empty b{color:#ab9d8a;font-size:14px;font-weight:400}
+.v42-contact-phone:focus-visible{outline:2px solid #856850;outline-offset:-3px}
+.v42-contact-phone[href]:active{background:#f2eadf}
+@media(max-width:350px){.v42-contact-intro{padding-top:15px}.v42-contact-qr{width:160px;height:160px}.v42-contact-phone{gap:8px;padding-right:13px;padding-left:13px}.v42-contact-phone b{font-size:15px}.v42-contact-call{font-size:9px}.v42-contact-person{margin-right:16px;margin-left:16px}}
