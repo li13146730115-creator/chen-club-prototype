@@ -16,7 +16,7 @@ test('联系会所页使用各项目展示资料，号码与企微展示码不�
  for(const [project,name,phone] of [['bj','陈管家','138 0000 8001'],['zx','林管家','138 0000 8002'],['zj','周管家','138 0000 8003']]){
   A.actions['project-select']({id:project});const html=go('U14');
   assert.match(html,/v42-club-contact/);assert.match(html,/工作人员/);assert.ok(html.includes(name));assert.ok(html.includes(phone));
-  assert.match(html,/展示资料/);assert.match(html,/展示码，仅供页面预览/);assert.match(html,new RegExp('assets/contact-wecom-'+project+'-preview.png'));
+  assert.match(html,/展示资料/);assert.match(html,/添加工作人员企业微信/);assert.match(html,/长按识别二维码，沟通会所服务/);assert.match(html,new RegExp('assets/contact-wecom-'+project+'-preview.png'));
   assert.match(html,/会籍办理/);assert.match(html,new RegExp(A.projects[project]));
   assert.doesNotMatch(html,/待配置|前台服务台|现场地址|正式接入后|data-form=|href="tel:|data-qr=/);
  }
