@@ -2,12 +2,14 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const base=path.resolve(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(base,f),'utf8');
 
-test('品牌字体作为最后的视觉层接入，常用字集预加载且可离线访问',()=>{
+test('参考字体与字号层最后接入，保留历史字体资源且不预加载未使用字库',()=>{
  const html=read('index.html'),links=[...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"?]+)/g)].map(m=>m[1]);
- assert.equal(links.at(-1),'v23-typography.css','字体覆盖必须置于现有样式之后');
+ assert.equal(links.at(-1),'v45-readability.css','新字号层必须置于现有样式之后');
+ assert.ok(links.indexOf('v23-typography.css')<links.indexOf('v45-readability.css'));
  assert.equal(links.filter(f=>f==='v23-typography.css').length,1,'字体层只加载一次');
- assert.equal((html.match(/rel="preload"[^>]+href="assets\/fonts\/chen-wenkai-common\.woff2"/g)||[]).length,1,'常用字集只预加载一次');
- assert.match(html,/<link[^>]+rel="preload"[^>]+href="assets\/fonts\/chen-wenkai-common\.woff2"[^>]+as="font"[^>]+crossorigin/);
+ assert.equal((html.match(/rel="preload"[^>]+href="assets\/fonts\/chen-wenkai-common\.woff2"/g)||[]).length,0,'不预加载本轮未使用的历史字体');
+ assert.match(read('v23-typography.css'),/--brand-ui:\s*"PingFang SC"/);
+ assert.match(read('v23-typography.css'),/--brand-display:\s*var\(--brand-ui\)/);
  const css=read('v23-typography.css');
  for(const m of css.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)){
   assert.doesNotMatch(m[1],/^https?:|^\/\//,'不依赖外部CDN');

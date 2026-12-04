@@ -16,7 +16,7 @@ test('教练编辑使用商城三页签、单图主图上传，包含前台需�
  const{A,go}=setup(),c=A.v21Coaches.rows()[0],h=go('M27?id='+c.id);
  assert.match(h,/class="v25-coach-editor"/);
  for(const text of ['基本信息','课程介绍','预约排期'])assert.match(h,new RegExp('role="tab"[^>]*>'+text));
- for(const name of ['name','categoryId','baseServices','price','duration','image','specialties','status','introductionHtml','scheduleHtml'])assert.ok(h.includes('name="'+name+'"'),name);
+ for(const name of ['name','categoryId','baseServices','price','duration','image','specialtyTags','status','introductionHtml','scheduleHtml'])assert.ok(h.includes('name="'+name+'"'),name);
  assert.equal((h.match(/name="v25-coach-image"/g)||[]).length,1);assert.equal((h.match(/data-v44-richtext/g)||[]).length,2);assert.doesNotMatch(h,/name="(?:dateStart|dateEnd|slots|introduction|coursePlan|audience|trainingNotes)"/);assert.doesNotMatch(h,/<select[^>]*multiple/);assert.match(h,/type="hidden" name="image"/);assert.match(h,/只上传一张/);assert.doesNotMatch(h,/图片地址|type="file"[^>]*multiple/);
 });
 

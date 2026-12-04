@@ -1,0 +1,92 @@
+/* 4.45.0 — MasterGo 375px画板实测：PingFang SC，标题16/24、正文14/20、辅助12。 */
+:root{--type-caption:12px;--type-body:14px;--type-heading:16px;--type-page:20px;--type-line-caption:18px;--type-line-body:22px;--type-line-heading:24px}
+body{font-size:var(--type-body);line-height:var(--type-line-body)}
+/* 后台：表单与表格从12px提升到14px，辅助信息不低于12px。 */
+body[data-desktop="true"]:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-body);line-height:var(--type-line-body)}
+body[data-desktop="true"] :is(.field>span,.field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),.field select,.field textarea,.btn,.link,.chip,table,.table-wrap th,.table-wrap td,.kv,.v43-setting-row,.v43-setting-control>input,.v43-time-range input,.v43-primary,.v43-upload-button,.v25-course-field>span,.v25-course-options>label,.v25-field-label,.v44-choices label,.v44-choices>legend,.v44-field-label,.v44-section-body .field>span,.v44-category-options label,.v44-category-options legend,.v44-selected-items li,.v44-plan-options>div>label):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-body);line-height:var(--type-line-body)}
+body[data-desktop="true"] :is(.small,small,.tag,.notice,.eyebrow,.v25-tip,.v25-upload-status,.v25-course-link,.v43-setting-hint,.v44-hint,.v44-appearance p,.v44-appearance small,.v44-section>header p,.v44-form-footer>span,.v44-plan-options .muted,.v22-hint,.v22-tip):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+body[data-desktop="true"] :is(h3,h4,.v44-section>header h3,.v43-form-section h2):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-heading);line-height:var(--type-line-heading);font-weight:600}
+body[data-desktop="true"] :is(.mall-pagehead h1,.v22-editor-header h2,.v44-coupon-editor h2):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-page);line-height:28px;font-weight:600}
+body[data-desktop="true"] .modal-head h2:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:18px;line-height:26px;font-weight:600}
+body[data-desktop="true"] :is(.mall-rail>a:not(.mall-brand),.mall-submenu nav>a,.mall-crumb,.mall-tabs>a,.mall-top-right select,.mall-operator,.mall-directory):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-body)}
+body[data-desktop="true"] :is(.mall-subtitle,.v43-settings-tabs button):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-heading);line-height:var(--type-line-heading);font-weight:600}
+body[data-desktop="true"] :is(.mall-side-note,.mall-tabs>span,.mall-footer):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+body[data-desktop="true"] .mall-role-switch:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:13px}
+body[data-desktop="true"] .mall-rail:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){width:104px}
+body[data-desktop="true"] .mall-submenu:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){left:104px}
+body[data-desktop="true"] :is(.mall-topbar,.mall-tabs):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){left:310px}
+body[data-desktop="true"] .mall-workspace:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){margin-left:310px;max-width:calc(100% - 310px)}
+body[data-desktop="true"] .mall-pagehead p:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-body);line-height:var(--type-line-body)}
+body[data-desktop="true"] .mall-tabs:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){height:38px}
+body[data-desktop="true"] .mall-tabs>a:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){height:34px}
+body[data-desktop="true"] .mall-workspace:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){padding-top:103px}
+body[data-desktop="true"] :is(.field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),.field select,.toolbar input,.v43-setting-control>input:not([type="hidden"]),.v43-time-range input):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){height:40px;min-height:40px}
+body[data-desktop="true"] .field textarea:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){line-height:var(--type-line-body);min-height:88px}
+body[data-desktop="true"] .btn:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){min-height:36px;padding:7px 16px}
+body[data-desktop="true"] .btn.sm:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){min-height:32px;padding:5px 12px}
+body[data-desktop="true"] :is(.workspace>form .btn.full,form>.btn.full):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){height:auto;min-height:36px}
+body[data-desktop="true"] .mall-top-right select:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){height:36px}
+body[data-desktop="true"] .table-wrap :is(th,td):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){padding:14px 12px}
+body[data-desktop="true"] :is(.v25-form-column>.field,.v25-image-row,.v25-course-field):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){grid-template-columns:140px minmax(0,1fr)}
+body[data-desktop="true"] :is(.v25-coach-editor,.v25-staff-editor) .field>span:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-body);line-height:var(--type-line-body);padding-top:9px;white-space:normal}
+body[data-desktop="true"] .v25-course-field>span:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){padding-top:8px}
+body[data-desktop="true"] .v25-course-options>label:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){min-height:32px}
+body[data-desktop="true"] .v25-course-options>label>input[type="checkbox"]:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){width:16px;height:16px;min-height:16px}
+body[data-desktop="true"] .v25-editor-header h2:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:18px!important;line-height:26px!important;font-weight:600!important}
+body[data-desktop="true"] .v25-coach-tabs [role="tab"]:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-heading);line-height:var(--type-line-heading)}
+body[data-desktop="true"] :is(.v25-back,.v25-editor-header>span,.v25-image-remove,.v25-image-tile>span,.v43-preview-link,.v44-coupon-editor .v11-product-select,.v44-appearance .v11-cover-upload>span):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-body);line-height:var(--type-line-body)}
+body[data-desktop="true"] .v43-setting-row>label:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){line-height:40px}
+body[data-desktop="true"] .v43-form-section p:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+body[data-desktop="true"] .v44-choices label:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){min-height:32px}
+/* 业主端、员工端及装修中的手机预览共用字号层级；图标和品牌矢量保持原字形。 */
+:is(.device,.studio-phone,.studio-draft-preview){font-family:var(--brand-ui);font-size:var(--type-body);line-height:var(--type-line-body)}
+:is(.device,.studio-phone,.studio-draft-preview) :is(p,.field>span,.kv,.notice,.owner-field-title,.v08-options legend,.owner-option,.v08-option,.v07-proxy-summary,.v19-product-description,.v44-richtext-content){font-size:var(--type-body);line-height:var(--type-line-body)}
+:is(.device,.studio-phone,.studio-draft-preview) :is(small,.small,.eyebrow,.tag,.v05-section-head>small,.section-head>.link,.home-today-info p,.home-today-info b,.home-today-action,.home-course-info p,.home-course-info>span,.home-course-price small,.home-feature small,.home-feature p,.home-feature span,.v11-account-profile p,.v11-account-profile small,.v07-profile-meta,.v07-property,.v09-profile p,.owner-service-card p,.v38-catalog-summary,.v38-catalog-summary small,.v38-catalog-cover>span,.v38-catalog-info>small,.v38-catalog-info p,.v38-catalog-card-foot>span,.v42-contact-preview-label,.v42-contact-wecom>p,.v42-contact-phone small,.v42-contact-call){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.section-head,.v05-section-head){height:auto;min-height:28px;align-items:center;gap:10px}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.section-head h3,.v05-section-head h3,.v05-detail-section>h3,.v44-coupon-catalog>h3){font-family:var(--brand-ui);font-size:var(--type-heading)!important;line-height:var(--type-line-heading);font-weight:600;letter-spacing:normal}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.home-today-info h4,.home-course-info h4,.home-space-row h4,.v38-catalog-info h3,.v11-coach-copy h3,.v19-cart-line h3,.v19-sku-sheet h3){font-family:var(--brand-ui);font-size:var(--type-body);line-height:20px;font-weight:500;letter-spacing:normal;height:auto;min-height:20px}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.hero-copy h1,.v09-profile h2,.v11-account-profile h3,.v05-coach-cover h1,.v05-detail-title h1,.v05-package-detail h1,.owner-service-hero h2){font-family:var(--brand-ui);font-weight:600;letter-spacing:normal}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.btn,.gold-btn){font-size:16px;line-height:24px;min-height:44px;padding-top:10px;padding-bottom:10px}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.btn.sm,.chip,.owner-chip,.v08-chip){font-size:var(--type-body);line-height:20px;min-height:36px}
+.device .field :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea){font-size:16px;line-height:24px;min-height:44px}
+.device .field textarea{min-height:96px}
+.device .mp-tabs a{font-family:var(--brand-ui);font-size:var(--type-caption);line-height:var(--type-line-caption)}
+.device .mp-tabs a span{font-size:var(--type-caption);line-height:var(--type-line-caption)}
+.device .mp-tabs span{font-size:var(--type-caption)!important}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.hero-copy p,.hero-copy .hero-kicker,.v11-banner-more,.v11-slide-number,.v09-wallet-card>time,.v12-member-copy>time,.v11-member-panel time,.v11-member-panel>button span,.v11-coach-copy>span,.home-footer span,.home-editorial span,.v12-story-copy>span,.v12-story-copy p){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+/* 旧首页对横幅及故事小字有!important/高优先级锁定，集中提升至辅助字号。 */
+:is(.device,.studio-phone,.studio-draft-preview) .hero-copy :is(p,.hero-kicker),:is(.device,.studio-phone,.studio-draft-preview) .home-refresh .hero-copy .hero-kicker{font-size:var(--type-caption)!important;line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.v09-wallet-code>span,.v07-story span){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) .owner-personal-grid span{font-size:var(--type-caption)!important;line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) .owner-personal-links :is(a,span){font-size:var(--type-body);line-height:var(--type-line-body)}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.v19-source,.v19-benefit-main>.link,.v19-product-hero>span,.v19-merchant>.link,.v16-pool-status,.v16-pool-capacity-total,.v14-slot-booked,.owner-scope-note){font-size:var(--type-caption);line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.v08-option-list label>span,.v08-flat-option>span,.v08-owner-booking .v08-option-list span){font-size:var(--type-body);line-height:var(--type-line-body);min-height:44px}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.owner-time-option span b,.v19-reservation .owner-time-option b){font-family:var(--brand-number);font-size:12px!important;line-height:18px;white-space:normal}
+:is(.device,.studio-phone,.studio-draft-preview) :is(.v27-page-tools,.v27-page-tools .owner-icon-button,.v27-page-tools .v11-follow-button){font-size:var(--type-body);line-height:var(--type-line-body)}
+:is(.device,.studio-phone,.studio-draft-preview) .v38-catalog-search input[name="q"]{font-size:var(--type-body)}
+:is(.device,.studio-phone,.studio-draft-preview) .v38-catalog-sortbar>button{font-size:var(--type-body);line-height:20px;min-height:42px}
+:is(.device,.studio-phone,.studio-draft-preview) .v38-catalog-sortbar>button small{font-size:var(--type-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) .v38-catalog-info p{min-height:36px}
+:is(.device,.studio-phone,.studio-draft-preview) .v38-catalog-card-foot{flex-wrap:wrap;gap:6px}
+:is(.device,.studio-phone,.studio-draft-preview) .v38-catalog-card-foot>b{font-size:18px;line-height:24px}
+:is(.device,.studio-phone,.studio-draft-preview) .home-today-action{min-height:32px;line-height:24px}
+:is(.device,.studio-phone,.studio-draft-preview) .home-feature{min-height:160px}
+:is(.device,.studio-phone,.studio-draft-preview) .home-feature.style-2{min-height:144px}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-intro>small{font-size:var(--type-caption);line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-intro>p{font-size:var(--type-body);line-height:var(--type-line-body)}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-person{position:relative}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-person h2{padding-right:66px;font-size:16px;line-height:24px;font-weight:600}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-person .v42-contact-hours{font-size:var(--type-caption);line-height:var(--type-line-caption)}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-preview-label{position:absolute;top:22px;right:0}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-wecom h3{font-size:var(--type-body);line-height:var(--type-line-body)}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-phone{height:auto;min-height:84px;flex-wrap:wrap}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-phone b{font-size:18px;line-height:24px}
+:is(.device,.studio-phone,.studio-draft-preview) .v42-contact-call{margin-left:auto}
+:is(.device,.studio-phone,.studio-draft-preview) .v44-richtext-content{overflow-wrap:anywhere}
+/* 参考三级标题为16/24；小程序导航仍保留原44px行盒与系统胶囊安全区。 */
+.device .v27-miniapp-nav .v27-nav-title{font-family:var(--brand-ui)!important;font-weight:600!important;letter-spacing:normal}
+.studio-phone .v27-miniapp-nav .v27-nav-title{font-family:var(--brand-ui)!important;font-weight:600!important;letter-spacing:normal}
+@media(max-width:1200px){body[data-desktop="true"] :is(.mall-operator,.mall-avatar,.mall-crumb>b,.mall-crumb>.muted):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){display:none}body[data-desktop="true"] .mall-top-right:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){gap:9px}body[data-desktop="true"] .mall-role-switch:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){gap:9px}}
+@media(max-width:1000px){body[data-desktop="true"] :is(.v25-form-column>.field,.v25-image-row,.v25-course-field):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){grid-template-columns:124px minmax(0,1fr)}}
+@media(max-width:800px){body[data-desktop="true"] .mall-role-switch:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:12px}body[data-desktop="true"] .mall-tabs>span:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-width:800px){body[data-desktop="true"] :is(.mall-topbar,.mall-tabs):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){left:104px}body[data-desktop="true"] .mall-workspace:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){margin-left:104px;max-width:calc(100% - 104px)}}
