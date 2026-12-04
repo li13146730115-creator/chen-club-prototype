@@ -36,4 +36,4 @@
 .v42-contact-phone[href]:active{background:#f2eadf}
 @media(max-width:350px){.v42-contact-intro{padding-top:15px}.v42-contact-qr{width:160px;height:160px}.v42-contact-phone{gap:8px;padding-right:13px;padding-left:13px}.v42-contact-phone b{font-size:15px}.v42-contact-call{font-size:9px}.v42-contact-person{margin-right:16px;margin-left:16px}}
 
-.v42-contact-hours{margin:14px 0 0;text-align:center;color:#9a8b77;font:11px/1.8 var(--brand-ui,var(--sans))}.v42-contact-hours span{font-variant-numeric:tabular-nums}
+.v42-contact-person .v42-contact-hours{margin:6px 0 0;text-align:left;color:#9a8b77;font:10px/1.6 var(--brand-ui,var(--sans));white-space:nowrap}.v42-contact-hours span{font-variant-numeric:tabular-nums}
