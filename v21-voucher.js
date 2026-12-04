@@ -7,7 +7,7 @@ function schedule(value){
  if(!match)return '<p class="v05-ticket-when">'+value+'</p>';
  const[,year,month,day,time]=match,date=year+'-'+month+'-'+day;
  const weekday=['周日','周一','周二','周三','周四','周五','周六'][new Date(date+'T12:00:00').getDay()];
- return '<div class="v21-voucher-schedule" aria-label="预约时间 '+value+'"><time datetime="'+date+'"><span>'+Number(month)+'月'+Number(day)+'日</span><small>'+year+' · '+weekday+'</small></time><div class="v21-voucher-time"><small>预约时段</small><strong>'+time+'</strong></div></div>';
+ return '<div class="v21-voucher-schedule" aria-label="预约时间 '+value+'"><time datetime="'+date+'"><small>预约日期</small><span>'+Number(month)+'月'+Number(day)+'日</span><small>'+year+' · '+weekday+'</small></time><div class="v21-voucher-time"><small>预约时段</small><strong>'+time+'</strong></div></div>';
 }
 function voucher(html){
  if(!html.includes('class="v05-ticket-page"'))return html;

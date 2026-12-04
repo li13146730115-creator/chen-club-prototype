@@ -59,3 +59,11 @@ test('重复加载不会重复品牌、折叠面板或分享入口',()=>{
  vm.runInContext(fs.readFileSync(file,'utf8'),scope);assert.equal(A.views.U09(),before);
  assert.equal((before.match(/class="v21-voucher-details"/g)||[]).length,1);assert.equal((before.match(/data-action="v14-share-voucher"/g)||[]).length,1);
 });
+
+
+test('日期与预约时段具有一致的信息标签，长时段完整保留且不会更改预约',()=>{
+ const {A,go}=setup(),o=appointment(A);o.time='09:00—10:30';const before=JSON.stringify(o),h=go('U09?id='+o.id);
+ assert.match(h,/<time[^>]*><small>预约日期<\/small><span>12月30日<\/span><small>2099 · 周三<\/small><\/time>/);
+ assert.match(h,/<div class="v21-voucher-time"><small>预约时段<\/small><strong>09:00—10:30<\/strong><\/div>/);
+ assert.equal(JSON.stringify(o),before);
+});

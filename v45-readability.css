@@ -90,3 +90,12 @@ body[data-desktop="true"] .v44-choices label:not(:where(.studio-phone *, .studio
 @media(max-width:1000px){body[data-desktop="true"] :is(.v25-form-column>.field,.v25-image-row,.v25-course-field):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){grid-template-columns:124px minmax(0,1fr)}}
 @media(max-width:800px){body[data-desktop="true"] .mall-role-switch:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){font-size:12px}body[data-desktop="true"] .mall-tabs>span:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:800px){body[data-desktop="true"] :is(.mall-topbar,.mall-tabs):not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){left:104px}body[data-desktop="true"] .mall-workspace:not(:where(.studio-phone *, .studio-draft-preview *, .studio-phone, .studio-draft-preview)){margin-left:104px;max-width:calc(100% - 104px)}}
+
+/* 4.46.0 预约凭证：服务标题与预约事实分级，日期/时段同字号，保留原AI矢量字标。 */
+.device .v21-voucher-page .v05-ticket h2{font-family:var(--brand-ui);font-size:20px;line-height:28px;font-weight:500;letter-spacing:0}
+.device .v21-voucher-page :is(.v21-voucher-location,.v05-ticket-tip,.v14-voucher-share p,.v05-rules p,.v05-expired-art p){font-size:12px;line-height:18px}
+.device .v21-voucher-page .v05-ticket-top>b{font-size:12px;line-height:18px;letter-spacing:0}
+.device .v21-voucher-page .v21-voucher-schedule :is(time>span,.v21-voucher-time strong){font-size:18px;line-height:26px;font-weight:500;letter-spacing:0}
+.device .v21-voucher-page .v21-voucher-schedule small{font-size:12px;line-height:18px;letter-spacing:0}
+.device .v21-voucher-page .v21-voucher-code .kv{font-size:12px;line-height:18px}
+.device .v21-voucher-page :is(.v21-voucher-details>summary,.v05-rules>summary){font-size:14px;line-height:22px}

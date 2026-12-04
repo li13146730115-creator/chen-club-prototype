@@ -31,3 +31,17 @@ test('桌码导出调用同一矢量字形，保留项目桌号及菜单的文�
  A.v20Brand.drawWordmark=(...args)=>{calls.push(args);return true;};A.v16QrCard({},'北京宸园','A01','茶室','茶室饮品','饮品',doc);
  assert.equal(calls.length,1);assert.equal(calls[0][0],context);assert.ok(labels.includes('北京宸园'));assert.ok(labels.includes('桌号  A01'));assert.ok(labels.includes('茶室饮品'));assert.ok(!labels.includes('宸CLUB'));
 });
+
+
+test('客户AI原稿字标保持原文件与六条轮廓，凭证、首页、登录及装修均不改为字体文本',()=>{
+ const {A,go}=setup(),svg=fs.readFileSync(path.join(base,'assets/brand-reference/chen-wordmark.svg'),'utf8');
+ const digest=require('node:crypto').createHash('sha256').update(svg).digest('hex');
+ assert.equal(digest,'8cb84b8b069b21dfb25d33e2ea5ef5d3264b5548c4e23afef187cbfb9cbdf66f');
+ const paths=text=>[...text.matchAll(/<path\b[^>]*transform="([^"]+)"[^>]*d="([^"]+)"[^>]*\/?>/g)].map(m=>[m[1],m[2]]);
+ const expected=paths(svg);assert.equal(expected.length,6);
+ for(const context of ['inline','shell','rail','voucher','profile'])assert.deepEqual(paths(A.v20Brand.wordmark(context)),expected);
+ for(const route of ['U01','U09','U39','A10','M12']){
+  const html=go(route),marks=[...html.matchAll(/<svg class="v20-brand-wordmark[^]*?<\/svg>/g)];
+  assert.ok(marks.length,route);for(const mark of marks)assert.deepEqual(paths(mark[0]),expected,route);
+ }
+});
