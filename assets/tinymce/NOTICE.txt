@@ -1,0 +1,18 @@
+TinyMCE 4.7.5 (2018-01-22)
+Author and upstream copyright holder: Ephox Corporation and contributors.
+License: GNU Lesser General Public License, version 2.1 (LGPL-2.1).
+The full license is included as LICENSE.TXT.
+
+The bundled editor, Chinese language pack, skins and plugin resources were
+copied without modification from the existing project distribution at:
+JAVA-MER-V2.3_20260603/mer_mer_admin/public/static/tinymce4.7.5/
+
+This tinymce.min.js is a combined distribution containing the modern theme
+and plugins. No runtime CDN or additional remote plugin script is required.
+
+Upstream release and corresponding source:
+https://github.com/tinymce/tinymce/tree/4.7.5
+Upstream version and license declaration:
+https://github.com/tinymce/tinymce/blob/4.7.5/package.json
+Unmodified upstream license text:
+https://github.com/tinymce/tinymce/blob/4.7.5/LICENSE.TXT

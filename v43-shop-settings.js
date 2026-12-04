@@ -18,7 +18,7 @@ function capture(){
  const form=document.querySelector('[data-form="v43-contact-save"]');if(!form)return;
  const values=Object.fromEntries(new FormData(form));
  if(values.project!==A.S.project||draftProject!==A.S.project)return;
- Object.assign(draft(),values,{preview:values.preview==='yes'});
+ Object.assign(draft(),values);
 }
 function cancelRead(){if(reading){uploadVersion++;reading=false;}}
 function field(name,label,value,attrs='',type='text',hint=''){
@@ -35,22 +35,20 @@ function view(){
  '<div class="v43-setting-row"><label for="v43-startTime">工作时间</label><div class="v43-setting-control v43-time-range"><input id="v43-startTime" name="startTime" type="time" value="'+E(d.startTime)+'" required aria-label="工作开始时间"><span>至</span><input id="v43-endTime" name="endTime" type="time" value="'+E(d.endTime)+'" required aria-label="工作结束时间"></div></div>'+
  field('phone','工作人员手机号',d.phone,'required inputmode="tel" maxlength="20" placeholder="请输入11位手机号"','tel')+
  '<div class="v43-setting-row v43-upload-row"><label for="v43-contact-image">工作人员企微码</label><div class="v43-setting-control"><input type="hidden" name="qrImage" value="'+E(d.qrImage||'')+'"><div class="v43-upload-area"><div class="v43-qr-thumb"><img data-v43-qr-preview src="'+E(imagePattern.test(d.qrImage||'')?d.qrImage:'')+'" alt="当前工作人员企业微信二维码"'+(!imagePattern.test(d.qrImage||'')?' hidden':'')+'></div><div><label class="v43-upload-button" for="v43-contact-image">上传二维码</label><input type="file" name="v43-contact-image" id="v43-contact-image" accept="image/png,image/jpeg,image/webp"><p class="v43-setting-hint">上传一张 JPG、PNG 或 WebP 图片，大小不超过 2 MB。<br>请保留二维码四周留白，确保清晰可识别。</p><p class="v43-upload-status" data-v43-upload-status role="status" aria-live="polite"></p></div></div></div></div>'+
- '<div class="v43-form-section"><h2>页面展示内容</h2><p>会所名称沿用当前店铺，其余提示可按服务安排调整。</p></div>'+
- field('eyebrow','页面引导语',d.eyebrow,'required maxlength="30"')+field('intro','服务说明',d.intro,'required maxlength="80"')+field('qrTitle','添加企微提示',d.qrTitle,'required maxlength="30"')+field('qrHint','扫码说明',d.qrHint,'required maxlength="60"')+
- '<div class="v43-setting-row"><span>展示标记</span><div class="v43-setting-control"><label class="v43-preview-toggle"><input type="checkbox" name="preview" value="yes"'+(d.preview?' checked':'')+'>显示资料标识</label><p class="v43-setting-hint">勾选后显示“展示资料”和“展示号码”；配置真实资料后取消勾选，即可拨打电话。</p></div></div>'+
+ field('qrTitle','添加企微提示',d.qrTitle,'required maxlength="30"')+
  '<div class="v43-setting-row v43-submit-row"><span></span><div class="v43-setting-control"><button type="submit" class="v43-primary"'+(reading?' disabled':'')+'>保存配置</button><a href="#/U14" class="v43-preview-link">查看联系会所页面 '+A.icon('arrow-right')+'</a><p class="v43-setting-hint">保存后同步当前店铺的“联系会所”页面。</p></div></div></form>';
  return '<section class="v43-shop-settings">'+tabs+'<div id="v43-panel" role="tabpanel" aria-labelledby="v43-tab-'+tab+'">'+(tab==='base'?base:form)+'</div></section>';
 }
 function validate(f){
- const data={};
- for(const [key,label,max] of [['name','工作人员姓名',20],['eyebrow','页面引导语',30],['intro','服务说明',80],['qrTitle','添加企微提示',30],['qrHint','扫码说明',60]]){
+ const previous=read(),data={eyebrow:previous.eyebrow,intro:previous.intro,qrHint:previous.qrHint};
+ for(const [key,label,max] of [['name','工作人员姓名',20],['qrTitle','添加企微提示',30]]){
   data[key]=String(f[key]||'').trim();if(!data[key]||data[key].length>max)throw Error('请填写'+label+'，不超过'+max+'字');
  }
  data.phone=String(f.phone||'').replace(/[\s()-]/g,'');if(!/^1[3-9]\d{9}$/.test(data.phone))throw Error('请输入有效的11位手机号');
  for(const key of ['startTime','endTime']){data[key]=String(f[key]||'');if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(data[key]))throw Error('请选择有效的工作时间');}
  if(data.endTime<=data.startTime)throw Error('结束时间应晚于开始时间');
  data.qrImage=String(f.qrImage||'').trim();if(!imagePattern.test(data.qrImage)||data.qrImage.length>2800000)throw Error('请上传有效的工作人员企微码');
- data.preview=f.preview==='yes';return data;
+ data.preview=previous.preview===true&&data.phone===String(previous.phone||'').replace(/[\s()-]/g,'')&&data.qrImage===previous.qrImage;return data;
 }
 function upload(field){
  draft();const version=++uploadVersion,project=A.S.project,form=field.form;if(!form||form.dataset.v43Project!==project)return;

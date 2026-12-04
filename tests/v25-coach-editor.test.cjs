@@ -1,5 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),load=require('./helpers/load.cjs');
-const setup=()=>load(fs.existsSync(__dirname+'/../v25-coach-editor.js')?['v25-coach-editor.js']:[]);
+const scripts=['v44-richtext.js','v25-coach-editor.js'];
+const setup=options=>{const ctx=load([],{...options,skipScripts:scripts});for(const file of scripts)if(fs.existsSync(__dirname+'/../'+file))require('node:vm').runInContext(fs.readFileSync(__dirname+'/../'+file,'utf8'),ctx.scope,{filename:file});return ctx;};
 function fields(A,extra={}){const X=A.v21Coaches,c=X.rows()[0],today=A.v07.iso();return {id:c.id,name:c.name,categoryId:c.categoryId,baseService:c.baseService,price:'520',duration:'60',image:c.photo,specialties:'力量与动作控制',status:'已上线',introduction:'以动作质量为核心的力量训练。',audience:'成人力量入门',coursePlan:'沟通评估\n热身准备\n力量训练\n放松反馈',trainingNotes:'请提前10分钟到场并携带毛巾。',dateStart:today,dateEnd:today,slots:'09:00\n14:00',...extra};}
 function mockForm(ctx,values){ctx.scope.document.querySelector=q=>q==='[data-form="v21-coach-save"]'?{}:null;ctx.scope.FormData=class{constructor(){return Object.entries(values);}};}
 function uploadFixture(ctx,files,mode='image'){
@@ -15,8 +16,8 @@ test('教练编辑使用商城三页签、单图主图上传，包含前台需�
  const{A,go}=setup(),c=A.v21Coaches.rows()[0],h=go('M27?id='+c.id);
  assert.match(h,/class="v25-coach-editor"/);
  for(const text of ['基本信息','课程介绍','预约排期'])assert.match(h,new RegExp('role="tab"[^>]*>'+text));
- for(const name of ['name','categoryId','baseService','price','duration','image','specialties','status','introduction','coursePlan','audience','trainingNotes','dateStart','dateEnd','slots'])assert.ok(h.includes('name="'+name+'"'),name);
- assert.equal((h.match(/type="file"/g)||[]).length,1);assert.match(h,/type="hidden" name="image"/);assert.match(h,/只上传一张/);assert.doesNotMatch(h,/图片地址|type="file"[^>]*multiple/);
+ for(const name of ['name','categoryId','baseServices','price','duration','image','specialties','status','introductionHtml','scheduleHtml'])assert.ok(h.includes('name="'+name+'"'),name);
+ assert.equal((h.match(/name="v25-coach-image"/g)||[]).length,1);assert.equal((h.match(/data-v44-richtext/g)||[]).length,2);assert.doesNotMatch(h,/name="(?:dateStart|dateEnd|slots|introduction|coursePlan|audience|trainingNotes)"/);assert.doesNotMatch(h,/<select[^>]*multiple/);assert.match(h,/type="hidden" name="image"/);assert.match(h,/只上传一张/);assert.doesNotMatch(h,/图片地址|type="file"[^>]*multiple/);
 });
 
 test('教练页签切换保留全部未保存输入，校验错误定位对应页签且不写入数据',()=>{
@@ -31,7 +32,7 @@ test('教练页签切换保留全部未保存输入，校验错误定位对应�
 test('截图所示人员排班入口使用单张主图上传并保留岗位资质排班和课程入口',()=>{
  const{A}=setup(),c=A.v21Coaches.rows()[0];let h='';A.modal=(title,body)=>h=body;A.actions['staff-edit']({id:c.id});
  assert.match(h,/v25-staff-editor/);assert.match(h,/name="v25-coach-image"/);assert.match(h,/type="hidden" name="photo"/);assert.doesNotMatch(h,/前台人物图片|图片地址|<input name="photo" type="text"/);
- for(const name of ['role','qualification','hours','service','status','specialties','introduction','coursePlan','audience'])assert.ok(h.includes('name="'+name+'"'),name);
+ for(const name of ['role','qualification','hours','service','status','specialties'])assert.ok(h.includes('name="'+name+'"'),name);assert.doesNotMatch(h,/name="(?:introduction|coursePlan|audience|trainingNotes)"/);
  assert.match(h,new RegExp('#/M27\\?id='+c.id));
 });
 
@@ -52,13 +53,13 @@ test('连续换图只接受最新结果，读取失败保留原图，离开店�
 });
 
 test('保存主图、详情、须知和排期同步到首页组件、列表、详情、服务与预约，并可重载',()=>{
- const storage={},ctx=load(fs.existsSync(__dirname+'/../v25-coach-editor.js')?['v25-coach-editor.js']:[],{storage}),{A,go}=ctx,c=A.v21Coaches.rows()[0],f=fields(A,{image:'data:image/png;base64,aW1hZ2U='});
+ const storage={},ctx=setup({storage}),{A,go}=ctx,c=A.v21Coaches.rows()[0],f=fields(A,{image:'data:image/png;base64,aW1hZ2U='});
  go('M27?id='+c.id);A.forms['v21-coach-save'](f);assert.equal(c.trainingNotes,f.trainingNotes);assert.equal(c.photo,f.image);assert.equal(c.price,52000);
  const cfg=A.S.v02.v03.merchantServices[c.serviceId];assert.equal(cfg.cover,f.image);assert.equal(cfg.usageRules,f.trainingNotes);
  for(const h of [A.v21Coaches.card(c),go('U25'),go('U26?id='+c.id)])assert.ok(h.includes(f.image));
  const detail=go('U26?id='+c.id);for(const text of [f.introduction,f.audience,f.trainingNotes,'沟通评估','520.00'])assert.ok(detail.includes(text),text);
  A.actions['v21-coach-book']({id:c.id});const booking=go('U07?id='+c.serviceId);assert.match(booking,/v21-pt-calendar/);assert.match(booking,/14:00/);
- const next=load(fs.existsSync(__dirname+'/../v25-coach-editor.js')?['v25-coach-editor.js']:[],{storage});assert.match(next.go('M27?id='+c.id),/请提前10分钟到场/);
+ const next=setup({storage});assert.match(next.go('M27?id='+c.id),/请提前10分钟到场/);
 });
 
 test('清除主图后禁止保存，切换店铺或打开另一教练不会带入旧草稿',()=>{
@@ -69,7 +70,7 @@ test('清除主图后禁止保存，切换店铺或打开另一教练不会带�
 });
 
 test('取消或离开编辑页后清理草稿，再次编辑读取人员入口刚保存的资料',()=>{
- const vm=require('node:vm'),ctx=load([],{skipScripts:['v25-coach-editor.js']}),listeners={}, {A,go,scope}=ctx;
+ const vm=require('node:vm'),ctx=load(['v44-richtext.js'],{skipScripts:['v25-coach-editor.js']}),listeners={}, {A,go,scope}=ctx;
  scope.document.addEventListener=(type,fn)=>{(listeners[type]??=[]).push(fn);};
  scope.document.dispatchEvent=()=>{for(const fn of listeners['club:before-render']||[])fn();};
  vm.runInContext(fs.readFileSync(__dirname+'/../v25-coach-editor.js','utf8'),scope);

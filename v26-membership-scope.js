@@ -20,7 +20,7 @@ function assertGrant(m,t){if(!canGrant(m,t))throw Error('权益不适用该会�
 function assertMember(id){const m=V.members.find(m=>m.id===id);if(!m||merchant()&&!belongs(m,shop()))throw Error('请选择本店会员');return m;}
 function assertCoupon(t){if(!t||t.project!==shop())throw Error('请选择本店权益');if(merchant()&&source(t)==='platform')throw Error('平台权益由平台维护，店铺仅可查看和绑定');if(!merchant()&&source(t)==='shop')throw Error('店铺权益由创建店铺维护，平台可在会员卡中关联');}
 function assertPlatform(){if(!A.route.startsWith('A'))throw Error('会员卡由平台统一创建和维护');}
-A.v26MembershipScope={creationFields,source,sourceLabel,projects,belongs,formProjects,memberForForm,canGrant,assertGrant,preserveForeignPlan,preserveForeignManual,familyProjectFields};
+A.v26MembershipScope={creationFields,source,sourceLabel,projects,belongs,formProjects,memberForForm,canGrant,assertGrant,assertCoupon,preserveForeignPlan,preserveForeignManual,familyProjectFields};
 M.members=(p=shop())=>V.members.filter(m=>belongs(m,p));
 
 // 创建来源仅用于审计，绑定权限按项目归属；商家编辑不得覆盖外项目关系。
@@ -81,7 +81,7 @@ function planChoices(m,d){return editableProjects(m).map(project=>{
  }).join('');}
 function memberRows(){const f=A.filters['v08-A07']||{},rows=(merchant()?M.members():V.members).filter(m=>(!f.query||(m.name+' '+m.phone).includes(f.query))&&(!f.status||(m.planIds||[]).some(id=>B.plans.find(p=>p.id===id)?.name.includes(f.status))));
  return '<div class="v26-policy-note">'+(merchant()?'本店会员可绑定平台分配的本店会员卡，以及本项目的平台权益、店铺权益。其他项目关系由平台统一维护。':'会员由平台统一管理，可多选归属项目；每个项目均可绑定该项目的平台权益和店铺权益，创建入口不影响权益资格。')+'</div><div class="v07-pc-toolbar"><h3>会员管理</h3>'+link('新增会员',merchant()?'M29':'A21',{},'btn')+'</div>'+form('v11-member-search','<div class="v11-inline-filter">'+input('query','会员姓名／手机号',f.query||'','search')+input('status','会籍卡名称',f.status||'','search')+'</div>','查询')+table(['会员姓名','归属项目','创建来源','联系方式','会籍有效期','已绑定会籍','权益卡包','操作'],rows.map(m=>{
- const ps=(m.planIds||[]).map(id=>B.plans.find(p=>p.id===id)).filter(p=>p&&(!merchant()||p.project===shop())),all=T.issued(m.id).filter(a=>!merchant()||a.project===shop()),active=all.filter(a=>a.remaining>0&&m.expiry>=M.iso()).reduce((n,a)=>n+a.remaining,0);
+ const ps=(m.planIds||[]).map(id=>B.plans.find(p=>p.id===id)).filter(p=>p&&(!merchant()||p.project===shop())),all=T.issued(m.id).filter(a=>!merchant()||a.project===shop()),active=all.filter(a=>X.usableAsset(a,m)).reduce((n,a)=>n+a.remaining,0);
  return [E(m.name),E(projectNames(m)),badge(m),E(m.phone),E(m.expiry),ps.map(p=>E(p.name)+'<small class="v08-cell-sub">'+E(A.projects[p.project])+'</small>').join('')||'未绑定',btn('权益卡包 · '+active,'v11-member-wallet',{id:m.id},'link'),btn('查看','v08-member-detail',{id:m.id},'link')+link('编辑',merchant()?'M29':'A21',{id:m.id},'link space')+btn('绑定权益','v07-bind-open',{id:m.id},'link space')+btn('手动推送','v11-member-push',{id:m.id},'link space')];}));}
 function changeMemberProjects(selected,values){if(merchant())throw Error('归属项目由平台统一维护');const d=Y.memberDraft();if(values){for(const k of Object.keys(d))if(k.startsWith('plan-')||k.startsWith('manualCoupon-'))delete d[k];Object.assign(d,values);}if(!Array.isArray(selected)||selected.some(p=>!A.projects[p]))throw Error('请选择有效归属项目');d.projects=JSON.stringify([...new Set(selected)]);d.project=selected.includes(d.project)?d.project:selected[0]||'';
  for(const id of keys(d,'plan-'))if(!selected.includes(B.plans.find(p=>p.id===id)?.project))delete d['plan-'+id];

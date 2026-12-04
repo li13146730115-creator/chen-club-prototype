@@ -16,7 +16,7 @@ test('运营与商家设置均有店铺基本信息，独立联系会所Tab且�
   const submenu=h.match(/<aside class="mall-submenu">([\s\S]*?)<\/aside>/)?.[1]||'';
   assert.match(submenu,new RegExp('href="#/'+route+'"'));
   assert.doesNotMatch(submenu,new RegExp('href="#/'+(route==='A37'?'M31':'A37')+'"'));
-  for(const field of ['project','name','phone','startTime','endTime','eyebrow','intro','qrTitle','qrHint','qrImage','preview'])assert.ok(h.includes('name="'+field+'"'),field);
+  for(const field of ['project','name','phone','startTime','endTime','qrTitle','qrImage'])assert.ok(h.includes('name="'+field+'"'),field);
   assert.match(h,/type="file"[^>]*name="v43-contact-image"/);assert.match(h,/保存配置/);
  }
 });
@@ -29,8 +29,8 @@ test('编辑默认读取当前U14资料，浏览编辑器不会写配置',()=>{
 
 test('保存全部联系配置同步U14并在重载后保留',()=>{
  const storage={},ctx=load([],{storage}),{A,go}=ctx;go('A37?tab=contact');A.forms['v43-contact-save'](valid());
- const html=go('U14');for(const text of ['王管家','工作时间：08:30-20:30','会所专属服务','预约咨询 · 到场协助','添加会所管家企业微信','长按识别，联系您的管家'])assert.ok(html.includes(text),text);
- assert.match(html,/src="data:image\/png;base64,aW1hZ2U="/);assert.doesNotMatch(html,/href="tel:/);
+ const html=go('U14');for(const text of ['王管家','工作时间：08:30-20:30','专属会所服务','预约咨询 · 会籍办理 · 服务协助','添加会所管家企业微信','长按识别二维码，沟通会所服务'])assert.ok(html.includes(text),text);
+ assert.match(html,/src="data:image\/png;base64,aW1hZ2U="/);assert.match(html,/href="tel:13912345678/);
  const next=load([],{storage});assert.match(next.go('U14'),/王管家/);assert.match(next.go('M31?tab=contact'),/value="08:30"/);
 });
 
@@ -57,7 +57,7 @@ test('切Tab保留未保存输入，切店不携带旧草稿',()=>{
  A.S.project='zx';go('A37?tab=contact');assert.equal(A.clubContact.draft().name,'林管家');
 });
 
-test('取消演示标识后真实配置电话可拨打，内容正确转义',()=>{
+test('更换真实联系方式后电话可拨打，内容正确转义',()=>{
  const {A,go}=load();go('M31?tab=contact');A.forms['v43-contact-save'](valid('bj',{preview:undefined,name:'王<管家>',qrTitle:'添加"企业微信"'}));
  const html=go('U14');assert.match(html,/href="tel:13912345678"/);assert.match(html,/王&lt;管家&gt;/);assert.doesNotMatch(html,/展示资料/);
 });
