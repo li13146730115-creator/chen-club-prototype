@@ -27,7 +27,7 @@ test('联系卡按项目显示已配置的工作人员资料并提供有效电�
  A.S.configs['club-contact-bj']={name:'王管家',role:'会员服务',phone:'13912345678',qrImage:'assets/staff-wecom.png'};
  A.S.configs['club-contact-zj']={name:'李管家',role:'会所前台',phone:'13812345678',qrImage:'data:image/png;base64,iVBORw0KGgo='};
  A.actions['project-select']({id:'bj'});let html=go('U14');
- assert.match(html,/王管家/);assert.match(html,/会员服务/);assert.match(html,/src="assets\/staff-wecom.png"/);
+ assert.match(html,/王管家/);assert.match(html,/>工作时间：09:00-21:00<\/p>/);assert.doesNotMatch(html,/会员服务/);assert.match(html,/src="assets\/staff-wecom.png"/);
  assert.match(html,/alt="王管家的企业微信二维码"/);assert.match(html,/href="tel:13912345678"/);
  assert.match(html,/>139 1234 5678</);assert.doesNotMatch(html,/待配置|李管家/);
  A.actions['project-select']({id:'zj'});html=go('U14');assert.match(html,/李管家/);assert.match(html,/href="tel:13812345678"/);assert.doesNotMatch(html,/王管家|13912345678/);
