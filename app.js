@@ -48,7 +48,7 @@ function offer(s,identity=S.identity,variant=''){
 }
 let route='U01',params=new URLSearchParams(),renderers={},actions={},forms={},draft=null,filters={},lastFocus,headerObserver;
 let receivingState=false;
-const save=()=>{if(receivingState)return;try{const value=JSON.stringify(S);if(localStorage.getItem(KEY)!==value)localStorage.setItem(KEY,value)}catch(e){toast('浏览器未允许本地保存，本次会话仍可演示')}};
+const save=()=>{if(receivingState)return;try{const value=JSON.stringify(S);if(localStorage.getItem(KEY)!==value)localStorage.setItem(KEY,value);return true}catch(e){toast('浏览器未允许本地保存，本次会话仍可演示');return false}};
 const go=(id,args={})=>{const h=href(id,args);if(location.hash===h)render();else location.hash=h;};
 const toast=text=>{const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3600)};
 function close(){document.querySelectorAll('#overlay,#phone-overlay').forEach(el=>el.innerHTML='');if(lastFocus&&lastFocus.isConnected)lastFocus.focus();}
@@ -77,7 +77,7 @@ function render(){
 }
 // The mall uses an 80px module rail, 206px submenu, 50px header and 34px tabs.
 function desktopShell(page,content){
- const groups=Club.navigationGroups||[
+ const groups=(Club.navigationGroups||[
   {title:'工作台',icon:'s-home',ids:['A01']},
   {title:'项目服务',icon:'goods',ids:['A02','A03','A06','A23']},
   {title:'会员权益',icon:'user',ids:['A04','A05','A07','A20','A21']},
@@ -86,7 +86,7 @@ function desktopShell(page,content){
   {title:'财务',icon:'s-finance',ids:['A11']},
   {title:'系统',icon:'setting',ids:['A12','A17','A18','A19']},
   {title:'商家运营',icon:'connection',ids:['M04','M05','M06','M07','M08','M09','M10','M01','M02','M03']}
- ];
+ ]).map(g=>g.roleScoped?{...g,ids:g.ids.filter(id=>pages.some(p=>p.id===id&&p.role===page.role))}:g).filter(g=>g.ids.length);
  const group=groups.find(g=>g.ids.includes(({A27:'A08',A28:'A08',A29:'A05',A30:'A07',A21:'A07',A34:'A33',A31:'A08',M14:'M13',M17:'M16',M18:'M16'})[page.id]||page.id))||groups[0];
  return `<div class="mall-shell">
  <nav class="mall-rail" aria-label="后台模块"><a class="mall-brand" href="${href(Club.operatorEntry?.()||'A08')}">${Club.v20Brand?Club.v20Brand.wordmark('rail'):'宸CLUB'}</a>${groups.map(g=>`<a href="${href(g.ids[0])}" class="${g===group?'on':''}">${Club.icon(g.icon)}<span>${g.title}</span></a>`).join('')}<div class="mall-rail-bottom">${btn('页面目录','directory',{},'mall-directory')}</div></nav>
