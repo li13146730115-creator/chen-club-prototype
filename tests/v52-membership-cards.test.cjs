@@ -16,7 +16,7 @@ test('切换儿童卡同步首页、我的、权益标题和会员码，账号�
  const {A,C,child,go}=setup(),profile=JSON.stringify(A.S.profile),identity=A.S.identity;
  C.select(C.list().find(c=>c.memberId===child.id).key);
  assert.equal(C.current().planName,'儿童会员卡');assert.equal(JSON.stringify(A.S.profile),profile);assert.equal(A.S.identity,identity);
- for(const route of ['U01','U03','U12']){const h=go(route);assert.match(h,/儿童会员卡/);assert.match(h,/同号儿童/);assert.match(h,/v52-card-switch/);}
+ for(const route of ['U01','U03','U12']){const h=go(route);assert.match(h,/儿童会员卡/);assert.doesNotMatch(h,/同号儿童|持卡人 ·/);assert.match(h,/v52-card-switch/);}
  let body;A.modal=(_title,h)=>{body=h;};A.actions['member-code']();assert.ok(body.includes(C.code()));assert.match(body,/儿童会员卡/);assert.match(body,/同号儿童/);
 });
 test('列表按完整手机号和会所隔离，不把其他家人的卡当同号卡',()=>{
@@ -41,9 +41,9 @@ test('选择按手机号及会所记住，刷新可恢复且别的账号不继�
 test('保存返回false或抛错时回滚选择，弹层不关闭',()=>{
  for(const mode of ['false','throw']){const {A,C,child}=setup(),before=C.current().key;A.save=()=>{if(mode==='throw')throw Error('存储异常');return false;};let closed=false;A.close=()=>{closed=true;};assert.throws(()=>C.select(C.list().find(c=>c.memberId===child.id).key),/保存|存储/);assert.equal(C.current().key,before);assert.equal(closed,false);}
 });
-test('弹层标明当前卡、持卡人、有效期和儿童，关闭和选择当前卡不改资料',()=>{
+test('弹层保留当前卡、有效期和儿童标记，卡上不显示持卡人姓名',()=>{
  const {A,C,child}=setup();child.expiry='2000-01-01';let h;A.modal=(_t,b)=>{h=b;};A.actions['v52-card-open']();
- assert.match(h,/当前使用/);assert.match(h,/同号儿童/);assert.match(h,/有效至/);assert.match(h,/儿童/);assert.match(h,/disabled/);
+ assert.match(h,/当前使用/);assert.doesNotMatch(h,/同号儿童|林女士|持卡人/);assert.match(h,/有效至/);assert.match(h,/儿童/);assert.match(h,/disabled/);
  const before=JSON.stringify(A.S.profile);C.select(C.current().key);assert.equal(JSON.stringify(A.S.profile),before);
 });
 test('单卡仍可查看，无有效卡和游客不展示可使用的虚假卡码',()=>{
@@ -68,7 +68,7 @@ test('切换展示卡不改活动账号报价及历史订单',()=>{
 test('卡名和持卡人含HTML及替换符时仍显示安全的单张卡',()=>{
  const {A,C,child,M}=setup();child.name='$&<小宸>';M.B.plans.find(p=>p.id==='CHILD-PLAN').name='$&儿童卡<script>';
  C.select(C.list().find(c=>c.memberId===child.id).key);const h=A.v05.membership();
- assert.equal((h.match(/class="v09-wallet-card"/g)||[]).length,1);assert.ok(h.includes('$&amp;儿童卡&lt;script&gt;'));assert.ok(h.includes('$&amp;&lt;小宸&gt;'));assert.doesNotMatch(h,/<script>/);
+ assert.equal((h.match(/class="v09-wallet-card"/g)||[]).length,1);assert.ok(h.includes('$&amp;儿童卡&lt;script&gt;'));assert.ok(!h.includes('$&amp;&lt;小宸&gt;'));assert.doesNotMatch(h,/<script>/);
 });
 test('显式同号双卡演示使用独立档案，不改原会员资料且重复加载不重复建卡',()=>{
  const {A}=load(),before=JSON.stringify(A.S.v02.members),C=A.membershipCards;assert.ok(C);C.seedDemo();

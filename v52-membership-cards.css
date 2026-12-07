@@ -1,18 +1,18 @@
-/* 沿用既有暖棕卡面，仅为选择入口、持卡人及手机内列表增加样式。 */
+/* 沿用既有暖棕卡面，仅为选择入口、儿童标记及手机内列表增加样式。 */
 .v52-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 20px;color:#796b60;font-size:12px}
 .v52-card-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-height:44px;padding:8px 2px;border:0;background:transparent;color:#78573c;font:500 14px/1.4 var(--brand-ui,sans-serif);cursor:pointer;white-space:nowrap}
 .v52-card-switch span{font-size:18px}.v52-card-switch:focus-visible,.v52-card-option:focus-visible{outline:2px solid #856850;outline-offset:2px}
-.v52-card-holder{display:flex;align-items:center;gap:7px;font:12px/1.5 var(--brand-ui,sans-serif);letter-spacing:0;overflow-wrap:anywhere}
-.v52-card-holder em{display:inline-block;flex-shrink:0;padding:1px 6px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:1.4;font-style:normal}
+.v52-card-kind{display:flex;align-items:center;gap:7px;font:12px/1.5 var(--brand-ui,sans-serif);letter-spacing:0;overflow-wrap:anywhere}
+.v52-card-kind em{display:inline-block;flex-shrink:0;padding:1px 6px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:1.4;font-style:normal}
 .v52-membership .v09-wallet-card{padding-top:10px!important}.v52-membership .v09-wallet-card>b{font-size:20px!important;line-height:1.3!important}
-.v52-membership .v09-wallet-card .v52-card-holder{margin-top:1px;color:inherit}.v52-membership .v09-wallet-card>time{margin-top:1px;font-size:12px!important}
+.v52-membership .v09-wallet-card .v52-card-kind{margin-top:1px;color:inherit}.v52-membership .v09-wallet-card>time{margin-top:1px;font-size:12px!important}
 .v52-child-card .v09-wallet-card{background:linear-gradient(115deg,#e9dcc5,#d4bda0)!important;color:#624b38!important}.v52-child-card .v09-wallet-code,.v52-child-card .v09-wallet-card>time{color:#624b38!important}
 .v52-switch-intro{margin:0 0 14px;color:#786b61;font-size:14px}.v52-card-list{display:grid;gap:12px}
 .v52-card-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:112px;padding:16px;text-align:left;border:1px solid #ded3c8;border-radius:10px;background:#fcfaf6;color:#443a32;cursor:pointer}
 .v52-card-option.on{border-color:#856850;background:#f2eadf;box-shadow:inset 0 0 0 1px #856850}.v52-card-option:disabled{cursor:default;background:#f4f2ef;color:#8b8179}
-.v52-card-option-main{display:grid;gap:7px;min-width:0}.v52-card-option-main>b{font:500 20px/1.4 var(--brand-heading,serif);overflow-wrap:anywhere}.v52-card-option-main>time{font-size:12px;color:#786b61}.v52-card-option .v52-card-holder{font-size:14px}
+.v52-card-option-main{display:grid;gap:7px;min-width:0}.v52-card-option-main>b{font:500 20px/1.4 var(--brand-heading,serif);overflow-wrap:anywhere}.v52-card-option-main>time{font-size:12px;color:#786b61}.v52-card-option .v52-card-kind{font-size:14px}
 .v52-card-mark{flex:0 0 auto;max-width:70px;color:#78573c;font-size:12px;line-height:1.6;text-align:right}.v52-card-option:disabled .v52-card-mark{color:#8b8179}.v52-switch-cancel{margin-top:18px;min-height:44px}
-.v52-card-context{display:flex!important;align-items:center!important;justify-content:space-between;gap:8px!important;margin:4px 0 10px!important}.v52-card-context .v52-card-holder{font-size:12px}.v52-card-context .v52-card-switch{color:inherit}
-.v07-profile-meta>div:has(.v52-card-holder){display:grid;gap:5px;min-width:0}.v07-profile-meta>div:has(.v52-card-holder)>b{color:inherit}.v07-profile-meta .v52-card-switch{color:inherit}.v07-profile-meta time{font-size:12px}
+.v52-card-context{display:flex!important;align-items:center!important;justify-content:space-between;gap:8px!important;margin:4px 0 10px!important}.v52-card-context .v52-card-kind{font-size:12px}.v52-card-context .v52-card-switch{color:inherit}
+.v07-profile-meta>.v52-selected-card{display:grid;gap:5px;min-width:0}.v07-profile-meta>.v52-selected-card>b{color:inherit}.v07-profile-meta .v52-card-switch{color:inherit}.v07-profile-meta time{font-size:12px}
 .v52-member-code{text-align:center}.v52-member-code>h3{font-size:20px;margin:0 0 8px}.v52-member-code>p{margin:8px 0 14px}.v52-member-code>time,.v52-code-note{font-size:12px;color:#786b61}.v52-member-code .owner-member-qr{margin:12px auto;max-width:220px;max-height:220px}
-@media(max-width:360px){.v52-card-option{padding:12px;gap:6px}.v52-card-option-main>b{font-size:18px}.v52-card-option .v52-card-holder{font-size:12px}.v52-card-mark{max-width:none;font-size:11px;white-space:nowrap}.v52-card-footer{padding:0 12px}.v52-card-context{flex-wrap:wrap}.v52-card-footer>span{font-size:11px}}
+@media(max-width:360px){.v52-card-option{padding:12px;gap:6px}.v52-card-option-main>b{font-size:18px}.v52-card-option .v52-card-kind{font-size:12px}.v52-card-mark{max-width:none;font-size:11px;white-space:nowrap}.v52-card-footer{padding:0 12px}.v52-card-context{flex-wrap:wrap}.v52-card-footer>span{font-size:11px}}

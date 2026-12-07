@@ -5,16 +5,16 @@ A.v47RuleContent??={};
 Object.assign(A.v47RuleContent,{
  U01:{summary:'按当前会所的已发布装修展示服务、会籍入口与近期预约。',sections:[
   {title:'内容与身份',items:['首页组件读取当前项目的发布配置；装修预览使用草稿，保存草稿不会代替发布。','会籍本人及家庭身份的卡面进入权益页；普通单次体验卡进入卡包，中建无会籍卡面提供联系会所开通入口。','近期预约只取已支付、待履约且预约日期不早于今天的服务预约，按日期与时间排序；商品订单不进入该模块。']},
-  {title:'点击与项目切换',items:['服务卡进入对应服务详情，私教卡进入课程介绍；更多入口带组件类型进入目录，活动月历进入独立日历页。','轮播仅在配置了链接时跳转，圆点切换当前图片；服务和私教内容仍按当前店铺及上线状态取数。','会员卡默认展示一张，点击切换会员卡打开当前手机号在本会所的已绑定卡列表；成人和儿童可独立持卡，切换同步卡名、持卡人、有效期及会员码，并记住选择。','失效、冻结、未生效或下架卡不可选；原卡解绑后回退有效卡，切换不改账号及活动多卡最低适用价。','切换会所会切换项目会话并清理本次结算、规格及用券上下文；中建游客可从首页进入会所商城。']}
+  {title:'点击与项目切换',items:['服务卡进入对应服务详情，私教卡进入课程介绍；更多入口带组件类型进入目录，活动月历进入独立日历页。','轮播仅在配置了链接时跳转，圆点切换当前图片；服务和私教内容仍按当前店铺及上线状态取数。','会员卡默认展示一张，点击切换会员卡打开当前手机号在本会所的已绑定卡列表；成人和儿童可独立持卡，切换同步卡名、有效期及会员码，卡面不显示持卡人姓名，并记住选择。','失效、冻结、未生效或下架卡不可选；原卡解绑后回退有效卡，切换不改账号及活动多卡最低适用价。','切换会所会切换项目会话并清理本次结算、规格及用券上下文；中建游客可从首页进入会所商城。']}
  ],evidence:[{file:'v52-membership-cards.js',symbol:'function select'},{file:'v07-decoration.js',symbol:'v07-decor-publish'},{file:'v05-adjustments.js',symbol:'function membership'},{file:'v08-decoration.js',symbol:'U.recent'},{file:'v24-customer.js',symbol:'restoreProject'}],related:['U03','U05','U09','U25','U37','U42']},
  U02:{summary:'切换原型中的成人、儿童及会籍身份，查看会籍办理入口。',sections:[
   {title:'身份展示',items:['页面展示当前项目及身份说明；表单提供会籍成人、会籍儿童、无会籍成人、无会籍儿童四种演示身份。','会籍本人、家庭成员、非会员按钮维护角色；非会员对应无会籍成人，家庭成员角色与儿童身份分别影响会籍展示。']},
   {title:'操作与边界',items:['提交身份表单只更新演示身份、退出游客状态并返回首页；该动作不发起真实业主认证或开通会籍卡。','姓名与11位数字手机号为页面必填字段；咨询会籍办理打开会所咨询流程，具体权益仍由已绑定会籍、卡券和服务报价决定。']}
  ],evidence:[{file:'mobile.js',symbol:'function identity'},{file:'mobile.js',symbol:'A.forms.identity'},{file:'v04-adjustments.js',symbol:'v04-member-role'}],related:['U01','U03','U14','U39']},
  U03:{summary:'在会籍概览下，查看当前会所的个人权益、卡券状态与核销记录。',sections:[
-  {title:'概览与权益来源',items:['概览展示当前选中的会员卡名称与持卡人，可打开同手机号卡列表切换。权益资产、核销记录、加入天数及家庭成员数量仍按登录账号汇总，切换展示卡不改资产归属。','列表合并当前店铺已发卡券、自购次卡与有效会籍专享服务价；会籍价权益与有限次卡券分别显示，不把专享价当剩余次数。','运动健康、商务社交、休闲康养按权益分类筛选；全部权益不限制分类，自购权益按来源筛选。']},
+  {title:'概览与权益来源',items:['概览展示当前选中的会员卡名称，不展示持卡人姓名，可打开同手机号卡列表切换。权益资产、核销记录、加入天数及家庭成员数量仍按登录账号汇总，切换展示卡不改资产归属。','列表合并当前店铺已发卡券、自购次卡与有效会籍专享服务价；会籍价权益与有限次卡券分别显示，不把专享价当剩余次数。','运动健康、商务社交、休闲康养按权益分类筛选；全部权益不限制分类，自购权益按来源筛选。']},
   {title:'状态与使用',items:['待使用、已核销、已失效分开查看；存在尚未到使用起始时间的券时增加未生效页签，已核销页展示本人的实际核销明细。','卡面隐藏服务销售价，保留券面值、折扣或剩余／总次数；使用规则进入权益详情，去使用按该券适用范围进入服务预约或商品详情。','通用券和品类券先进入适用商品与服务目录；领券中心入口只打开可领取券列表，不在进入权益页时自动领取。']}
- ],evidence:[{file:'v52-membership-cards.js',symbol:'const summary=holder(c)+trigger()'},{file:'v09-owner.js',symbol:'U03:'},{file:'v10-business.js',symbol:'function wallet'},{file:'v10-owner-wallet.js',symbol:'function wallet'},{file:'v14-owner.js',symbol:'function rights'},{file:'v46-shop-coupons.js',symbol:'const wallet=T.wallet'}],related:['U04','U05','U07','U20','U43']},
+ ],evidence:[{file:'v52-membership-cards.js',symbol:'const summary=cardBadge(c)+trigger()'},{file:'v09-owner.js',symbol:'U03:'},{file:'v10-business.js',symbol:'function wallet'},{file:'v10-owner-wallet.js',symbol:'function wallet'},{file:'v14-owner.js',symbol:'function rights'},{file:'v46-shop-coupons.js',symbol:'const wallet=T.wallet'}],related:['U04','U05','U07','U20','U43']},
  U04:{summary:'解释所选个人权益的额度、期限、范围及使用入口。',sections:[
   {title:'详情内容',items:['按卡券编号在当前卡包中查找；展示封面、名称、适用会所、有效期及卡券保存的使用规则。','有限次权益显示剩余／总量，会籍专享服务显示不限次免费预约或会籍价；金额券另显示券类型、面值或折扣、使用门槛，有规格限制时显示适用规格。']},
   {title:'使用与不可用状态',items:['只有状态为待使用的权益提供立即使用；未生效券展示开始时间，其他不可用券展示失效或用完提示。','使用入口重新校验权益状态；服务权益带入预约及规格，商品权益进入商品详情，通用或品类券先选择适用内容。','编号未在新卡包中找到时回退既有资产详情，因此历史资产详情可能显示资产来源和变更记录。']}
@@ -49,7 +49,7 @@ Object.assign(A.v47RuleContent,{
   {title:'数量、场景与异常',items:['单规格商品加号直接增加数量，多规格商品打开规格弹层；减号遇到多种已选规格时先选择要减少的规格。','购物车按桌码上下文隔离，菜单价及会员价格沿用共用报价；修改桌码后旧规格选择不能直接确认。','商品下架、菜单停用、展示类别隐藏或不在当前菜单内时，选购、报价、提交和支付均会重新校验并拒绝失效内容。']}
  ],evidence:[{file:'v13-scan.js',symbol:'function menuView'},{file:'v14-scan.js',symbol:'function menu'},{file:'v14-scan.js',symbol:'v14-menu-qty'},{file:'v13-scan-model.js',symbol:'function validate'}],related:['U06','U07','U29','U33']},
  U12:{summary:'集中展示当前账户和会籍，以及预约、订单、权益和会所服务入口。',sections:[
-  {title:'资料与会籍',items:['资料卡读取当前账户头像、昵称与联系方式，会籍卡名、持卡人及有效期读取当前选中的会员卡，可点击切换会员卡；点击资料进入账户设置。','中建游客资料卡显示请点击登录；中建登录手机号在资料卡脱敏，游客或暂无会籍时不显示会员码按钮。']},
+  {title:'资料与会籍',items:['资料卡读取当前账户头像、昵称与联系方式，会籍卡名及有效期读取当前选中的会员卡，卡片不展示持卡人姓名，可点击切换会员卡；点击资料进入账户设置。','中建游客资料卡显示请点击登录；中建登录手机号在资料卡脱敏，游客或暂无会籍时不显示会员码按钮。']},
   {title:'入口与去向',items:['我的预约、我的卡包、我的订单和我的关注分别进入对应独立页面；更多订单入口在当前个人页已被移除，但原路由仍保留。','其他权益列表包含家庭成员、联系会所、地址管理、钱包和领券中心；商家端入口打开商家工作台，消息和设置位于页面工具区。','点击会员码出示当前卡的会所、持卡人和卡种编码，二维码内也可切换会员卡；中建无会籍卡面的开通会员进入联系会所，不直接产生付费会籍。']}
  ],evidence:[{file:'v52-membership-cards.js',symbol:'function open'},{file:'v07-owner.js',symbol:'function profile'},{file:'v09-owner.js',symbol:'U12:'},{file:'v11-owner.js',symbol:'function profile'},{file:'v24-customer.js',symbol:'function customerProfile'},{file:'v46-shop-coupons.js',symbol:'v46-profile-entry'}],related:['U10','U15','U19','U20','U24','U39','U40','U43','S01']},
  U13:{summary:'查看持卡人与已关联家庭成员，新增或调整通过联系会所办理。',sections:[
