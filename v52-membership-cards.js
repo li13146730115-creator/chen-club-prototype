@@ -37,7 +37,7 @@ function parseCode(value){
  if(!m||!p||!m.identity?.startsWith('m')||!m.planIds?.includes(p.id)||state(m,p)!=='可使用')throw Error('会员卡已不可用，请重新出示有效会员码');
  return {memberId,planId,holder:m.name,planName:p.name,expiry:m.expiry,isChild:m.identity.endsWith('c')};
 }
-const trigger=(inside=false)=>'<button type="button" class="v52-card-switch'+(inside?' v52-card-switch-inside':'')+'" data-action="v52-card-open" aria-haspopup="dialog">切换会员卡 <span aria-hidden="true">⇄</span></button>';
+const trigger=(inside=false)=>'<button type="button" class="v52-card-switch'+(inside?' v52-card-switch-inside':'')+'" data-action="v52-card-open" aria-haspopup="dialog" aria-label="切换会员卡">'+(inside?'切换':'切换会员卡')+' <span aria-hidden="true">⇄</span></button>';
 const cardBadge=c=>c.isChild?'<small class="v52-card-kind"><em>儿童</em></small>':'';
 function open(){
  if(A.S.guest)return A.go('U02');
