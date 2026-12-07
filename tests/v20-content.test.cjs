@@ -9,16 +9,16 @@ const otherBenefits=h=>h.match(/<div class="owner-personal-links">([^]*?)<\/div>
 test('我的服务新增商家端入口至现有 S01，原会员卡与钱包列表保持完整',()=>{
  const before=load([],{skipScripts:['v20-content.js']}),{A,go}=setup();before.go('U12');go('U12');
  const h=A.views.U12(),grid=serviceGrid(h),ids=[...grid.matchAll(/href="#\/(\w+)"/g)].map(m=>m[1]);
- assert.deepEqual(ids,['U10','U20','U24','U36','S01']);assert.match(grid,/<span>商家端<\/span>/);
+ assert.deepEqual(ids,['U10','U20','U24','U36','S01','U47']);assert.match(grid,/<span>商家端<\/span>/);
  assert.match(h,/owner-personal-grid[^"<]*v20-personal-grid/);
  assert.equal(profileCard(h),profileCard(before.A.views.U12()));assert.equal(otherBenefits(h),otherBenefits(before.A.views.U12()));
  assert.match(otherBenefits(h),/v19-wallet-profile-entry[^]*?U40/);assert.ok(go('S01').includes('工单处理'));
 });
 
 test('服务页只移除顶部活动月历入口，首页月历及 U37 排期仍可进入',()=>{
- const{A,go}=setup();go('U05');const h=A.views.U05();assert.doesNotMatch(h,/v14-calendar-entry|href="#\/U37"/);
+ const{A,go}=setup();go('U05');const h=A.views.U05();assert.doesNotMatch(h,/v14-calendar-entry|href="#\/U37\?month=/);
  for(const label of ['会所服务','关注会所','近期预约','v11-service-carousel','v19-service-category'])assert.ok(h.includes(label),label);
- assert.match(go('U01'),/v14-calendar-entry[^]*?href="#\/U37"/);assert.match(go('U37'),/活动月历/);
+ assert.match(go('U01'),/v49-calendar-component[^]*?href="#\/U37\?month=/);assert.match(go('U37'),/活动月历/);
 });
 
 test('邀请函沿用真实邀请人与公开安排，局部排版保留地图和失效提示',()=>{

@@ -19,7 +19,7 @@ test('旧首页发布快照及草稿的组件保留上一版结构、正文和�
   for(const bucket of ['drafts','published']){
    const config=copy(old.A.decor.draft());
    for(const c of config.components){
-    if(c.type==='banner')continue;
+    if(['banner','calendar'].includes(c.type))continue; // 日历在4.49中升级为真实月历组件，由专项验证。
     for(const style of [0,1]){
      c.style=style;
      const expected=old.A.decor.component(copy(c),false,true);

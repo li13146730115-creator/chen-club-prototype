@@ -19,6 +19,7 @@ function endTime(serviceId,variant,time){
  return String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
 }
 function guardSlot(previous,next){
+ if(previous&&A.activityBooking?.hasReservations(previous)&&(next.contentKind==='article'||['eventDate','eventTime','eventEnd','address'].some(k=>(previous[k]||'')!==(next[k]||''))))fail('活动已有报名，场次和用途不可修改','eventDate');
  if(previous&&hasOrders(previous)&&['serviceId','variant','resource','eventDate','eventTime','eventEnd'].some(k=>(previous[k]||'')!==(next[k]||'')))fail('活动已有预约，场次不可修改；请新建活动安排其他场次','eventDate');
 }
 function validate(f,existing){
@@ -75,12 +76,12 @@ A.forms['v03-article-save']=f=>{
  const previous=f.id?records().find(a=>a.id===f.id):null;
  if(isActivity(previous)&&f.contentKind==='article'){guardSlot(previous,{...previous,...f});return articleSave(f);}
  if(f.contentKind==='activity'||isActivity(previous)){
-  const a=save({...previous,...f,project:f.project||A.S.project});A.go('A16');return a;
+  const a=A.activityManager.save({...previous,...f,project:f.project||A.S.project});A.go('A16');return a;
  }
  return articleSave(f);
 };
 const articleToggle=A.actions['v03-article-toggle'];A.actions['v03-article-toggle']=d=>{
  const a=records().find(a=>a.id===d.id);if(!isActivity(a))return articleToggle(d);
- const saved=setStatus({id:d.id,project:d.project||A.S.project,status:a.status==='已发布'?'草稿':'已发布'});A.render();return saved;
+ const saved=A.activityManager.setStatus({id:d.id,project:d.project||A.S.project,status:a.status==='已发布'?'草稿':'已发布'});A.render();return saved;
 };
 })();

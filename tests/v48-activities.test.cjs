@@ -131,7 +131,7 @@ test('新表单用回车提交时采用当前提交按钮意图，编辑器服�
 
 test('首页当前活动入口实时展示本月发布数量，发布和下架同步且保持原位置',()=>{
  const {A,go}=load(),M=manager(A),month=A.v07.iso().slice(0,7),count=A.v14Experience.eventRows().filter(a=>a.eventDate?.startsWith(month)).length;
- let h=go('U01');assert.ok(h.includes('本月 '+count+' 场活动'));const before=h.indexOf('v14-calendar-entry'),today=h.indexOf('component-today');assert.ok(before>today);
+ let h=go('U01');assert.ok(h.includes('本月 '+count+' 场活动'));const before=h.indexOf('v49-calendar-component'),today=h.indexOf('component-today');assert.ok(before>today);
  const a=M.save(valid(A));h=go('U01');assert.ok(h.includes('本月 '+(count+1)+' 场活动'));
  M.setStatus({id:a.id,project:'bj',status:'草稿'});assert.ok(go('U01').includes('本月 '+count+' 场活动'));
  assert.doesNotMatch(go('U05'),/v14-calendar-entry/);

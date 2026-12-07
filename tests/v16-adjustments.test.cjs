@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),load=requir
 
 test('首页泳池今日可约卡片及装修预览显示真实已预约人数并复用后台开关',()=>{const{A,go}=load(),s=A.v07.service('BJX01'),date=A.v08.days(s)[0],time=A.v08.times(s)[0];A.S.orders.push({id:'V16-POOL-BOOKED',project:A.S.project,service:s.id,resource:s.id+'-1',date,time,duration:60,people:4,status:'待履约',paid:true,amount:0});let h=go('U01');assert.match(h,/home-today-card[^]*?v16-pool-card-count[^]*?已预约[^]*?4[^]*?20/);const c={id:'test-pool',type:'today',visible:true,count:2,ids:['BJX01'],style:0};assert.match(A.decor.component(c,true,true),/v16-pool-card-count/);A.S.v02.v03.merchantServices.BJX01.showBookingCount=false;h=go('U01');assert.doesNotMatch(h,/v16-pool-card-count/);});
 
-test('首页活动月历位于今日可约区域之后，保留原卡片及顺序',()=>{const{A,go}=load();const h=go('U01'),today=h.indexOf('component-today'),calendar=h.indexOf('v14-calendar-entry'),following=h.indexOf('component-content',today);assert.ok(today>=0);assert.ok(calendar>today);assert.ok(following>calendar);});
+test('首页活动月历位于今日可约区域之后，保留原卡片及顺序',()=>{const{A,go}=load();const h=go('U01'),today=h.indexOf('component-today'),calendar=h.indexOf('v49-calendar-component'),following=h.indexOf('component-content',today);assert.ok(today>=0);assert.ok(calendar>today);assert.ok(following>calendar);});
 
 test('无待预约数据时首页近期预约展示有边界的空状态与服务入口',()=>{const{A,go}=load();for(const o of A.S.orders)if(o.project===A.S.project&&o.status==='待履约')o.status='已完成';const h=go('U01');assert.match(h,/v16-recent-empty/);assert.match(h,/暂无近期预约/);assert.match(h,/发现服务/);});
 
