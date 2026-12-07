@@ -11,6 +11,11 @@ test('同手机号独立成人儿童卡及同一会员多卡均可选，默认�
  assert.equal(C.list().length,2);assert.equal(C.current().memberId,parent.id);
  parent.planIds.push('V07-PLAN-bj-0');assert.equal(C.list().length,3);
  const h=A.v05.membership();assert.equal((h.match(/class="v09-wallet-card"/g)||[]).length,1);assert.match(h,/宸阖卡/);assert.match(h,/切换会员卡/);
+ assert.doesNotMatch(h,/v52-card-footer|当前会员卡/);
+ assert.match(h,/<div class="v05-member-card[^>]*>[\s\S]*data-action="v52-card-open"[\s\S]*v09-wallet-pocket/);
+ for(const link of h.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g))assert.doesNotMatch(link[0],/<button\b/);
+ const compact=A.v07Decoration.component({type:'membership',visible:true,v11Style:true,style:0});
+ assert.match(compact,/<div class="v11-membership-compact[^>]*>[\s\S]*data-action="v52-card-open"/);assert.doesNotMatch(compact,/v52-card-footer|当前会员卡/);
 });
 test('切换儿童卡同步首页、我的、权益标题和会员码，账号不改变',()=>{
  const {A,C,child,go}=setup(),profile=JSON.stringify(A.S.profile),identity=A.S.identity;

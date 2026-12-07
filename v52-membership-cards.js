@@ -37,9 +37,8 @@ function parseCode(value){
  if(!m||!p||!m.identity?.startsWith('m')||!m.planIds?.includes(p.id)||state(m,p)!=='可使用')throw Error('会员卡已不可用，请重新出示有效会员码');
  return {memberId,planId,holder:m.name,planName:p.name,expiry:m.expiry,isChild:m.identity.endsWith('c')};
 }
-const trigger=()=>'<button type="button" class="v52-card-switch" data-action="v52-card-open" aria-haspopup="dialog">切换会员卡 <span aria-hidden="true">⇄</span></button>';
+const trigger=(inside=false)=>'<button type="button" class="v52-card-switch'+(inside?' v52-card-switch-inside':'')+'" data-action="v52-card-open" aria-haspopup="dialog">切换会员卡 <span aria-hidden="true">⇄</span></button>';
 const cardBadge=c=>c.isChild?'<small class="v52-card-kind"><em>儿童</em></small>':'';
-function footer(){const c=current();return c?'<div class="v52-card-footer"><span>当前会员卡'+(list().length>1?' · 共 '+list().length+' 张':'')+'</span>'+trigger()+'</div>':'';}
 function open(){
  if(A.S.guest)return A.go('U02');
  const rows=list(),selected=current();
@@ -67,13 +66,14 @@ A.v05.membership=forced=>{
  const c=current();if(!c)return A.v05.noMembership();
  let h=previousCard(forced);
  h=h.replace(/<a\b[^>]*class="v09-wallet-card"[^>]*>[\s\S]*?<\/a>/,()=>'<a href="'+A.href('U03')+'" class="v09-wallet-card" title="'+E(c.planName)+'"><b>'+E(displayTitle(c))+'</b>'+cardBadge(c)+'<time datetime="'+E(c.expiry)+'">有效至 '+E(c.expiry)+'</time></a>');
- return '<div class="v52-membership'+(c.isChild?' v52-child-card':'')+'">'+h+footer()+'</div>';
+ h=h.replace('<span class="v09-wallet-pocket"',()=>trigger(true)+'<span class="v09-wallet-pocket"');
+ return '<div class="v52-membership'+(c.isChild?' v52-child-card':'')+'">'+h+'</div>';
 };
 // 简约横卡和云遮月卡套均读取同一选择，装修预览也遵循现有组件链。
 const component=A.v07Decoration.component;
 A.v07Decoration.component=(c,...args)=>{
- const h=component(c,...args);if(c.type!=='membership'||!h||h.includes('v52-card-footer')||!current())return h;
- return h.replace(/(<a\b[^>]*class="v12-member-copy"[^>]*>)([\s\S]*?)(<\/a>)/,(_all,start,body,end)=>start+body.replace('</b>','</b>'+cardBadge(current()))+end).replace(/<\/section>$/,footer()+'</section>');
+ const h=component(c,...args);if(c.type!=='membership'||!h||h.includes('v52-card-switch-inside')||!current())return h;
+ return h.replace('class="v11-membership-compact"','class="v11-membership-compact v52-card-with-switch"').replace(/(<a\b[^>]*class="v12-member-copy"[^>]*>)([\s\S]*?)(<\/a>)/,(_all,start,body,end)=>start+body.replace('</b>','</b>'+cardBadge(current()))+end).replace(/(<\/div>)(<\/section>)$/,()=>trigger(true)+'</div></section>');
 };
 for(const route of ['U03','U12']){
  const view=A.views[route];A.register({[route]:()=>{

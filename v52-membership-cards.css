@@ -1,7 +1,16 @@
 /* 沿用既有暖棕卡面，仅为选择入口、儿童标记及手机内列表增加样式。 */
-.v52-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 20px;color:#796b60;font-size:12px}
 .v52-card-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;min-height:44px;padding:8px 2px;border:0;background:transparent;color:#78573c;font:500 14px/1.4 var(--brand-ui,sans-serif);cursor:pointer;white-space:nowrap}
 .v52-card-switch span{font-size:18px}.v52-card-switch:focus-visible,.v52-card-option:focus-visible{outline:2px solid #856850;outline-offset:2px}
+.v52-membership .v05-member-card.v09-membership-wallet{height:132px!important}
+.v52-membership .v09-wallet-card{height:140px}
+.v52-membership .v09-wallet-code{top:16px}
+.v52-membership .v09-wallet-pocket{top:116px}
+.v52-membership .v52-card-switch-inside{position:absolute;z-index:4;right:38px;top:68px;color:#f6efe4}
+.v52-membership .v09-membership-wallet.family .v52-card-switch-inside{color:#765c45}
+.v52-membership .v09-wallet-card>.v52-card-kind{position:absolute;left:17px;top:78px}
+.v11-membership-compact.v52-card-with-switch{padding-bottom:54px;min-height:130px}
+.v52-card-with-switch>.v52-card-switch-inside{position:absolute;right:15px;bottom:4px}
+.v52-membership.v52-child-card .v52-card-switch-inside{color:#624b38}
 .v52-card-kind{display:flex;align-items:center;gap:7px;font:12px/1.5 var(--brand-ui,sans-serif);letter-spacing:0;overflow-wrap:anywhere}
 .v52-card-kind em{display:inline-block;flex-shrink:0;padding:1px 6px;border:1px solid currentColor;border-radius:4px;font-size:10px;line-height:1.4;font-style:normal}
 .v52-membership .v09-wallet-card{padding-top:10px!important}.v52-membership .v09-wallet-card>b{font-size:20px!important;line-height:1.3!important}
@@ -15,4 +24,4 @@
 .v52-card-context{display:flex!important;align-items:center!important;justify-content:space-between;gap:8px!important;margin:4px 0 10px!important}.v52-card-context .v52-card-kind{font-size:12px}.v52-card-context .v52-card-switch{color:inherit}
 .v07-profile-meta>.v52-selected-card{display:grid;gap:5px;min-width:0}.v07-profile-meta>.v52-selected-card>b{color:inherit}.v07-profile-meta .v52-card-switch{color:inherit}.v07-profile-meta time{font-size:12px}
 .v52-member-code{text-align:center}.v52-member-code>h3{font-size:20px;margin:0 0 8px}.v52-member-code>p{margin:8px 0 14px}.v52-member-code>time,.v52-code-note{font-size:12px;color:#786b61}.v52-member-code .owner-member-qr{margin:12px auto;max-width:220px;max-height:220px}
-@media(max-width:360px){.v52-card-option{padding:12px;gap:6px}.v52-card-option-main>b{font-size:18px}.v52-card-option .v52-card-kind{font-size:12px}.v52-card-mark{max-width:none;font-size:11px;white-space:nowrap}.v52-card-footer{padding:0 12px}.v52-card-context{flex-wrap:wrap}.v52-card-footer>span{font-size:11px}}
+@media(max-width:360px){.v52-card-option{padding:12px;gap:6px}.v52-card-option-main>b{font-size:18px}.v52-card-option .v52-card-kind{font-size:12px}.v52-card-mark{max-width:none;font-size:11px;white-space:nowrap}.v52-card-context{flex-wrap:wrap}}
