@@ -150,10 +150,10 @@ Object.assign(A.v47RuleContent,{
   {title:'付款单与方式',items:['页面按传入付款单展示总金额、订单笔数与所属店铺，未找到付款单时提示从订单列表继续支付。','在线支付选择后立即显示订单二维码，可重新打开；确认时仍须是在线支付，不能用旧弹层确认已切换为线下的订单。']},
   {title:'线下确认与支付结果',items:['选择线下支付后须核对实收款项并确认实际到账，才把本付款单记为已支付；本页沿用付款单收款，不显示旧版独立待审核登记表。','适用商品分类且余额足够的本店会员订单可全额使用储值；支付后关联订单进入履约，卡券和库存按共享交易流程只扣减一次。','已支付、已取消或不属于当前店铺的付款单不可再次付款；返回修改先取消旧待支付单并恢复代客草稿。']}
  ],evidence:[{file:'v08-owner.js',symbol:'paymentBody'},{file:'v08-owner.js',symbol:'openPaymentQR'},{file:'v10-proxy.js',symbol:'v07-pay'},{file:'v19-wallet-pay.js',symbol:'group'},{file:'v07-business.js',symbol:'pay'}],related:['S03','S11','M24']},
- S05:{summary:'扫描或手输到场凭证，复核当前店铺订单后执行一次性核销。',sections:[
-  {title:'识别与确认',items:['支持手机摄像头识别和手动输入凭证编号；相机不可用或权限失败时保留手动核销入口。','扫码识别只把编号填入表单并提示核对，仍须点击确认核销；识别成功或离开扫码界面后停止相机流。']},
+ S05:{summary:'扫描或手输会员卡码查询对应持卡人的本店预约，或输入到场凭证执行一次性核销。',sections:[
+  {title:'识别与确认',items:['支持手机摄像头识别和手动输入会员卡码或凭证编号；相机不可用或权限失败时保留手动核销入口。','会员卡码须验证所属会所、持卡人、绑定卡种及有效状态，只按会员编号查询该持卡人待履约预约，查询不核销不扣次；选择预约后再次确认核销位置。','扫码识别只把编号填入表单并提示核对，仍须点击识别并查询；识别成功或离开扫码界面后停止相机流。']},
   {title:'核销校验与扣减',items:['核销检查凭证存在、所属项目、已支付且可履约；已完成凭证拒绝重复核销，配送订单必须通过发货和收货履约。','售后退款处理中阻止核销；部分退款完成且仍可履约的订单允许继续核销，成功后状态变为已完成。','旧次卡资产在核销时检查本项目、绑定商家、余额、有效期、冻结状态与适用服务后扣 1 次；结算已扣的营销卡券不再次扣减，仅追加实际券名及数量的核销记录。']}
- ],evidence:[{file:'v08-admin.js',symbol:'start'},{file:'v07-admin.js',symbol:'v07-verify'},{file:'core.js',symbol:'verify'},{file:'v10-commerce-closure.js',symbol:'const verify'},{file:'v09-commerce-model.js',symbol:'redemptions'}],related:['S14','S08','S11']},
+ ],evidence:[{file:'v52-membership-cards.js',symbol:'function reviewCardCode'},{file:'v08-admin.js',symbol:'start'},{file:'v07-admin.js',symbol:'v07-verify'},{file:'core.js',symbol:'verify'},{file:'v10-commerce-closure.js',symbol:'const verify'},{file:'v09-commerce-model.js',symbol:'redemptions'}],related:['S14','S08','S11']},
  S06:{summary:'为本店会员选择已发布会员卡并绑定共享权益，保留隐藏的员工办理入口。',sections:[
   {title:'会员与方案选择',items:['按本店会员姓名或手机号查询并选定绑定对象，方案只展示当前店铺已发布会员卡。','切换归属店铺会清空当前绑定会员和查询条件，再读取新店铺会员与方案。']},
   {title:'绑定与发放',items:['确认绑定使用统一会员卡绑定逻辑，按方案关联的已发布券、资格、库存和发放去重记录生成适用权益。','绑定完成返回 S01；此页不直接填写任意券名、次数和来源凭据，重复绑定不会重复发放同一会籍关系的赠券。']}

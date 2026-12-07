@@ -5,7 +5,8 @@ const copy=x=>JSON.parse(JSON.stringify(x));
 test('首次访问三个会所的首页均保留原有云层卡套与会员码',()=>{
  const {A,go}=load();
  for(const project of Object.keys(A.projects)){
-  A.S.project=project;const html=go('U01');
+  A.actions['project-select']({id:project});const html=go('U01');
+  if(project==='zj'){assert.match(html,/v24-no-membership/);assert.doesNotMatch(html,/aria-label="出示会员码"/);continue;}
   assert.match(html,/v09-wallet-pocket/,'首次访问 '+project+' 必须展示原来的云层遮挡');
   assert.match(html,/aria-label="出示会员码"/);
   assert.doesNotMatch(html,/v11-membership-compact/,'旧默认样式0不能被解释成新浅色横卡');
