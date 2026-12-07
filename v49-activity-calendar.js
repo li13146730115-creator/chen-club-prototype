@@ -4,7 +4,7 @@ const {E,btn,input,select,link}=A,views=new Map(),viewKey=c=>A.S.project+':'+c.i
 const published=()=>A.v14Experience.eventRows().filter(a=>M.dateOK(a.eventDate)).sort((a,b)=>(a.eventDate+a.eventTime).localeCompare(b.eventDate+b.eventTime));
 function rows(c){const list=published();return c.activityMode==='manual'?(c.activityIds||[]).map(id=>list.find(a=>a.id===id)).filter(Boolean):list;}
 function check(a){return X?.independent(a)?X.status(a):A.v14Experience.bookable(a);}
-function price(a){if(X?.independent(a))return a.priceCents?A.money(a.priceCents)+'／人':'免费';const s=A.v07.service(a.serviceId),q=s?A.offer(s):null;return q?.amount===0?'会员权益':q?.amount?A.money(q.amount):'查看活动';}
+function price(a){if(X?.independent(a))return A.activityPricing.label(a);const s=A.v07.service(a.serviceId),q=s?A.offer(s):null;return q?.amount===0?'会员权益':q?.amount?A.money(q.amount):'查看活动';}
 function card(a,cover=false){const state=check(a),label=state.ok?'立即报名':state.reason;return '<a class="v49-activity-card '+(cover?'v49-cover-card':'')+'" href="'+A.href('U28',{id:a.id})+'">'+(cover?'<img src="'+E(a.image)+'" alt="">':'<time><b>'+Number(a.eventDate.slice(-2))+'</b><small>'+Number(a.eventDate.slice(5,7))+'月</small></time>')+'<div class="v49-card-copy"><small>'+E(a.eventTime+'—'+a.eventEnd)+'</small><h4>'+E(a.name)+'</h4><p>'+E(a.summary||a.address||'会所活动')+'</p><div><b>'+E(price(a))+'</b><span class="'+(state.ok?'open':'')+'">'+E(label)+'</span></div></div></a>';}
 function component(c,editor){
  if(!c.visible&&!editor||!c.v49Configured&&!editor)return '';

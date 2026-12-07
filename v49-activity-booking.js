@@ -1,5 +1,5 @@
 /* 独立活动报名：容量、报名窗口、每人费用、待支付保留和本人凭证。 */
-(()=>{'use strict';const A=Club,M=A.activityManager;if(!M||A.activityBooking)return;
+(()=>{'use strict';const A=Club,M=A.activityManager,P=A.activityPricing;if(!M||A.activityBooking)return;
 const independent=a=>a?.bookingMode==='independent',clock=()=>Date.now(),clone=o=>JSON.parse(JSON.stringify(o));
 const state=()=>A.S.v49Activities||{reservations:[],draft:null};
 function write(change){const previous=A.S.v49Activities,copy=clone(state());A.S.v49Activities=copy;const result=change(copy);if(A.save()===false){if(previous)A.S.v49Activities=previous;else delete A.S.v49Activities;throw Error('本地保存失败，请重试');}return result;}
@@ -29,9 +29,7 @@ function validate(f,old){
  if(!['草稿','已发布'].includes(a.status))fail('请选择有效发布状态','status');
  if(!['开放预约','暂未开放'].includes(a.bookingStatus))fail('请选择有效预约状态','bookingStatus');
  if(a.summary.length>200||a.detail.length>20000)fail('活动简介不超过200字，详情不超过20000字','detail');
- const price=f.price!==undefined?String(f.price).trim():old?.priceCents!==undefined?String(old.priceCents/100):'0';
- if(!/^\d+(?:\.\d{1,2})?$/.test(price)||Number(price)>999999)fail('费用须为0—999999元，最多两位小数','price');
- a.priceCents=Math.round(Number(price)*100);a.price=(a.priceCents/100).toFixed(2);
+ Object.assign(a,P.normalize(f,old));for(const key of Object.keys(a))if(key.startsWith('memberPrice-'))delete a[key];
  a.capacity=Number(a.capacity===undefined||a.capacity===''?20:a.capacity);a.maxPerBooking=Number(a.maxPerBooking===undefined||a.maxPerBooking===''?1:a.maxPerBooking);
  if(!Number.isInteger(a.capacity)||a.capacity<1||a.capacity>9999)fail('报名名额须为1—9999人','capacity');
  if(!Number.isInteger(a.maxPerBooking)||a.maxPerBooking<1||a.maxPerBooking>Math.min(99,a.capacity))fail('每单人数上限不能超过报名名额，且为1—99人','maxPerBooking');
@@ -45,7 +43,7 @@ function validate(f,old){
   if(!Number.isFinite(start)||start>=end)fail('报名开始时间须早于截止时间','bookingStart');
  }
  if(old&&hasReservations(old)){
-  if(['eventDate','eventTime','eventEnd','address','priceCents'].some(k=>old[k]!==a[k]))fail('活动已有报名，场次、地址与费用不可修改','eventDate');
+  if(['eventDate','eventTime','eventEnd','address'].some(k=>old[k]!==a[k])||P.rules(old)!==P.rules(a))fail('活动已有报名，场次、地址与费用不可修改','eventDate');
   const used=Number(old.capacity)-remaining(old);if(a.capacity<used)fail('报名名额不能低于已占名额 '+used+' 人','capacity');
  }
  a.validity=a.eventDate||'活动筹备中';return a;
@@ -63,8 +61,8 @@ M.save=f=>{
 };
 M.setStatus=f=>{const a=M.own(f.id);return independent(a)?M.save({...a,...f}):oldStatus(f);};
 M.hasOrders=a=>oldHas(a)||hasReservations(a);
-function quote(a,people){const n=Number(people);if(!Number.isInteger(n)||n<1||n>a.maxPerBooking)fail('报名人数须为1—'+a.maxPerBooking+'人','people');return {people:n,unitPrice:a.priceCents,total:a.priceCents*n};}
-function fingerprint(a){return JSON.stringify([a.id,a.eventDate,a.eventTime,a.eventEnd,a.address,a.priceCents]);}
+function quote(a,people){const n=Number(people);if(!Number.isInteger(n)||n<1||n>a.maxPerBooking)fail('报名人数须为1—'+a.maxPerBooking+'人','people');const q=P.resolve(a);return {people:n,...q,total:q.unitPrice*n};}
+function fingerprint(a){return JSON.stringify([a.id,a.eventDate,a.eventTime,a.eventEnd,a.address,P.rules(a)]);}
 function prepare(f){
  project(f.project);const owner=account(),a=event(f.id),check=status(a);if(!check.ok)fail(check.reason);
  const q=quote(a,f.people),name=String(f.name||'').trim(),phone=String(f.phone||'').trim(),remark=String(f.remark||'').trim();
@@ -78,9 +76,9 @@ function submit(f){
  project(f.project);const owner=account(),prior=records().find(r=>r.token===f.token&&r.owner===owner);if(prior)return prior;
  const d=state().draft;if(!d||d.token!==f.token||d.owner!==owner||d.project!==A.S.project)fail('报名信息已失效，请重新填写');if(f.agreed!=='yes')fail('请先阅读并同意活动报名须知');
  const a=event(d.activityId),check=status(a);if(!check.ok)fail(check.reason);if(fingerprint(a)!==d.fingerprint)fail('活动信息已变化，请返回重新确认');
- quote(a,d.people);if(d.people>remaining(a))fail('活动剩余名额不足，请重新选择人数');
+ const fresh=quote(a,d.people);if(P.quoteKey(fresh)!==P.quoteKey(d))fail('适用价格或会员卡已变化，请返回重新确认');if(d.people>remaining(a))fail('活动剩余名额不足，请重新选择人数');
  if(records(a.id).some(r=>r.owner===owner&&occupied(r,clock())))fail('您已报名本活动，请查看我的活动');
- const r={...d,id:A.C.uid('AR'),title:a.name,image:a.image,date:a.eventDate,time:a.eventTime,end:a.eventEnd,address:a.address,createdAt:clock(),expiresAt:clock()+15*60*1000,status:d.total?'待支付':'待参加',paid:!d.total,code:A.C.uid('PASS'),refund:0};
+ const r={...d,...fresh,id:A.C.uid('AR'),title:a.name,image:a.image,date:a.eventDate,time:a.eventTime,end:a.eventEnd,address:a.address,createdAt:clock(),expiresAt:clock()+15*60*1000,status:d.total?'待支付':'待参加',paid:!d.total,code:A.C.uid('PASS'),refund:0};
  write(s=>{s.reservations.push(r);s.draft=null;});return r;
 }
 function mine(id){const owner=account(),r=records().find(r=>r.id===id&&r.owner===owner);if(!r)fail('报名记录不存在或不属于本人');return r;}
