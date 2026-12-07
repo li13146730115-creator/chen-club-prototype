@@ -59,7 +59,7 @@ Object.assign(A.v47RuleContent,{
  U14:{summary:'展示当前店铺工作人员的服务时间、企微码和可用联系电话。',sections:[
   {title:'店铺资料来源',items:['工作人员、工作时间、手机号、企微图片及提示语共用当前项目的联系会所配置；不同会所独立读取。','未配置时使用本项目展示资料并标记展示资料；企微图片不符合可用格式时显示企微码待配置。']},
   {title:'联系操作',items:['已配置且格式有效的真实工作人员手机号提供拨号链接；展示号码保持展示状态，不发起拨号。','企微码以图片显示并提示长按识别；二维码缺失时提示会所正在完善联系方式。','页面只展示联系资料；后台保存当前店铺配置后，此页读取更新后的人员、工作时间与图片。']}
- ],evidence:[{file:'v02-adjustments.js',symbol:'function contact'},{file:'v43-shop-settings.js',symbol:'function read'},{file:'v43-shop-settings.js',symbol:'v43-contact-save'}],related:['U01','U12','A37','M31']},
+ ],evidence:[{file:'v02-adjustments.js',symbol:'function contact'},{file:'v43-shop-settings.js',symbol:'function read'},{file:'v43-shop-settings.js',symbol:'v43-contact-save'}],related:['U01','U12','M31']},
  U15:{summary:'编辑演示账户资料，并访问协议、退出和账户注销流程。',sections:[
   {title:'资料编辑',items:['资料区展示当前头像、昵称、手机号及会籍名称，编辑弹层只维护头像和昵称。','昵称须1—20个字符；头像上传支持PNG、JPEG、WebP、GIF、AVIF且不超过2MB，读取失败或来源不合法时不保存。']},
   {title:'账户操作',items:['用户协议和隐私政策打开尚未提供正式文本的说明；注销入口打开影响确认说明。','注销前必须处理待支付、待履约订单、退款在途和未关闭工单；成功后清空原型个人资料、资产、地址及关注并退出，历史订单审计保留。','退出登录进入首页并保留资产、订单；中建顾客会话记为已退出，避免切换项目时自动恢复已退出登录。']}

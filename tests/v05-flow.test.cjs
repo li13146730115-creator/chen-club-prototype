@@ -20,7 +20,7 @@ test('健身教练资料可维护，编辑默认关联健身课而非泳池课',
  assert.match(body,/name="specialties"/);assert.match(body,new RegExp('#/M27\\?id='+coach.id));assert.doesNotMatch(body,/name="(?:introduction|coursePlan|audience|trainingNotes)"/);
  const services=body.match(/<select name="service">([\s\S]*?)<\/select>/)[1];assert.match(services,/<option value="BJX04" selected\s*>/);assert.doesNotMatch(services,/<option value="BJX02"[^>]*selected/);
  const editor=go('M27?id='+coach.id),selected=Array.from(editor.matchAll(/<input type="checkbox" name="baseServices" value="([^"]+)"([^>]*)>/g)).filter(match=>/\bchecked\b/.test(match[2])).map(match=>match[1]);
- assert.deepEqual(selected,['BJX04'],'健身教练默认只勾选健身课程，不能误选泳池课程');assert.match(editor,/name="introductionHtml"/);assert.match(editor,/name="scheduleHtml"/);
+ assert.deepEqual(selected,['BJX04'],'健身教练默认只勾选健身课程，不能误选泳池课程');assert.match(editor,/name="introductionHtml"/);assert.doesNotMatch(editor,/name="scheduleHtml"/);assert.match(editor,/预约日期与时段在商品中维护/);
  A.forms['staff-save']({id:coach.id,name:coach.name,role:'健身教练',service:'BJX04',status:'启用',hours:'09:00—18:00',specialties:'核心稳定',introduction:'专属训练目标',coursePlan:'评估|热身|训练|放松',audience:'成人运动入门'});
  const html=go('U26?id='+coach.id);assert.match(html,/专属训练目标/);assert.match(html,/成人运动入门/);assert.equal(A.v21Coaches.read(coach.id).baseService,'BJX04');assert.deepEqual(Array.from(A.v21Coaches.linkedServices(A.v21Coaches.read(coach.id))),['BJX04']);
 });

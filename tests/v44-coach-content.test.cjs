@@ -19,9 +19,9 @@ test('富文本替代旧正文，保留格式图片，清理危险标签事件�
  const next=setup({storage});assert.match(next.go('M27?id='+c.id),/新课程正文/);assert.match(next.go('U26?id='+c.id),/周三 · 课程专场/);
 });
 
-test('旧介绍流程人群须知完整迁移为初始正文，旧排期形成可编辑说明',()=>{
+test('旧介绍流程人群须知完整迁移为正文，旧排期保留但不再提供编辑页签',()=>{
  const {A,go}=setup(),c=A.v21Coaches.rows()[0];delete c.introductionHtml;delete c.scheduleHtml;c.introduction='旧目标';c.coursePlan='旧热身|旧训练';c.audience='旧人群';c.trainingNotes='旧须知';
- const html=go('M27?id='+c.id);for(const text of ['旧目标','旧热身','旧训练','旧人群','旧须知'])assert.ok(html.includes(text),text);assert.match(html,/09:00/);assert.match(html,/具体预约.*商品/);
+ const html=go('M27?id='+c.id);for(const text of ['旧目标','旧热身','旧训练','旧人群','旧须知'])assert.ok(html.includes(text),text);assert.doesNotMatch(html,/name="scheduleHtml"/);assert.match(html,/预约日期与时段在商品中维护/);
 });
 
 test('保存内容保留商品真实日期时段、服务标识与已生成订单，报价仍按真实排期和教练占用',()=>{
@@ -67,11 +67,11 @@ test('富文本图片上传使用本地文件，拒绝非栅格与超限文件�
  R.upload({type:'image/jpeg',size:100},value=>result=value,message=>error=message);readers[1].onerror();assert.equal(R.isPending(),false);assert.match(error,/失败/);
 });
 
-test('提交和页签切换读取全部复选框及当前富文本，两个正文草稿保持独立',()=>{
+test('提交和页签切换读取课程复选框及正文，历史排期不再显示为可编辑字段',()=>{
  const {A,scope,go}=setup(),c=A.v21Coaches.rows()[0],ids=Array.from(A.v21Coaches.baseServices().slice(0,2),s=>s.id);go('M27?id='+c.id);
  const values=fields(A,{introductionHtml:'<h2>课程未保存草稿</h2>',scheduleHtml:'<p>排期未保存草稿</p>'}),form={tagName:'FORM'};let captureCalls=0;
  A.v44RichText.capture=()=>captureCalls++;scope.FormData=class{constructor(){return Object.assign(Object.entries({...values,baseServices:ids.at(-1)}),{getAll:key=>key==='baseServices'?ids:[]});}};scope.document.querySelector=q=>q==='[data-form="v21-coach-save"]'?form:null;
- A.actions['v25-coach-tab']({tab:'schedule'});assert.equal(A.v25CoachEditor.tab(),'schedule');assert.ok(captureCalls>0);assert.deepEqual(Array.from(A.v25CoachEditor.draft().baseServices),ids);assert.match(A.views.M27(),/课程未保存草稿/);assert.match(A.views.M27(),/排期未保存草稿/);
+ A.actions['v25-coach-tab']({tab:'detail'});assert.equal(A.v25CoachEditor.tab(),'detail');assert.ok(captureCalls>0);assert.deepEqual(Array.from(A.v25CoachEditor.draft().baseServices),ids);assert.match(A.views.M27(),/课程未保存草稿/);assert.doesNotMatch(A.views.M27(),/name="scheduleHtml"/);
  A.forms['v21-coach-save']({...values,introductionHtml:'序列化前的旧值'},form);assert.deepEqual(Array.from(c.baseServices),ids);assert.match(c.introductionHtml,/课程未保存草稿/);assert.match(c.scheduleHtml,/排期未保存草稿/);
 });
 
@@ -83,7 +83,7 @@ test('空商品日期时段不会回落到旧排期，保存和预约都不会�
 test('人员入口保留排班资质并链接统一内容编辑，不再显示过时的多个纯文本正文',()=>{
  const {A}=setup(),c=A.v21Coaches.rows()[0];A.v21Coaches.save(fields(A));let html='';A.modal=(title,body)=>html=body;A.actions['staff-edit']({id:c.id});
  for(const name of ['hours','role','qualification','photo','specialties'])assert.ok(html.includes('name="'+name+'"'),name);
- assert.match(html,/课程介绍.*预约排期/);assert.match(html,new RegExp('#/M27\\?id='+c.id));assert.doesNotMatch(html,/name="(?:introduction|coursePlan|audience|trainingNotes)"/);
+ assert.match(html,/课程资料（含价格、类别）/);assert.match(html,new RegExp('#/M27\\?id='+c.id));assert.doesNotMatch(html,/name="(?:introduction|coursePlan|audience|trainingNotes)"/);
 });
 
 test('图片插件插入事务保留临时图片标识，能找到图片并完成加载回调',()=>{

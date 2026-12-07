@@ -499,20 +499,11 @@ Object.assign(A.v47RuleContent,{
    ]}
   ],evidence:[{file:'v19-wallet-ui.js',symbol:'function admin'},{file:'v19-wallet-ui.js',symbol:"A.forms['v19-wallet-topup']"},{file:'v19-wallet-model.js',symbol:'function topUp'},{file:'v26-membership-scope.js',symbol:'const removed='}],related:['M24','U40','U41','A21']
  },
- A37:{
-  summary:'维护当前店铺基础资料与联系会所服务名片，保存后同步会员端。',
-  sections:[
-   {title:'页签、草稿与图片',items:[
-    '基础信息只读展示店铺名称和编号；“联系会所”页签维护工作人员姓名、工作时段、手机号、单张企微码及添加提示。',
-    '草稿按当前项目隔离，页签切换先保留输入；图片上传先预览，必须保存配置后才同步 U14，切店或旧异步读取完成不会覆盖新项目。',
-    '企微码只接收一张非空 JPG、PNG、WebP 且不超过 2MB；读取中禁止保存及切页签，失败时可重新上传。'
-   ]},
-   {title:'保存校验与结果',items:[
-    '姓名非空且最多 20 字，添加企微提示非空且最多 30 字；手机号清理空格、括号、连字符后须为有效 11 位号码。',
-    '工作开始和结束需为有效 24 小时时分，结束须晚于开始；二维码地址或图片数据必须符合受支持格式，过长或无效数据拒绝保存。',
-    '提交项目须与当前项目一致。保存失败恢复旧配置并提示缩小图片，成功后会员 U14 与平台／商家配置共用该店服务名片。'
-   ]}
-  ],evidence:[{file:'v43-shop-settings.js',symbol:'function view'},{file:'v43-shop-settings.js',symbol:'function validate'},{file:'v43-shop-settings.js',symbol:"A.forms['v43-contact-save']"}],related:['M31','U14','A17']
+ A37:{summary:'维护当前店铺基础资料与私教类别，联系会所由商家设置维护。',sections:[
+   {title:'基础资料与页面归属',items:['基础信息只读展示当前店铺名称及编号；平台设置仅保留基础信息和私教类别页签。','联系会所已移至商家设置M31；平台旧联系深链回退基础信息，原已保存联系配置继续用于U14。']},
+   {title:'私教类别设置',items:['按当前店铺新增及重命名私教类别，名称为1—20字且同店唯一；新增私教的类别下拉实时读取同一份数据。','类别被私教或装修草稿、发布组件引用时不得删除。保存复核店铺参数，失败回滚原数据；不同店铺类别隔离。']}
+  ],evidence:[{file:'v43-shop-settings.js',symbol:'function categoryView'},{file:'v43-shop-settings.js',symbol:'v51-coach-category-save'},{file:'v21-coaches.js',symbol:'function categoryDelete'}],related:['M31','M27','A17']
  }
+
 });
 })();

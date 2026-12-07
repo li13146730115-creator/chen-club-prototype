@@ -24,11 +24,17 @@ function cancelRead(){if(reading){uploadVersion++;reading=false;}}
 function field(name,label,value,attrs='',type='text',hint=''){
  return '<div class="v43-setting-row"><label for="v43-'+name+'">'+E(label)+'</label><div class="v43-setting-control"><input id="v43-'+name+'" name="'+name+'" type="'+type+'" value="'+E(value||'')+'" '+attrs+'>'+(hint?'<p class="v43-setting-hint">'+E(hint)+'</p>':'')+'</div></div>';
 }
+function categoryView(){
+ const X=A.v21Coaches,cats=X.categories(),id=A.params.get('category')||'',c=id?cats.find(c=>c.id===id):null;
+ if(id&&!c)return A.empty('请选择本店私教类别')+A.link('返回类别设置',A.route,{tab:'coaches'},'btn light');
+ const table=A.table(['私教类别','私教数量','操作'],cats.map(c=>[E(c.name),String(X.rows().filter(x=>x.categoryId===c.id).length),A.link('编辑',A.route,{tab:'coaches',category:c.id},'link')+' '+A.btn('删除','v51-category-delete-open',{id:c.id,project:A.S.project},'link')]));
+ return '<div class="v51-coach-categories"><div class="v51-settings-intro"><h2>私教类别</h2><p>添加本店私教类别，新增或编辑私教时可直接选择。</p></div>'+table+(cats.length?'':A.empty('暂无私教类别，请先添加'))+A.form('v51-coach-category-save','<input type="hidden" name="project" value="'+E(A.S.project)+'"><input type="hidden" name="id" value="'+E(c?.id||'')+'"><div class="v51-category-entry">'+A.input('name',c?'类别名称':'新增类别名称',c?.name||'','text','required maxlength="20" placeholder="例如：游泳私教、普拉提"')+'<p class="v43-setting-hint">同一店铺类别不能重名；已被私教或装修组件使用的类别不可删除。</p></div>',c?'保存类别':'添加类别')+(c?A.link('取消编辑',A.route,{tab:'coaches'},'link'):'')+'</div>';
+}
 function view(){
  cancelRead();
- const d=draft(),tab=A.params.get('tab')==='contact'?'contact':'base';
- const tabs='<div class="v43-settings-tabs" role="tablist" aria-label="店铺信息配置">'+[['base','基础信息'],['contact','联系会所']].map(([id,label])=>'<button type="button" role="tab" id="v43-tab-'+id+'" aria-selected="'+(tab===id)+'" aria-controls="v43-panel" data-action="v43-settings-tab" data-tab="'+id+'"'+(reading?' disabled':'')+'>'+label+'</button>').join('')+'</div>';
- const base='<div class="v43-base-info">'+field('shop','店铺名称',A.projects[A.S.project],'readonly')+field('shop-id','店铺编号',A.S.project.toUpperCase(),'readonly')+'<div class="v43-setting-row"><span></span><p class="v43-setting-hint">联系人员及联系方式请在“联系会所”中配置。</p></div></div>';
+ const d=draft(),merchant=A.route==='M31',available=[['base','基础信息'],['coaches','私教类别'],...(merchant?[['contact','联系会所']]:[])],tab=available.some(([id])=>id===A.params.get('tab'))?A.params.get('tab'):'base';
+ const tabs='<div class="v43-settings-tabs" role="tablist" aria-label="店铺信息配置">'+available.map(([id,label])=>'<button type="button" role="tab" id="v43-tab-'+id+'" aria-selected="'+(tab===id)+'" aria-controls="v43-panel" data-action="v43-settings-tab" data-tab="'+id+'"'+(reading?' disabled':'')+'>'+label+'</button>').join('')+'</div>';
+ const base='<div class="v43-base-info">'+field('shop','店铺名称',A.projects[A.S.project],'readonly')+field('shop-id','店铺编号',A.S.project.toUpperCase(),'readonly')+'<div class="v43-setting-row"><span></span><p class="v43-setting-hint">'+(merchant?'联系人员及联系方式请在“联系会所”中配置。':'联系资料由商家端的设置维护。')+'</p></div></div>';
  const form='<form data-form="v43-contact-save" data-v43-project="'+E(A.S.project)+'" novalidate><input type="hidden" name="project" value="'+E(A.S.project)+'"><div class="error" role="alert"></div>'+
  '<div class="v43-form-section"><h2>工作人员信息</h2><p>用于小程序“联系会所”页面的服务名片。</p></div>'+
  field('name','工作人员姓名',d.name,'required maxlength="20" placeholder="请输入工作人员姓名"')+
@@ -37,7 +43,7 @@ function view(){
  '<div class="v43-setting-row v43-upload-row"><label for="v43-contact-image">工作人员企微码</label><div class="v43-setting-control"><input type="hidden" name="qrImage" value="'+E(d.qrImage||'')+'"><div class="v43-upload-area"><div class="v43-qr-thumb"><img data-v43-qr-preview src="'+E(imagePattern.test(d.qrImage||'')?d.qrImage:'')+'" alt="当前工作人员企业微信二维码"'+(!imagePattern.test(d.qrImage||'')?' hidden':'')+'></div><div><label class="v43-upload-button" for="v43-contact-image">上传二维码</label><input type="file" name="v43-contact-image" id="v43-contact-image" accept="image/png,image/jpeg,image/webp"><p class="v43-setting-hint">上传一张 JPG、PNG 或 WebP 图片，大小不超过 2 MB。<br>请保留二维码四周留白，确保清晰可识别。</p><p class="v43-upload-status" data-v43-upload-status role="status" aria-live="polite"></p></div></div></div></div>'+
  field('qrTitle','添加企微提示',d.qrTitle,'required maxlength="30"')+
  '<div class="v43-setting-row v43-submit-row"><span></span><div class="v43-setting-control"><button type="submit" class="v43-primary"'+(reading?' disabled':'')+'>保存配置</button><a href="#/U14" class="v43-preview-link">查看联系会所页面 '+A.icon('arrow-right')+'</a><p class="v43-setting-hint">保存后同步当前店铺的“联系会所”页面。</p></div></div></form>';
- return '<section class="v43-shop-settings">'+tabs+'<div id="v43-panel" role="tabpanel" aria-labelledby="v43-tab-'+tab+'">'+(tab==='base'?base:form)+'</div></section>';
+ return '<section class="v43-shop-settings">'+tabs+'<div id="v43-panel" role="tabpanel" aria-labelledby="v43-tab-'+tab+'">'+(tab==='base'?base:tab==='coaches'?categoryView():form)+'</div></section>';
 }
 function validate(f){
  const previous=read(),data={eyebrow:previous.eyebrow,intro:previous.intro,qrHint:previous.qrHint};
@@ -51,6 +57,7 @@ function validate(f){
  data.preview=previous.preview===true&&data.phone===String(previous.phone||'').replace(/[\s()-]/g,'')&&data.qrImage===previous.qrImage;return data;
 }
 function upload(field){
+ if(A.route!=='M31')return;
  draft();const version=++uploadVersion,project=A.S.project,form=field.form;if(!form||form.dataset.v43Project!==project)return;
  const status=form.querySelector('[data-v43-upload-status]'),submit=form.querySelector('button[type="submit"]');
  const tabs=document.querySelectorAll('.v43-settings-tabs button');
@@ -71,16 +78,21 @@ function upload(field){
  };
  try{reader.readAsDataURL(file);}catch(e){error('图片读取失败，请重新上传');}
 }
-for(const id of ['A37','M31']){A.pages.push({id,title:'店铺基本信息',desc:'管理店铺资料与联系会所内容',role:id[0]});A.views[id]=view;}
+for(const id of ['A37','M31']){A.pages.push({id,title:'店铺设置',desc:id==='M31'?'管理本店私教类别及联系会所':'管理店铺基础资料与私教类别',role:id[0]});A.views[id]=view;}
 const group=A.navigationGroups.find(g=>g.ids.includes('A17'));
 if(group)Object.assign(group,{title:'设置',ids:['A37','M31',...group.ids],roleScoped:true});
-A.actions['v43-settings-tab']=function(data,node,event){if(event)event.preventDefault();if(reading){A.toast('二维码正在读取，请稍候');return;}capture();A.go(A.route,{tab:data.tab==='contact'?'contact':'base'});};
+A.actions['v43-settings-tab']=function(data,node,event){if(event)event.preventDefault();if(reading){A.toast('二维码正在读取，请稍候');return;}capture();A.go(A.route,{tab:data.tab==='coaches'?'coaches':data.tab==='contact'&&A.route==='M31'?'contact':'base'});};
 A.forms['v43-contact-save']=function(values){
+ if(A.route!=='M31')throw Error('请从商家端设置维护联系会所');
  draft();if(values.project!==A.S.project)throw Error('店铺已切换，请重新打开配置页面');if(reading)throw Error('二维码正在读取，请稍候再保存');
  const next=validate(values),key='club-contact-'+A.S.project,previous=A.S.configs[key];A.S.configs[key]=next;
  if(A.save()===false){if(previous===undefined)delete A.S.configs[key];else A.S.configs[key]=previous;throw Error('本地保存失败，请缩小二维码图片后重试');}
  draftData=Object.assign({},next);A.render();A.toast('联系会所配置已保存');
 };
+function categoryContext(f){if(!['A37','M31'].includes(A.route))throw Error('请从店铺设置维护私教类别');if(f.project!==A.S.project)throw Error('店铺已切换，请重新打开私教类别设置');}
+A.forms['v51-coach-category-save']=f=>{categoryContext(f);A.v21Coaches.categorySave(f);A.go(A.route,{tab:'coaches'});A.toast('私教类别已保存');};
+A.actions['v51-category-delete-open']=d=>{categoryContext(d);const c=A.v21Coaches.categories().find(c=>c.id===d.id);if(!c)throw Error('请选择本店私教类别');A.modal('删除私教类别','<p>确认删除“'+E(c.name)+'”？已被私教或装修使用的类别将无法删除。</p><div class="row gap8">'+A.btn('取消','close',{},'btn light')+A.btn('确认删除','v51-category-delete',d,'btn')+'</div>');};
+A.actions['v51-category-delete']=d=>{categoryContext(d);A.v21Coaches.categoryDelete(d);A.close();A.go(A.route,{tab:'coaches'});A.toast('私教类别已删除');};
 document.addEventListener('change',event=>{if(event.target.name==='v43-contact-image')upload(event.target);});
 document.addEventListener('club:before-render',()=>{capture();cancelRead();});
 A.clubContact={read,draft,upload};

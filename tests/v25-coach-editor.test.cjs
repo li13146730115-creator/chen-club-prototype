@@ -12,21 +12,21 @@ function uploadFixture(ctx,files,mode='image'){
  return {field,form,preview,hidden,status,submit,name,readers};
 }
 
-test('教练编辑使用商城三页签、单图主图上传，包含前台需要维护的全部字段',()=>{
+test('教练编辑使用商城双页签、单图主图上传，包含前台需要维护的全部字段',()=>{
  const{A,go}=setup(),c=A.v21Coaches.rows()[0],h=go('M27?id='+c.id);
  assert.match(h,/class="v25-coach-editor"/);
- for(const text of ['基本信息','课程介绍','预约排期'])assert.match(h,new RegExp('role="tab"[^>]*>'+text));
- for(const name of ['name','categoryId','baseServices','price','duration','image','specialtyTags','status','introductionHtml','scheduleHtml'])assert.ok(h.includes('name="'+name+'"'),name);
- assert.equal((h.match(/name="v25-coach-image"/g)||[]).length,1);assert.equal((h.match(/data-v44-richtext/g)||[]).length,2);assert.doesNotMatch(h,/name="(?:dateStart|dateEnd|slots|introduction|coursePlan|audience|trainingNotes)"/);assert.doesNotMatch(h,/<select[^>]*multiple/);assert.match(h,/type="hidden" name="image"/);assert.match(h,/只上传一张/);assert.doesNotMatch(h,/图片地址|type="file"[^>]*multiple/);
+ for(const text of ['基本信息','课程介绍'])assert.match(h,new RegExp('role="tab"[^>]*>'+text));
+ for(const name of ['name','categoryId','baseServices','price','duration','image','status','introductionHtml'])assert.ok(h.includes('name="'+name+'"'),name);
+ assert.equal((h.match(/name="v25-coach-image"/g)||[]).length,1);assert.equal((h.match(/data-v44-richtext/g)||[]).length,1);assert.doesNotMatch(h,/name="(?:dateStart|dateEnd|slots|introduction|coursePlan|audience|trainingNotes)"/);assert.doesNotMatch(h,/<select[^>]*multiple/);assert.match(h,/type="hidden" name="image"/);assert.match(h,/只上传一张/);assert.doesNotMatch(h,/图片地址|type="file"[^>]*multiple/);
 });
 
 test('教练页签切换保留全部未保存输入，校验错误定位对应页签且不写入数据',()=>{
  const ctx=setup(),{A,go}=ctx,c=A.v21Coaches.rows()[0];go('M27?id='+c.id);assert.ok(A.v25CoachEditor);
  const f=fields(A,{name:'尚未保存的新名称',image:'data:image/png;base64,aW1hZ2U='});mockForm(ctx,f);
- A.actions['v25-coach-tab']({tab:'schedule'});assert.equal(A.v25CoachEditor.tab(),'schedule');assert.match(A.views.M27(),/尚未保存的新名称/);assert.equal(c.name.includes('尚未保存'),false);
+ A.actions['v25-coach-tab']({tab:'detail'});assert.equal(A.v25CoachEditor.tab(),'detail');assert.match(A.views.M27(),/尚未保存的新名称/);assert.equal(c.name.includes('尚未保存'),false);
  assert.throws(()=>A.forms['v21-coach-save']({...f,price:'-1'}),/价格/);assert.equal(A.v25CoachEditor.tab(),'info');assert.equal(c.price,50000);
  assert.throws(()=>A.forms['v21-coach-save']({...f,introduction:''}),/介绍/);assert.equal(A.v25CoachEditor.tab(),'detail');
- assert.throws(()=>A.forms['v21-coach-save']({...f,slots:'25:00'}),/时段/);assert.equal(A.v25CoachEditor.tab(),'schedule');assert.equal(A.v25CoachEditor.draft().name,f.name);
+ assert.throws(()=>A.forms['v21-coach-save']({...f,slots:'25:00'}),/时段/);assert.equal(A.v25CoachEditor.tab(),'info');assert.equal(A.v25CoachEditor.draft().name,f.name);
 });
 
 test('截图所示人员排班入口使用单张主图上传并保留岗位资质排班和课程入口',()=>{
