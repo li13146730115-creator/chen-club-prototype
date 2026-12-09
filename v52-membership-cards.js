@@ -7,6 +7,7 @@ const account=()=>!A.S.guest&&A.S.identity?.startsWith('m')?phone(A.S.profile.ph
 const accountKey=()=>shop()+':'+account();
 const cardKey=(memberId,planId)=>encodeURIComponent(memberId)+'|'+encodeURIComponent(planId);
 function state(m,p){
+ if(A.v53Family?.membershipAvailable(m,p.id)===false)return '主卡不可用';
  if(p.status!=='已发布')return '已下架';
  if(['冻结','停用','禁用','已失效','已过期'].includes(m.status))return '已停用';
  if(!m.expiry||m.expiry<iso())return '已过期';
@@ -17,7 +18,7 @@ function list(){
  const number=account();if(!number)return [];
  const primary=A.v09.me()?.id,rows=M.members().filter(m=>phone(m.phone)===number&&m.identity?.startsWith('m'));
  rows.sort((a,b)=>Number(b.id===primary)-Number(a.id===primary));
- return rows.flatMap(m=>[...new Set(m.planIds||[])].map(id=>B.plans.find(p=>p.id===id&&p.project===shop())).filter(Boolean).map(p=>({key:cardKey(m.id,p.id),memberId:m.id,planId:p.id,planName:p.name,holder:m.name,phone:m.phone,expiry:m.expiry,isChild:m.identity.endsWith('c'),status:state(m,p),usable:state(m,p)==='可使用'})));
+ return rows.flatMap(m=>[...new Set(m.planIds||[])].map(id=>B.plans.find(p=>p.id===id&&p.project===shop())).filter(Boolean).map(p=>({key:cardKey(m.id,p.id),memberId:m.id,planId:p.id,planName:p.name,backgroundColor:/^#[0-9a-f]{6}$/i.test(p.backgroundColor||'')?p.backgroundColor:'',holder:m.name,phone:m.phone,expiry:m.expiry,isChild:m.identity.endsWith('c'),status:state(m,p),usable:state(m,p)==='可使用'})));
 }
 function current(){const rows=list().filter(c=>c.usable),key=B.v52SelectedCards?.[accountKey()];return rows.find(c=>c.key===key)||rows[0]||null;}
 function select(key){
@@ -37,12 +38,13 @@ function parseCode(value){
  if(!m||!p||!m.identity?.startsWith('m')||!m.planIds?.includes(p.id)||state(m,p)!=='可使用')throw Error('会员卡已不可用，请重新出示有效会员码');
  return {memberId,planId,holder:m.name,planName:p.name,expiry:m.expiry,isChild:m.identity.endsWith('c')};
 }
+function colorAttributes(c){const color=c?.backgroundColor;if(!/^#[0-9a-f]{6}$/i.test(color||''))return '';const values=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4),luminance=values[0]*0.2126+values[1]*0.7152+values[2]*0.0722;return ' data-v53-card-color="true" style="--v53-card-bg:'+color+';--v53-card-fg:'+(luminance>0.179?'#231f1a':'#ffffff')+'"';}
 const trigger=(inside=false)=>'<button type="button" class="v52-card-switch'+(inside?' v52-card-switch-inside':'')+'" data-action="v52-card-open" aria-haspopup="dialog" aria-label="切换会员卡">'+(inside?'切换':'切换会员卡')+' <span aria-hidden="true">⇄</span></button>';
 const cardBadge=c=>c.isChild?'<small class="v52-card-kind"><em>儿童</em></small>':'';
 function open(){
  if(A.S.guest)return A.go('U02');
  const rows=list(),selected=current();
- A.modal('切换会员卡','<p class="v52-switch-intro">选择本次展示的会员卡</p><div class="v52-card-list">'+rows.map(c=>'<button type="button" class="v52-card-option'+(c.key===selected?.key?' on':'')+'" data-action="v52-card-select" data-key="'+E(c.key)+'" aria-pressed="'+(c.key===selected?.key)+'" '+(!c.usable?'disabled':'')+'><span class="v52-card-option-main"><b>'+E(c.planName)+'</b>'+cardBadge(c)+'<time>有效至 '+E(c.expiry||'—')+'</time></span><span class="v52-card-mark">'+E(c.key===selected?.key?'✓ 当前使用':c.usable?'选择此卡':c.status)+'</span></button>').join('')+(rows.length?'':empty('当前手机号在本会所暂无已绑定的会员卡'))+'</div><button type="button" class="btn light full v52-switch-cancel" data-action="close">取消</button>');
+ A.modal('切换会员卡','<p class="v52-switch-intro">选择本次展示的会员卡</p><div class="v52-card-list">'+rows.map(c=>'<button type="button" class="v52-card-option'+(c.key===selected?.key?' on':'')+'"'+colorAttributes(c)+' data-action="v52-card-select" data-key="'+E(c.key)+'" aria-pressed="'+(c.key===selected?.key)+'" '+(!c.usable?'disabled':'')+'><span class="v52-card-option-main"><b>'+E(c.planName)+'</b>'+cardBadge(c)+'<time>有效至 '+E(c.expiry||'—')+'</time></span><span class="v52-card-mark">'+E(c.key===selected?.key?'✓ 当前使用':c.usable?'选择此卡':c.status)+'</span></button>').join('')+(rows.length?'':empty('当前手机号在本会所暂无已绑定的会员卡'))+'</div><button type="button" class="btn light full v52-switch-cancel" data-action="close">取消</button>');
 }
 A.actions['v52-card-open']=open;
 A.actions['v52-card-select']=d=>{const c=select(d.key);A.close();A.render();A.toast('已切换至'+c.planName);};
@@ -59,7 +61,7 @@ function displayTitle(c){
 }
 A.v05.membershipInfo=forced=>{
  const info=previousInfo(forced);if(!useCurrent(forced)||A.S.guest||!A.S.identity?.startsWith('m'))return info;
- const c=current();return c?{...info,title:displayTitle(c),expiry:c.expiry,validity:'有效至 '+c.expiry,holder:c.holder,cardKey:c.key,isChild:c.isChild,noMembership:false}:{...info,title:'暂无会籍',expiry:'',validity:'开通会员，悦享会所礼遇',noMembership:true};
+ const c=current();return c?{...info,title:displayTitle(c),expiry:c.expiry,validity:'有效至 '+c.expiry,backgroundColor:c.backgroundColor,holder:c.holder,cardKey:c.key,isChild:c.isChild,noMembership:false}:{...info,title:'暂无会籍',expiry:'',validity:'开通会员，悦享会所礼遇',noMembership:true};
 };
 A.v05.membership=forced=>{
  if(!useCurrent(forced)||A.S.guest||!A.S.identity?.startsWith('m'))return previousCard(forced);
@@ -67,20 +69,20 @@ A.v05.membership=forced=>{
  let h=previousCard(forced);
  h=h.replace(/<a\b[^>]*class="v09-wallet-card"[^>]*>[\s\S]*?<\/a>/,()=>'<a href="'+A.href('U03')+'" class="v09-wallet-card" title="'+E(c.planName)+'"><b>'+E(displayTitle(c))+'</b>'+cardBadge(c)+'<time datetime="'+E(c.expiry)+'">有效至 '+E(c.expiry)+'</time></a>');
  h=h.replace('<span class="v09-wallet-pocket"',()=>trigger(true)+'<span class="v09-wallet-pocket"');
- return '<div class="v52-membership'+(c.isChild?' v52-child-card':'')+'">'+h+'</div>';
+ return '<div class="v52-membership'+(c.isChild?' v52-child-card':'')+'"'+colorAttributes(c)+'>'+h+'</div>';
 };
 // 简约横卡和云遮月卡套均读取同一选择，装修预览也遵循现有组件链。
 const component=A.v07Decoration.component;
 A.v07Decoration.component=(c,...args)=>{
  const h=component(c,...args);if(c.type!=='membership'||!h||h.includes('v52-card-switch-inside')||!current())return h;
- return h.replace('class="v11-membership-compact"','class="v11-membership-compact v52-card-with-switch"').replace(/(<a\b[^>]*class="v12-member-copy"[^>]*>)([\s\S]*?)(<\/a>)/,(_all,start,body,end)=>start+body.replace('</b>','</b>'+cardBadge(current()))+end).replace(/(<\/div>)(<\/section>)$/,()=>trigger(true)+'</div></section>');
+ return h.replace('class="v11-membership-compact"','class="v11-membership-compact v52-card-with-switch"'+colorAttributes(current())).replace(/(<a\b[^>]*class="v12-member-copy"[^>]*>)([\s\S]*?)(<\/a>)/,(_all,start,body,end)=>start+body.replace('</b>','</b>'+cardBadge(current()))+end).replace(/(<\/div>)(<\/section>)$/,()=>trigger(true)+'</div></section>');
 };
 for(const route of ['U03','U12']){
  const view=A.views[route];A.register({[route]:()=>{
   let h=view(),c=current();if(!c)return h;
   const summary=cardBadge(c)+trigger();
   if(route==='U03')h=h.replace(/(<section\b[^>]*v07-rights-stats[^>]*>)([\s\S]*?)(<h2>[\s\S]*?<\/h2>)/,(_a,start,before,title)=>start+before+title+'<div class="v52-card-context">'+summary+'</div>');
-  else h=h.replace(/(<div class="v07-profile-meta">)([\s\S]*?)(<\/div>)/,(_a,start,body,end)=>start+'<div class="v52-selected-card"><b>'+E(c.planName)+'</b>'+cardBadge(c)+'<time>有效至 '+E(c.expiry)+'</time></div>'+trigger()+end);
+  else h=h.replace(/(<div class="v07-profile-meta">)([\s\S]*?)(<\/div>)/,(_a,start,body,end)=>start+'<div class="v52-selected-card"'+colorAttributes(c)+'><b>'+E(c.planName)+'</b>'+cardBadge(c)+'<time>有效至 '+E(c.expiry)+'</time></div>'+trigger()+end);
   return h;
  }});
 }
@@ -110,6 +112,6 @@ function seedDemo(){
  }
  A.S.project=project;A.S.guest=false;A.S.identity='ma';A.S.memberRole='owner';Object.assign(A.S.profile,{nickname:parent.name,name:parent.name,phone:parent.phone});A.save();return list();
 }
-A.membershipCards={list,current,select,code,parseCode,seedDemo};
+A.membershipCards={list,current,select,code,parseCode,seedDemo,colorAttributes};
 if(new URLSearchParams(location.search||'').get('cardsDemo')==='family'&&!B.v52FamilyDemo)seedDemo();
 })();

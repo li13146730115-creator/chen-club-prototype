@@ -82,7 +82,7 @@ test('推荐更多入口沿用已发布标签筛选，并限制当前项目与�
 test('只选会员标签的更多入口保留组件上下文，授权后沿用原服务列表',()=>{
  const {A,go}=setup(),c=recommend(A,go),member=A.v07.members()[0];A.S.guest=false;A.S.profile.nickname=member.name;const original=go('U18?kind=recommend');go('A10');choose(A,c,'member',member.grade);A.actions['v07-decor-publish']();
  go('U01');const componentHtml=A.decor.component(A.S.decoration.published['bj-home'].components.find(x=>x.id===c.id),false,true);assert.ok(componentHtml.includes('recommend='+c.id),'会员受众推荐的更多入口必须携带发布组件 ID');
- assert.equal(go('U18?kind=recommend&recommend='+c.id),original,'授权受众读取原有推荐服务列表及样式');A.S.guest=true;assert.doesNotMatch(go('U18?kind=recommend&recommend='+c.id),/#\/U06\?id=/);A.S.guest=false;A.S.profile.nickname='非目标会员';assert.doesNotMatch(go('U18?kind=recommend&recommend='+c.id),/#\/U06\?id=/);
+ assert.equal(go('U18?kind=recommend&recommend='+c.id),original,'授权受众读取原有推荐服务列表及样式');A.S.guest=true;assert.doesNotMatch(go('U18?kind=recommend&recommend='+c.id),/#\/U06\?id=/);A.S.guest=false;Object.assign(A.S.profile,{nickname:'非目标会员',memberId:'NON-TARGET',phone:'13900005999',v53Isolated:true});assert.doesNotMatch(go('U18?kind=recommend&recommend='+c.id),/#\/U06\?id=/);
 });
 
 test('旧标签匹配为空时勾选已有服务标签立即刷新当前画布组件',()=>{

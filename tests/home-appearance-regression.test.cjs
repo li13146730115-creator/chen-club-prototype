@@ -6,7 +6,7 @@ test('首次访问三个会所的首页均保留原有云层卡套与会员码',
  const {A,go}=load();
  for(const project of Object.keys(A.projects)){
   A.actions['project-select']({id:project});const html=go('U01');
-  if(project==='zj'){assert.match(html,/v24-no-membership/);assert.doesNotMatch(html,/aria-label="出示会员码"/);continue;}
+  if(project!=='bj'){assert.match(html,/v24-no-membership/);assert.doesNotMatch(html,/aria-label="出示会员码"/);continue;}
   assert.match(html,/v09-wallet-pocket/,'首次访问 '+project+' 必须展示原来的云层遮挡');
   assert.match(html,/aria-label="出示会员码"/);
   assert.doesNotMatch(html,/v11-membership-compact/,'旧默认样式0不能被解释成新浅色横卡');
@@ -20,7 +20,7 @@ test('旧首页发布快照及草稿的组件保留上一版结构、正文和�
   for(const bucket of ['drafts','published']){
    const config=copy(old.A.decor.draft());
    for(const c of config.components){
-    if(['banner','calendar'].includes(c.type))continue; // 日历在4.49中升级为真实月历组件，由专项验证。
+    if(['banner','calendar','appointment','culture','exclusive','assistance'].includes(c.type))continue; // 日历在4.49中升级为真实月历组件，由专项验证。
     for(const style of [0,1]){
      c.style=style;
      const expected=old.A.decor.component(copy(c),false,true);

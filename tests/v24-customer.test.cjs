@@ -5,7 +5,7 @@ function startBuy(A,p,qty=2){A.actions['v19-spec-open']({id:p.id,mode:'buy'});fo
 
 for(const signedIn of [false,true])test((signedIn?'已登录非会员':'游客')+'的无会籍卡统一引导开通会员，不以登录替代会籍',()=>{
  const {A,go,scope}=load();select(A);if(signedIn){go('U39');login(A);}go('U01');
- const assertCard=h=>{assert.match(h,/暂无会籍/);assert.match(h,/开通会员，悦享会所礼遇/);assert.match(h,/data-action="v24-membership-contact"/);assert.match(h,/>开通会员</);assert.doesNotMatch(h,/去登录|登录后|了解会籍|v24-login-open|会员码|datetime=/);};
+ const assertCard=h=>{assert.match(h,/暂无会籍/);if(signedIn){assert.match(h,/开通会员，悦享会所礼遇/);assert.match(h,/data-action="v24-membership-contact"/);assert.match(h,/>开通会员</);}else{assert.match(h,/登录后查看会籍与权益/);assert.match(h,/data-action="v53-open-login"/);assert.match(h,/>立即登录</);}assert.doesNotMatch(h,/会员码|datetime=/);};
  assertCard(A.v05.membership());for(const compact of [false,true])assertCard(A.v05.noMembership(compact));
  for(const style of [0,1])assertCard(A.decor.component({id:'nonmember-test',type:'membership',visible:true,style,v11Style:true},true,true));
  const guest=A.S.guest,member=A.v08.me(),plans=JSON.stringify(member?.planIds);
@@ -31,7 +31,7 @@ test('顶部会所切换器与手机项目清单共用游客及会籍状态切�
 });
 
 test('北京和紫京原会籍卡、权益入口及会员码保持不变',()=>{
- const{A}=load();for(const id of ['bj','zx']){A.actions['project-select']({id});assert.equal(A.S.guest,false);const h=A.v05.membership();assert.match(h,/会员码/);assert.match(h,/datetime=/);assert.doesNotMatch(h,/v24-no-membership/);}
+ const{A}=load();for(const id of ['bj','zx']){A.actions['project-select']({id});assert.equal(A.S.guest,false);const h=A.v05.membership();if(id==='bj'){assert.match(h,/会员码/);assert.match(h,/datetime=/);assert.doesNotMatch(h,/v24-no-membership/);}else{assert.match(h,/暂无会籍/);assert.doesNotMatch(h,/data-action="member-code"/);}}
 });
 
 test('中建商城展示至少五条本店真实商品，游客选规格后必须登录且不生成订单',()=>{
@@ -82,7 +82,7 @@ test('手机号末四位相同的两位顾客仍按独立账户持有订单',()=
 test('中建新顾客只看本人的预约和凭证，无法取消旧会员预约，后台仍保留完整订单',()=>{
  const{A,go}=load();select(A);const other=A.S.orders.find(o=>o.project==='zj'&&o.paid&&!o.children&&!o.orderScene&&o.status==='待履约');assert.ok(other);
  go('U39');login(A);let h=go('U10');assert.doesNotMatch(h,new RegExp(other.id));assert.match(h,/暂无/);
- h=go('U09?id='+other.id);assert.doesNotMatch(h,/data-qr=/);assert.match(h,/未找到该预约/);
+ h=go('U09?id='+other.id);assert.doesNotMatch(h,/data-qr=/);assert.match(h,/未找到该预约|不属于当前账号/);
  assert.throws(()=>A.actions['v04-cancel']({id:other.id}),/当前账号|不属于/);assert.equal(other.status,'待履约');
  h=go('U01');assert.doesNotMatch(h,new RegExp(other.id));assert.match(h,/暂无近期预约/);
  go('M04');assert.ok(A.currentOrders().some(o=>o.id===other.id));

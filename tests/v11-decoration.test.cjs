@@ -24,10 +24,10 @@ test('每张轮播保留独立文案与链接，选中第5张后画布和发布�
  assert.match(go('A10'),/src="assets\/test-4.jpg"/);A.actions['v07-decor-publish']();const h=go('U01');assert.match(h,/独立标题4/);assert.match(h,/href="#\/U06\?id=BJX05"/);assert.equal(c.slides[0].link,'#/U06?id=BJX01');
 });
 
-test('非法轮播地址和非图片或超大上传会被拒绝，原草稿保留',()=>{
+test('非法轮播地址和非图片上传被拒绝，大图保留原画质',()=>{
  const {A,go}=setup();go('A10');const c=select(A,'banner'),before=JSON.stringify(c);
  assert.throws(()=>A.forms['v11-decor-content']({title:c.title,slideCount:'1','slideImage-0':'assets/a.jpg','slideLink-0':'javascript:alert(1)'}),/链接/);assert.equal(JSON.stringify(c),before);
- assert.throws(()=>A.v11Decoration.validateUpload({type:'text/plain',size:10}),/图片/);assert.throws(()=>A.v11Decoration.validateUpload({type:'image/png',size:2*1024*1024+1}),/2MB/);assert.equal(A.v11Decoration.validateUpload({type:'image/png',size:10}),true);
+ assert.throws(()=>A.v11Decoration.validateUpload({type:'text/plain',size:10}),/图片/);assert.equal(A.v11Decoration.validateUpload({type:'image/png',size:20*1024*1024+1}),true);assert.equal(A.v11Decoration.validateUpload({type:'image/png',size:10}),true);
 });
 
 test('会籍卡两种样式直接改变画布结构，默认云遮月卡保留会员码',()=>{

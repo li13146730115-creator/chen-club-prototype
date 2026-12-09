@@ -20,7 +20,7 @@ test('品牌格式化只替换可见字样，不改二维码协议、链接、�
 test('邀请函、登录页、活动月历与钱包商品中的品牌口径一致且没有独立品牌图标',()=>{
  const{A,go}=setup();const order=A.S.orders.find(o=>o.project===A.S.project&&o.paid&&o.status==='待履约'&&!o.children&&!o.cardOrder),invite=A.v14Experience.createInvitation(order.id);
  for(const route of ['U39','U37','U40?view=goods',invite.url.split('#/')[1]]){const h=go(route);assert.doesNotMatch(h,/CHEN CLUB|辰\s*CLUB|宸\s+(?:<span>)?CLUB/i,route);}
- assert.match(go('U39'),/class="v16-login-mark"[^]*?v20-brand-wordmark/);
+ assert.match(go('U39'),/class="v16-login-mark[^"]*"[^]*?v20-brand-wordmark/);
  assert.match(go(invite.url.split('#/')[1]),/class="v14-invitation-mark"[^]*?v20-brand-wordmark/);
 });
 test('有效服务及商品详情的店铺品牌只展示原稿文字，不再使用单字图标',()=>{

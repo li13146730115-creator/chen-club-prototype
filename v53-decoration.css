@@ -1,0 +1,23 @@
+/* 12月8日：既有卡面布局使用卡种颜色；未设颜色时继续原预设。 */
+.v52-membership[data-v53-card-color] .v09-wallet-card,
+.v11-membership-compact[data-v53-card-color],
+.v52-card-option[data-v53-card-color],
+.v52-card-option[data-v53-card-color].on{background:var(--v53-card-bg)!important;color:var(--v53-card-fg)!important}
+.v52-membership[data-v53-card-color] .v09-wallet-card>time,
+.v52-membership[data-v53-card-color] .v09-wallet-code,
+.v52-membership[data-v53-card-color] .v52-card-switch-inside,
+.v11-membership-compact[data-v53-card-color] .v12-member-copy>b,
+.v11-membership-compact[data-v53-card-color] .v12-member-copy>time,
+.v11-membership-compact[data-v53-card-color] .v12-member-code,
+.v11-membership-compact[data-v53-card-color] .v52-card-switch-inside,
+.v52-card-option[data-v53-card-color] .v52-card-mark,
+.v52-card-option[data-v53-card-color] time{color:var(--v53-card-fg)!important}
+.v52-selected-card[data-v53-card-color]{padding:8px 12px;border-radius:8px;background:var(--v53-card-bg);color:var(--v53-card-fg)!important}
+.v53-batch-upload{padding:12px;border:1px dashed #b6a38d;border-radius:8px;background:#fcfaf6}
+.v53-slide-tools{display:flex;gap:6px;justify-content:flex-end;margin:0 0 10px}.v53-slide-tools .btn{min-height:32px}
+.v11-studio .studio-component-grid button{min-height:86px}.v11-studio .studio-component-grid button small{font-size:10px;color:#786b61}
+.v53-month-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #ded5c9}
+.v53-month-heading time{font:500 20px/1.4 var(--brand-heading,serif);color:#57452f}.v53-month-heading span{font-size:12px;color:#786b61}
+.v53-recent-booking{position:relative;border-bottom:1px solid #e8dfd3}.v53-recent-booking>.v07-recent-row{border:0!important}.v53-recent-cancel{display:block;margin:0 12px 10px auto;padding:4px 8px;min-height:32px;border:0;background:transparent;color:#846850;font-size:12px;cursor:pointer}
+.v53-recent-ticket{margin:4px 0 8px;border:1px solid #ded1be;border-radius:9px;background:#f6f0e6}.v53-recent-ticket>.v07-recent-row{background:transparent}.v53-recent-ticket .v53-recent-cancel{border-top:1px dashed #d8c9b4;width:calc(100% - 24px);text-align:right;padding-top:9px}
+@media(max-width:360px){.v53-month-heading{gap:6px}.v53-month-heading time{font-size:18px}.v53-month-heading span{font-size:11px}}

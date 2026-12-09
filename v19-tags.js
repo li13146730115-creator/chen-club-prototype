@@ -10,7 +10,7 @@ const members=()=>M.members(A.S.project);
 const cfg=s=>A.S.v02.v03.merchantServices[s.id]||{};
 function recordTags(source,row){
  const extra=source==='service'?cfg(row):{};
- const fields=source==='service'?[row.category,row.kind,extra.category,extra.tags,row.tags]:source==='product'?[row.menuCategory,row.category,row.displayCategory,row.tags]:[row.grade,row.familyType,row.relation,row.tags];
+ const fields=source==='service'?[row.category,row.kind,extra.category,extra.tags,row.tags]:source==='product'?[row.menuCategory,row.category,row.displayCategory,row.tags]:[row.grade,row.familyType,row.relation,row.tags,A.v53MemberSettings?.automatic(row)||[]];
  const labels=unique(fields.flatMap(split));return source==='product'&&A.v21Tags?.productLabels?A.v21Tags.productLabels(row,labels):labels;
 }
 function catalog(){
@@ -69,7 +69,7 @@ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const
 const baseComponent=A.v07Decoration.component;
 function audience(refs){
  const tags=refs.filter(r=>r.source==='member');if(!tags.length)return true;if(A.S.guest)return false;
- const member=members().find(m=>m.name===A.S.profile.nickname);return !!member&&tags.some(r=>recordTags('member',member).includes(r.label));
+ const member=A.v08?.me?.()||members().find(m=>m.id===A.S.profile.memberId);return !!member&&tags.some(r=>recordTags('member',member).includes(r.label));
 }
 function itemRows(c,refs){
  const serviceTags=refs.filter(r=>['service','legacy'].includes(r.source)),productTags=refs.filter(r=>r.source==='product');

@@ -129,12 +129,9 @@ test('新表单用回车提交时采用当前提交按钮意图，编辑器服�
  A.activityManager.submitIntent(form,{dataset:{v48Intent:'草稿'}});assert.equal(status.value,'草稿');
 });
 
-test('首页周历活动日期标记随发布下架同步且保持原位置',()=>{
- const {A,go}=load(),M=manager(A),f=valid(A),date=f.eventDate,count=A.v14Experience.eventRows().filter(a=>a.eventDate===date).length;
- const mark=n=>'aria-label="'+Number(date.slice(5,7))+'月'+Number(date.slice(8))+'日，'+n+'项活动"';
- let h=go('U01');assert.match(h,/v51-week-calendar/);const before=h.indexOf('v49-calendar-component'),today=h.indexOf('component-today');assert.ok(before>today);
- const a=M.save(f);A.actions['v49-calendar-day']({id:'v49-default-bj',day:date});h=go('U01');assert.ok(h.includes(mark(count+1)));
- M.setStatus({id:a.id,project:'bj',status:'草稿'});h=go('U01');assert.ok(h.includes(mark(count)));assert.doesNotMatch(h,new RegExp(a.name));assert.doesNotMatch(go('U05'),/v14-calendar-entry/);
+test('首页默认当月活动摘要保持原位置，发布下架实时刷新',()=>{
+ const {A,go}=load(),M=manager(A),f=valid(A);let h=go('U01');assert.match(h,/v53-month-summary/);assert.ok(h.indexOf('v49-calendar-component')>h.indexOf('component-today'));
+ const a=M.save(f),c={id:'SUMMARY-PUBLISH',type:'calendar',visible:true,v49Configured:true,style:2,count:2,more:true,activityMode:'manual',activityIds:[a.id]};assert.ok(A.activityCalendar.component(c,false).includes(a.name));M.setStatus({id:a.id,project:'bj',status:'草稿'});assert.ok(!A.activityCalendar.component(c,false).includes(a.name));assert.doesNotMatch(go('U05'),/v14-calendar-entry/);
 });
 
 test('编辑已发布活动只提供保存修改，下架须走列表确认流程',()=>{

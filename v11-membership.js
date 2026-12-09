@@ -40,7 +40,7 @@ const followsMembership=a=>!a.validityMode||a.validityMode==='membership';
 const dateTime=value=>value?new Date(String(value).replace(' ','T')).getTime():NaN;
 const usableAt=a=>!a.validFrom||dateTime(a.validFrom)<=Date.now();
 const fixedEnded=t=>t.validityMode==='fixed'&&dateTime(t.useEndTime)<Date.now();
-const assetStatus=(a,m)=>a.remaining<=0?'已用完':a.expiry&&a.expiry<iso()||followsMembership(a)&&m&&m.expiry<iso()||a.validUntil&&dateTime(a.validUntil)<Date.now()||['冻结','停用','待确认','已失效'].includes(a.status)?'已失效':!usableAt(a)?'未生效':'待使用';
+const assetStatus=(a,m)=>a.remaining<=0?'已用完':a.expiry&&a.expiry<iso()||followsMembership(a)&&m&&(m.expiry<iso()||A.v53Family?.membershipAvailable(m,a.planId)===false)||a.validUntil&&dateTime(a.validUntil)<Date.now()||['冻结','停用','待确认','已失效'].includes(a.status)?'已失效':!usableAt(a)?'未生效':'待使用';
 const usableAsset=(a,m)=>assetStatus(a,m)==='待使用';
 function grantCoupons(memberId,templateId,quantity=1,options={}){
  const m=V.members.find(m=>m.id===memberId),t=B.marketingCoupons.find(t=>t.id===templateId),count=Number(quantity);
@@ -52,9 +52,9 @@ function grantCoupons(memberId,templateId,quantity=1,options={}){
  if(options.automatic&&mode!=='membership'||options.channel&&options.channel!==mode)throw Error('发放渠道与卡券领取方式不符');
  if(!Number.isInteger(count)||count<1||count>9999)throw Error('发放数量须为1—9999张');
  const applicable=(m.planIds||[]).filter(id=>(t.planIds||[]).includes(id)&&B.plans.some(p=>p.id===id&&p.project===t.project));
- if(mode==='membership'&&!applicable.length)throw Error('卡券不适用该会员的会籍卡，请先绑定适用会籍');
+ if(mode==='membership'&&(t.planIds||[]).length&&!applicable.length)throw Error('卡券不适用该会员的会籍卡，请先绑定适用会籍');
  if(options.planId&&!applicable.includes(options.planId))throw Error('权益不适用所选会员卡');
- const planId=mode==='membership'?(options.planId||applicable[0]):'',key=options.automatic?[m.id,planId,t.id].join(':'):'';
+ const planId=mode==='membership'?(options.planId||applicable[0]||''):'',key=options.automatic?[m.id,planId,t.id].join(':'):'';
  if(key&&B.grantLedger.some(g=>g.key===key))return S.assets.find(a=>a.id===B.grantLedger.find(g=>g.key===key).assetId);
  if(mode==='user'&&t.receiveTimeMode==='range'&&(Date.now()<dateTime(t.receiveStartTime)||Date.now()>dateTime(t.receiveEndTime)))throw Error('当前不在卡券领取时间内');
  const previous=S.assets.filter(a=>a.memberId===m.id&&a.templateId===t.id);
@@ -72,7 +72,7 @@ function grantPlan(m,p){for(const id of p.couponIds||[]){const t=B.marketingCoup
 M.bind=(memberId,ids)=>{const m=V.members.find(m=>m.id===memberId),plans=unique(ids||[]).map(id=>B.plans.find(p=>p.id===id));if(!m||plans.some(p=>!p||!(A.v26MembershipScope?A.v26MembershipScope.belongs(m,p.project):p.project===m.project)))throw Error('只能绑定本店铺会籍卡');if(plans.some(p=>p.status!=='已发布'&&!A.v26MembershipScope?.preserveForeignPlan(m,p.id)))throw Error('只能绑定已发布会籍卡');m.planIds=plans.map(p=>p.id);plans.filter(p=>!A.v26MembershipScope?.preserveForeignPlan(m,p.id)).forEach(p=>grantPlan(m,p));syncExpiry(m);A.save();return m;};T.grant=grantPlan;
 function grantTemplate(t){if(receiveMode(t)!=='membership'||t.enabled===false||fixedEnded(t)||t.status!=='已发布')return 0;let skipped=0;for(const m of V.members.filter(m=>(A.v26MembershipScope?A.v26MembershipScope.belongs(m,t.project):m.project===t.project)&&m.expiry>=iso()&&(!A.v26MembershipScope||A.v26MembershipScope.canGrant(m,t))))for(const planId of (m.planIds||[]).filter(id=>t.planIds.includes(id)&&B.plans.some(p=>p.id===id&&p.project===t.project))){const key=[m.id,planId,t.id].join(':');if(B.grantLedger.some(g=>g.key===key))continue;const count=giftQuantity(t,planId);if(t.inventoryMode==='stock'&&t.stock<count){skipped++;continue;}grantCoupons(m.id,t.id,count,{automatic:true,planId});}if(skipped)A.toast('卡券库存不足，'+skipped+' 个会籍绑定尚未发放；补充库存后发布可补发');return skipped;}
 function syncExpiry(m){for(const a of T.issued(m.id).filter(followsMembership))a.expiry=m.expiry;for(const g of B.grantLedger.filter(g=>g.memberId===m.id&&followsMembership(g)))g.expiry=m.expiry;}
-const coupons=M.coupons;M.coupons=(id,lines=[])=>{const m=V.members.find(m=>m.id===id);if(m)syncExpiry(m);const rows=coupons(id,[]),ids=new Set(rows.map(a=>a.id));if(m&&(A.v26MembershipScope?A.v26MembershipScope.belongs(m,shop()):m.project===shop()))for(const a of T.issued(id).filter(a=>!followsMembership(a)&&a.project===shop()&&a.remaining>0&&!['冻结','停用','待确认','已失效'].includes(a.status)&&a.expiry>=iso()))if(!ids.has('ASSET:'+a.id))rows.push({...a,id:'ASSET:'+a.id,alias:a.alias||a.name,quantity:a.total,plan:a.source||'营销卡券'});return rows.filter(c=>usableAt(c)&&(!c.validUntil||dateTime(c.validUntil)>=Date.now())&&(!lines.length||lines.some(l=>T.matches(c,l))));};
+const coupons=M.coupons;M.coupons=(id,lines=[])=>{const m=V.members.find(m=>m.id===id);if(m)syncExpiry(m);const rows=coupons(id,[]),ids=new Set(rows.map(a=>a.id));if(m&&(A.v26MembershipScope?A.v26MembershipScope.belongs(m,shop()):m.project===shop()))for(const a of T.issued(id).filter(a=>!followsMembership(a)&&a.project===shop()&&a.remaining>0&&!['冻结','停用','待确认','已失效'].includes(a.status)&&a.expiry>=iso()))if(!ids.has('ASSET:'+a.id))rows.push({...a,id:'ASSET:'+a.id,alias:a.alias||a.name,quantity:a.total,plan:a.source||'营销卡券'});return rows.filter(c=>(!followsMembership(c)||!m||A.v53Family?.membershipAvailable(m,c.planId)!==false)&&usableAt(c)&&(!c.validUntil||dateTime(c.validUntil)>=Date.now())&&(!lines.length||lines.some(l=>T.matches(c,l))));};
 const wallet=T.wallet;T.wallet=()=>{const m=A.v08.me();if(m)syncExpiry(m);return wallet().map(a=>!followsMembership(a)?{...a,status:assetStatus(S.assets.find(x=>x.id===a.id)||a,m)}:a);};N.walletCards=T.wallet;
 
 // 会员信息与家庭成员、权益绑定分区；头像上传后就地预览。
@@ -81,7 +81,7 @@ function imageSource(src){return /^(?:data:image\/|assets\/|https?:\/\/)/.test(s
 const saveMember=A.forms['v08-member-save'];A.forms['v08-member-save']=f=>{
  const existing=V.members.find(m=>m.id===f.id),knownIds=new Set(V.members.map(m=>m.id)),project=f.project||existing?.project||shop(),ids=Object.keys(f).filter(k=>k.startsWith('plan-')&&f[k]).map(k=>k.slice(5)),manual=Object.keys(f).filter(k=>k.startsWith('manualCoupon-')&&f[k]).map(k=>k.slice(13));
  if(ids.some(id=>!A.v26MembershipScope?.preserveForeignPlan(existing,id)&&!B.plans.some(p=>p.id===id&&p.status==='已发布'&&(A.v26MembershipScope?A.v26MembershipScope.belongs(A.v26MembershipScope.memberForForm(f),p.project):p.project===project))))throw Error('请选择本店已发布会籍卡');
- if(manual.some(id=>!A.v26MembershipScope?.preserveForeignManual(existing,id)&&!B.marketingCoupons.some(t=>t.id===id&&(A.v26MembershipScope?A.v26MembershipScope.belongs(A.v26MembershipScope.memberForForm(f),t.project):t.project===project)&&t.status==='已发布'&&t.planIds.some(pid=>ids.includes(pid))&&(!A.v26MembershipScope||A.v26MembershipScope.canGrant(A.v26MembershipScope.memberForForm(f),t)))))throw Error('手动绑定权益券必须适用所选会籍卡');
+ if(manual.some(id=>!A.v26MembershipScope?.preserveForeignManual(existing,id)&&!B.marketingCoupons.some(t=>t.id===id&&(A.v26MembershipScope?A.v26MembershipScope.belongs(A.v26MembershipScope.memberForForm(f),t.project):t.project===project)&&t.status==='已发布'&&(!(t.planIds||[]).length||t.planIds.some(pid=>ids.includes(pid)))&&(!A.v26MembershipScope||A.v26MembershipScope.canGrant(A.v26MembershipScope.memberForForm(f),t)))))throw Error('手动绑定权益券必须适用所选会籍卡');
  const pendingManual=manual.filter(id=>!A.v26MembershipScope?.preserveForeignManual(existing,id)&&(!existing||!T.issued(existing.id).some(a=>a.templateId===id)));
  if(pendingManual.some(id=>{const t=B.marketingCoupons.find(t=>t.id===id);return t.inventoryMode==='stock'&&t.stock<1;}))throw Error('所选卡券库存不足');
  saveMember({...f,project,identity:existing?.identity||'ma'});const m=existing||V.members.find(m=>!knownIds.has(m.id)&&m.memberRole==='owner');

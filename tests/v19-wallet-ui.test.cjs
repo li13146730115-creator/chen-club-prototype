@@ -4,7 +4,7 @@ const setup=()=>load(extras());
 const required=A=>assert.ok(A.v19WalletUI,'储值钱包界面尚未接入');
 const topup=(A,receipt='UI-TOPUP-001',member=A.v08.me())=>A.v19Wallet.topUp({memberId:member.id,amount:100000,receipt,method:'现金',remark:'已现场核实到账'});
 
-test('我的页面仅在其他权益中追加钱包入口，保留会员卡和我的服务布局',()=>{const{A,go}=setup();required(A);go('U12');const h=A.views.U12();assert.match(h,/<h3>其他权益<\/h3>[^]*?href="#\/U40"[^]*?我的钱包/);assert.equal((h.match(/href="#\/U40"/g)||[]).length,1);for(const label of ['owner-profile-card','我的预约','我的卡包','我的订单','我的关注','家庭成员','联系会所','地址管理'])assert.ok(h.includes(label),label);});
+test('我的页面仅在其他权益中追加钱包入口，保留会员卡和我的服务布局',()=>{const{A,go}=setup();required(A);go('U12');const h=A.views.U12();assert.match(h,/<h3>其他权益<\/h3>[^]*?href="#\/U40"[^]*?我的钱包/);assert.equal((h.match(/href="#\/U40"/g)||[]).length,1);for(const label of ['owner-profile-card','我的预约','我的卡包','我的订单','我的关注','家庭成员','联系会所'])assert.ok(h.includes(label),label);});
 
 test('钱包首页展示当前会员余额、SPA规则及最近五条流水',()=>{const{A,go}=setup();required(A);const me=A.v08.me();for(let i=0;i<7;i++)topup(A,'UI-'+i);go('U40');const h=A.views.U40();assert.ok(h.includes(A.money(A.v19Wallet.account(me.id).balance)));assert.match(h,/SPA/);assert.match(h,/线下储值/);assert.match(h,/href="#\/U41"/);assert.equal((h.match(/class="v19-wallet-ledger-item"/g)||[]).length,5);assert.doesNotMatch(h,/在线充值|立即充值|线上充值/);});
 

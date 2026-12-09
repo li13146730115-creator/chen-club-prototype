@@ -12,9 +12,9 @@ test('中建首次我的页以头像区域提供登录入口，其他项目保�
 
 test('我的登录入口打开单按钮账号登录页，取消返回我的且保留游客',()=>{
  const {A,go,scope}=load();const html=openMyLogin(A,go);
- assert.match(html,/账号登录/);assert.match(html,/中建项目会所/);
+ assert.match(html,/账号登录/);assert.match(html,/中建宸园会所/);
  assert.match(html,/data-action="v24-phone-request"/);assert.match(html,/>立即登录</);
- assert.doesNotMatch(html,/name="code"|name="phone"|演示验证码/);
+ assert.match(html,/使用其他手机号登录/);
  assert.match(html,/owner-back[^>]*data-direct-back/);
  A.actions['v24-login-cancel']();assert.equal(scope.location.hash,'#/U12');assert.equal(A.S.guest,true);
 });

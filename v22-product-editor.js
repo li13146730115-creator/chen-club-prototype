@@ -10,7 +10,7 @@ function draft(){return B.skuDraft;}
 function capture(values){
  const d=draft();if(!d||!values)return;
  Object.assign(d,values);d.images=lines(values.images??d.images);if(Object.hasOwn(values,'tagIds'))d.tagIds=String(values.tagIds).split(',').filter(Boolean);
- d.skus.forEach((s,i)=>{for(const [prop,key]of [['label','label-'],['price','price-'],['stock','stock-'],['image','skuImage-']])if(Object.hasOwn(values,key+i))s[prop]=values[key+i];});
+ d.skus.forEach((s,i)=>{for(const [prop,key]of [['label','label-'],['price','price-'],['stock','stock-'],['image','skuImage-'],['vipPrice','vipPrice-']])if(Object.hasOwn(values,key+i))s[prop]=values[key+i];});
 }
 function captureForm(){const f=document.querySelector('[data-form="v19-product-save"]');if(f)capture(Object.fromEntries(new FormData(f)));}
 function setTab(tab){if(!tabs.some(t=>t[0]===tab))return;captureForm();active=tab;error='';A.render();}
