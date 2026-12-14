@@ -1,7 +1,7 @@
 /* 预约提醒与云打印本地模型。纯读取；只在显式变更时保存，模拟动作不调用外部服务。 */
 (()=>{'use strict';
 const A=Club;if(A.v55Operations)return;
-const TYPES=['场地使用','课程服务','私教服务','康养服务','私宴服务','独立活动'];
+const TYPES=['场地使用','课程服务','私教服务','康养服务','私宴服务','独立活动','活动类商品'];
 const KINDS=['booking','retail','activity','pass'],VENDORS=['飞鹅','易联云'];
 const TEMPLATE_FIELDS=['shop','items','appointment','contact','remark','payment','qr'];
 const REMINDER_PENDING=['待发送','未订阅','失败'];
@@ -42,7 +42,7 @@ function products(project,s=state()){
   const retail=/商家商品|商城商品/.test(a.display||'')||!!a.skus||!!a.passService,kind=retail?(a.passService?'pass':'retail'):'activity',category=text(a.category||a.displayCategory)||(retail?'未分类商品':'未分类活动');
   return {id:a.id,project,title:a.name||a.title,name:a.name||a.title,type:saved[a.id]?.type||(retail?'实体商品':'独立活动'),kind,status:a.status||'草稿',...meta(category,!retail,retail?(kind==='pass'?'次卡购买不适用预约提醒':'实体商品购买不适用预约提醒'):'')};
  });
- const goods=rows(A.S.v02?.v03?.merchantProducts?.[project]).filter(p=>!p.project||p.project===project).map(p=>({id:p.id,project,title:p.name,name:p.name,type:'实体商品',kind:p.passService?'pass':'retail',status:p.status||'草稿',...meta(text(p.category||p.menuCategory||p.displayCategory)||'未分类商品',false,p.passService?'次卡购买不适用预约提醒':'实体商品购买不适用预约提醒')}));
+ const goods=rows(A.S.v02?.v03?.merchantProducts?.[project]).filter(p=>!p.project||p.project===project).map(p=>({id:p.id,project,title:p.name,name:p.name,type:p.product_type==='activity'?'活动类商品':'实体商品',kind:p.product_type==='activity'?'activity':p.passService?'pass':'retail',status:p.status||'草稿',...meta(text(p.category||p.menuCategory||p.displayCategory)||'未分类商品',p.product_type==='activity',p.product_type==='activity'?'':p.passService?'次卡购买不适用预约提醒':'实体商品购买不适用预约提醒')}));
  const all=[...services,...articles,...goods].filter((p,i,all)=>all.findIndex(x=>x.id===p.id)===i),categories=new Set(all.filter(p=>['booking','activity'].includes(p.kind)).map(p=>p.actualCategoryId));
  return all.map(p=>{const categoryId=saved[p.id]?.categoryId;if(['booking','activity'].includes(p.kind)&&categories.has(categoryId))return {...p,categoryId,categoryName:categoryId};return p;});
 }
@@ -70,7 +70,7 @@ function saveTypeRule(values){if(!TYPES.includes(values.type))throw Error('请�
 function saveCategoryRule(values){const rule=ruleOf(values);return editConfig(values,(cfg,project)=>{const id=categoryOf(values.categoryId,project);cfg.categoryRules[id]=rule;});}
 function setProductRule(cfg,project,values,rule){
  const product=productOf(values.productId,project),old=cfg.productRules[product.id],type=values.type||old?.type||product.type;
- if(!product.eligible)throw Error(product.ineligibleReason);if(!TYPES.includes(type))throw Error('请选择有效业务类型');if(product.kind==='activity'&&type!=='独立活动')throw Error('独立活动须使用独立活动类型');
+ if(!product.eligible)throw Error(product.ineligibleReason);if(!TYPES.includes(type))throw Error('请选择有效业务类型');if(product.kind==='activity'&&!['独立活动','活动类商品'].includes(type))throw Error('独立活动须使用独立活动类型');
  const categoryId=values.categoryId===undefined?old?.categoryId:values.categoryId===''?undefined:categoryOf(values.categoryId,project);
  cfg.productRules[product.id]={...rule,type,...(categoryId===undefined?{}:{categoryId})};
 }

@@ -5,7 +5,7 @@ const scenes={tea:'堂食点单',lounge:'酒廊点单',booking:'服务预约'};
 B.v13Scan??={menus:[],tables:[]};const D=B.v13Scan;
 const key=t=>[t.project,t.table,t.scene].join('|'),menus=(p=shop())=>D.menus.filter(m=>m.project===p),tables=(p=shop())=>D.tables.filter(t=>t.project===p);
 function entries(p=shop()){
- return [...A.services.filter(s=>s.project===p).map(s=>({id:s.id,name:A.v05.serviceName(s),category:s.category,merchantCategory:s.category,product_type:'booking',image:N.cover(s.id),enabled:!S.hiddenServices.includes(s.id),raw:s})),...(S.v02.v03.merchantProducts[p]||[]).filter(x=>x.v07Catalog).map(x=>({id:x.id,name:x.name,category:x.menuCategory||x.category||'其他商品',merchantCategory:x.passService?M.service(x.passService)?.category||x.menuCategory:x.menuCategory||x.category||'其他商品',product_type:'physical',image:x.image,enabled:x.status==='已上架',raw:x}))];
+ return [...A.services.filter(s=>s.project===p).map(s=>({id:s.id,name:A.v05.serviceName(s),category:s.category,merchantCategory:s.category,product_type:'booking',image:N.cover(s.id),enabled:!S.hiddenServices.includes(s.id),raw:s})),...(S.v02.v03.merchantProducts[p]||[]).filter(x=>x.v07Catalog).map(x=>({id:x.id,name:x.name,category:x.menuCategory||x.category||'其他商品',merchantCategory:x.passService?M.service(x.passService)?.category||x.menuCategory:x.menuCategory||x.category||'其他商品',product_type:x.product_type||'physical',image:x.image,enabled:x.status==='已上架'&&(!A.v57Products||A.v57Products.saleState(x).code==='on'),raw:x}))];
 }
 function saveMenu(data){
  const previous=menus().find(m=>m.id===data.id);if(data.id&&!previous)throw Error('菜单不属于当前项目');
@@ -27,7 +27,7 @@ function saveTable(data){
  if(previous)Object.assign(previous,row);else D.tables.push(row);A.save();return previous||row;
 }
 function resolve(t){if(t.project!==shop())throw Error('桌码不属于当前项目，请重新扫码');const row=tables().find(x=>key(x)===key(t));if(!row)throw Error('桌码尚未配置');if(row.status!=='启用')throw Error('该桌码已停用');const menu=menus().find(m=>m.id===row.menuId);if(!menu||menu.status!=='启用')throw Error('售卖菜单已停用');if(menu.scene!==row.scene)throw Error('桌码与菜单场景不一致');return {table:row,menu};}
-function visible(t){const {menu}=resolve(t),all=entries();return menu.categories.filter(c=>c.visible).sort((a,b)=>a.sort-b.sort).flatMap(c=>menu.items.filter(x=>x.enabled).map(x=>({...all.find(p=>p.id===x.item),menuPrice:x.priceOverride})).filter(x=>x.id&&x.enabled&&x.category===c.name&&x.merchantCategory===menu.merchantCategory));}
+function visible(t){const {menu}=resolve(t),all=entries();return menu.categories.filter(c=>c.visible).sort((a,b)=>a.sort-b.sort).flatMap(c=>menu.items.filter(x=>x.enabled).map(x=>({...all.find(p=>p.id===x.item),menuPrice:x.priceOverride})).filter(x=>x.id&&x.enabled&&(!A.route.startsWith('U')||!A.v57Products||A.v57Products.canView(x.raw))&&x.category===c.name&&x.merchantCategory===menu.merchantCategory));}
 const context=t=>{const {table,menu}=resolve(t);return {project:table.project,table:table.table,scene:table.scene,menuId:menu.id,merchantCategory:menu.merchantCategory};};
 let active=B.v13ScanContext||null,pricingContext;
 const current=()=>active&&active.project===shop()?active:null;

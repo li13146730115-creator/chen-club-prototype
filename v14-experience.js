@@ -11,7 +11,7 @@ const validTime=value=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value||'');
 const monthValid=value=>/^\d{4}-(?:0[1-9]|1[0-2])$/.test(value||'');
 const shortDate=value=>validDate(value)?Number(value.slice(5,7))+'月'+Number(value.slice(8))+'日':'待定日期';
 const isCalendar=a=>a?.display===display&&a.contentKind!=='article';
-const eventRows=(project=shop(),published=true)=>V.articles.filter(a=>a.project===project&&isCalendar(a)&&(!published||a.status==='已发布'));
+const eventRows=(project=shop(),published=true)=>V.articles.filter(a=>a.project===project&&isCalendar(a)&&(!published||a.status==='已发布')).concat(A.v57Products?.calendarRows(project,published)||[]).filter(a=>A.route!=='U37'||!A.v58OwnerActivities||A.v58OwnerActivities.calendarIncludes(a));
 const activity=(id,published=true)=>eventRows(shop(),published).find(a=>a.id===id);
 const addressFor=s=>cfg(s).venueAddress||A.projects[s?.project||shop()]+'会所服务台（位置待会所核实）';
 const resourceName=(s,id)=>A.v05.serviceName(s)+' · 场地'+(id?.endsWith('-2')?'2':'1');
@@ -57,7 +57,7 @@ function bookable(a){
 }
 function requireEvent(id){const a=activity(id),check=bookable(a);if(!check.ok)throw Error(check.reason);return a;}
 function calendarEntry(){return '<a class="v14-calendar-entry" href="'+A.href('U37')+'"><span class="v14-entry-icon">'+A.icon('date')+'</span><span><b>活动月历</b><small>把喜欢的相聚，放进日程</small></span><span aria-hidden="true">'+A.icon('arrow-right')+'</span></a>';}
-function eventCard(a){const check=bookable(a);return '<a class="v14-event-card" href="'+A.href('U28',{id:a.id})+'"><time datetime="'+E(a.eventDate)+'"><b>'+Number(a.eventDate.slice(-2))+'</b><small>'+Number(a.eventDate.slice(5,7))+'月</small></time><img src="'+E(a.image)+'" alt=""><div><small>'+E(a.eventTime+'—'+a.eventEnd)+'</small><h3>'+E(a.name)+'</h3><p>'+E(M.service(a.serviceId)?.name||'会所活动')+'</p><span>'+E(check.ok?'可预约':check.reason)+'</span></div><span aria-hidden="true">›</span></a>';}
+function eventCard(a){if(a.v57Product)return A.activityCalendar.card(a);const check=bookable(a);return '<a class="v14-event-card" href="'+A.href('U28',{id:a.id})+'"><time datetime="'+E(a.eventDate)+'"><b>'+Number(a.eventDate.slice(-2))+'</b><small>'+Number(a.eventDate.slice(5,7))+'月</small></time><img src="'+E(a.image)+'" alt=""><div><small>'+E(a.eventTime+'—'+a.eventEnd)+'</small><h3>'+E(a.name)+'</h3><p>'+E(M.service(a.serviceId)?.name||'会所活动')+'</p><span>'+E(check.ok?'可预约':check.reason)+'</span></div><span aria-hidden="true">›</span></a>';}
 function calendar(){
  clearScan();
  const m=monthInfo(A.params.get('month')),rows=eventRows().filter(a=>validDate(a.eventDate)&&a.eventDate.startsWith(m.month)).sort((a,b)=>(a.eventDate+a.eventTime).localeCompare(b.eventDate+b.eventTime)),selected=validDate(A.params.get('day'))&&A.params.get('day').startsWith(m.month)?A.params.get('day'):null;

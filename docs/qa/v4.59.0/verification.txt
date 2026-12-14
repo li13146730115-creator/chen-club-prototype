@@ -1,0 +1,16 @@
+node --test tests/*.test.cjs
+ℹ tests 1069
+ℹ suites 0
+ℹ pass 1069
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26991.491833
+
+node --check: modified JavaScript modules passed
+node scripts/validate-page-rules.cjs: 147 pages, missing=[], invalid=[]
+git diff --check: passed
+Browser: selected second date 15:00—17:00, 2 people, ¥116; simulated payment and voucher passed.
+320px viewport: document scrollWidth=320; time list clientWidth=scrollWidth=266.
+Independent review: guest code/phone authorization resume, proxy booking, mall entry and cross-day detail fixes verified.
