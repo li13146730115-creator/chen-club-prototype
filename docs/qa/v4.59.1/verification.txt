@@ -1,0 +1,15 @@
+node --test tests/*.test.cjs
+ℹ tests 1070
+ℹ suites 0
+ℹ pass 1070
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24592.233583
+
+node --check v58-activity-demo.js: passed
+node scripts/validate-page-rules.cjs: 147 pages, missing=[], invalid=[]
+git diff --check: passed
+Prior publication 9b0c47b: GitHub Pages deployment succeeded; public assets matched published tree.
+Desktop display:none on original .v47-reviewbar reproduced in public browser; regression test failed before fix and passed after adding desktop header button.

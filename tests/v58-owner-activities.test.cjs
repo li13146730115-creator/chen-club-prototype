@@ -83,3 +83,6 @@ test('演示场次过期后只新增未来场次，不移动已报名场次或�
 test('演示活动按当前会所隔离，更新入口位于原型工具栏而非报名业务表单',()=>{
  const {A,go}=load();assert.ok(A.v58ActivityDemo);const bj=A.v58ActivityDemo.ensure();A.S.project='zx';const zx=A.v58ActivityDemo.ensure();assert.ok(zx.every(p=>p.project==='zx'));assert.ok(bj.every(p=>p.project==='bj'));assert.match(go('U37'),/更新报名演示/);assert.ok(A.actions['v58-demo-activities']);
 });
+test('宽屏活动页头与窄屏审阅栏均提供更新报名入口，不依赖被隐藏的手机审阅栏',()=>{
+ const {A,go}=load();for(const route of ['U37','U28','U33']){go(route);assert.match(A.v47PageRules.button('desktop'),/data-action="v58-demo-activities"/,route);assert.match(A.v47PageRules.mobileBar(route),/data-action="v58-demo-activities"/,route);assert.doesNotMatch(A.v47PageRules.button('header'),/data-action="v58-demo-activities"/,route);}go('U01');assert.doesNotMatch(A.v47PageRules.button('desktop'),/data-action="v58-demo-activities"/);go('M05');assert.doesNotMatch(A.v47PageRules.button('desktop'),/data-action="v58-demo-activities"/);
+});

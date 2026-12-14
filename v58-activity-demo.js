@@ -15,5 +15,7 @@ function ensure(now=Date.now()){
 }
 A.v58ActivityDemo={ensure};
 A.actions['v58-demo-activities']=()=>{const rows=ensure();A.v13Scan?.clear();A.go('U37',{month:rows[0].activity.start.slice(0,7),day:rows[0].activity.start.slice(0,10),kind:'products'});A.toast('已准备免费与收费场次，现在可以报名');};
-if(!A.v47PageRules)return;const mobileBar=A.v47PageRules.mobileBar;A.v47PageRules.mobileBar=id=>{const h=mobileBar(id);return ['U37','U28','U33'].includes(id)?h.replace('</aside>','<button type="button" class="v47-rule-trigger" data-action="v58-demo-activities">更新报名演示</button></aside>'):h;};
+if(!A.v47PageRules)return;const activityPages=['U37','U28','U33'],demoButton=()=>'<button type="button" class="v47-rule-trigger" data-action="v58-demo-activities">更新报名演示</button>',mobileBar=A.v47PageRules.mobileBar,ruleButton=A.v47PageRules.button;
+A.v47PageRules.mobileBar=id=>{const h=mobileBar(id);return activityPages.includes(id)?h.replace('</aside>',demoButton()+'</aside>'):h;};
+A.v47PageRules.button=(context='desktop')=>ruleButton(context)+(context==='desktop'&&activityPages.includes(A.route)?demoButton():'');
 })();

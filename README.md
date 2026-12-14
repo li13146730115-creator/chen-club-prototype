@@ -1,6 +1,8 @@
-# 宸CLUB 会所服务交互原型 4.59.0
+# 宸CLUB 会所服务交互原型 4.59.1
 
-当前原型版本：**4.59.0**（2026-12-14）。补齐活动商品多日期、多时间段预约。
+当前原型版本：**4.59.1**（2026-12-14）。已发布至原 GitHub Pages；补齐活动商品多日期、多时间段预约，并修复宽屏“更新报名”入口。
+
+宽屏活动页头与窄屏原型工具栏均提供“更新报名”，首次体验可点击生成当前可报名的免费与收费多时段活动。
 
 业主报名页先选预约日期与时间段，显示各时段剩余名额及不可预约状态，再填写人数、联系人、电话及备注。切换日期清除原时段选择；切换时段后重新核对，确认页、收银台、我的活动、订单和核销凭证均保留所选日期与起止时间。日历按所有时段日期展示，游客登录续报保留所选时段；商城报名和代客报名均使用时段选择。
 
@@ -32,7 +34,7 @@ V4.58.0：业主端活动商品日历与报名闭环。
 
 本版更新到原 GitHub 仓库的 main 分支，由 GitHub Pages 发布。原型计时、付款及核销均在浏览器中模拟，实际自动下架须由后端定时任务和接口校验执行。
 
-[在线活动日历](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.59.0#/U37) · [在线业主端](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.59.0#/U01) · [在线商品管理](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.59.0#/M05)
+[在线活动日历](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.59.1#/U37) · [在线业主端](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.59.1#/U01) · [在线商品管理](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.59.1#/M05)
 
 [预约提醒](index.html#/A41) · [打印管理](index.html#/A42) · [商家预约提醒](index.html#/M33) · [商家打印管理](index.html#/M34) · [核验记录](docs/qa/v4.56.0/README.md)
 
