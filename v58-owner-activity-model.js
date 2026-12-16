@@ -26,7 +26,7 @@ function state(o){if(o.refundPending)return {key:'refund',label:'退款处理中
 function mine(){P.sweep();return A.S.orders.filter(owns).slice().reverse();}
 function cancel(id){const o=order(id);if(!['待支付','待履约'].includes(o.status)||o.refundPending)throw Error('当前报名不可取消');if(o.paid&&o.amount>0)throw Error('已支付报名请申请退款');A.C.cancel(A.S,o.id);A.save();return o;}
 function requestRefund(id,reason){const o=order(id);if(!text(reason)||text(reason).length>200)throw Error('请填写200字以内的退款原因');if(o.refundPending||o.status!=='待履约'||!o.paid||o.amount<=0)throw Error('当前报名不可申请退款');A.C.requestRefund(A.S,o.id,o.amount-(o.refunded||0),text(reason));A.save();return o;}
-function calendarKind(){const kind=A.params.get('kind');if(kind==='all'||kind==='products')return kind;const month=A.v14Experience.monthInfo(A.params.get('month')).month;return P.calendarRows().some(p=>p.eventDate.startsWith(month))?'products':'all';}
+function calendarKind(){const kind=A.params.get('kind');if(kind==='all'||kind==='products')return kind;const month=A.v14Experience.monthInfo(A.params.get('month')).month;const day=A.params.get('day');return P.calendarRows().some(p=>!p.v60EntryDemo&&p.eventDate.startsWith(month)&&(!day||p.eventDate===day))?'products':'all';}
 function calendarIncludes(a){return calendarKind()==='all'||!!a.v57Product;}
 A.v58OwnerActivities={calendarKind,calendarIncludes,account,owns,product,quote,draft,update,prepare,confirmed,submit,order,mine,state,cancel,requestRefund};
 })();

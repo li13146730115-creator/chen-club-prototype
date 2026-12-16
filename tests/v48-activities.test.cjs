@@ -129,8 +129,8 @@ test('新表单用回车提交时采用当前提交按钮意图，编辑器服�
  A.activityManager.submitIntent(form,{dataset:{v48Intent:'草稿'}});assert.equal(status.value,'草稿');
 });
 
-test('首页默认当月活动摘要保持原位置，发布下架实时刷新',()=>{
- const {A,go}=load(),M=manager(A),f=valid(A);let h=go('U01');assert.match(h,/v53-month-summary/);assert.ok(h.indexOf('v49-calendar-component')>h.indexOf('component-today'));
+test('首页默认可见周历保持原位置，发布下架实时刷新',()=>{
+ const {A,go}=load(),M=manager(A),f=valid(A);let h=go('U01');assert.match(h,/v51-week-calendar/);assert.ok(h.indexOf('v49-calendar-component')>h.indexOf('component-today'));
  const a=M.save(f),c={id:'SUMMARY-PUBLISH',type:'calendar',visible:true,v49Configured:true,style:2,count:2,more:true,activityMode:'manual',activityIds:[a.id]};assert.ok(A.activityCalendar.component(c,false).includes(a.name));M.setStatus({id:a.id,project:'bj',status:'草稿'});assert.ok(!A.activityCalendar.component(c,false).includes(a.name));assert.doesNotMatch(go('U05'),/v14-calendar-entry/);
 });
 

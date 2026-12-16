@@ -1,0 +1,31 @@
+2026-12-16 会员活动原型 V4.61.0 本地核验
+
+node --test tests/*.test.cjs
+1094 tests / 1094 pass / 0 fail
+完整输出：regression.log
+
+node --test tests/v61-member-activity.test.cjs
+18 tests / 18 pass / 0 fail
+完整输出：member-activity.log
+
+node scripts/validate-page-rules.cjs
+version: 4.61.0
+pages: 148
+missing: []
+invalid: []
+
+node --check v61-member-activity-model.js
+node --check v61-member-activity-admin.js
+node --check v61-member-activity-mobile.js
+node --check v61-member-activity-entry.js
+全部退出码0
+
+git diff --check
+退出码0
+
+浏览器实测：后台填写并发布、付费58元携带2人、免费携带2人、我的活动、320/375/1440宽度。
+独立审查的2项问题均增加失败回归并修复。
+用户已授权发布至原 GitHub 仓库 main 分支及 GitHub Pages。
+发布前重新运行全量测试：1094 tests / 1094 pass / 0 fail。
+页面规则148页无缺项，脚本语法与diff检查退出码0。
+GitHub Pages 配置：main 分支根目录，legacy 构建方式。

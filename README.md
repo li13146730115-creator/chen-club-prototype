@@ -1,4 +1,16 @@
-# 宸CLUB 会所服务交互原型 4.59.1
+# 宸CLUB 会所服务交互原型 4.61.0
+
+当前原型版本：**4.61.0**（2026-12-16），会员活动管理重新设计，通过原 GitHub 仓库 main 分支发布至 GitHub Pages。
+
+[活动管理与示例](index.html#/M22?demo=members) · [新增会员活动](index.html#/M11?type=activity&memberActivity=1) · [会员活动日历](index.html#/U37?demo=members) · [我的活动](index.html#/U47) · [本版核验记录](docs/qa/v4.61.0/README.md)
+
+活动编辑按基本信息、场次与名额、报名与携带、收费与分账组织，右侧提供会员端预览。每个场次独立配置日期、起止时间和名额。面向有效会员，可指定会员卡类型；可配置允许携带及最多携带人数。携带人员免费，但与会员本人一起占用所选场次名额。收费时本人按适用价格收取一次并选择分账分类；免费报名直接成功。新会员活动不包含业主范围、签到、赠礼、点赞或评论。
+
+活动发布后同步日历，完整支持选择场次、填写携带人数、确认、免费报名／模拟付款及我的活动。待支付保留15分钟名额；取消、超时和退款成功释放对应总人数。已有报名后锁定场次、容量、地点、收费、携带和可报名会员卡规则。显式示例入口创建免费与收费活动，保留历史活动及订单。
+
+[在线活动管理](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.61.0#/M22?demo=members) · [在线新增会员活动](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.61.0#/M11?type=activity&memberActivity=1) · [在线活动日历](https://li13146730115-creator.github.io/chen-club-prototype/?v=4.61.0#/U37?demo=members)
+
+以下为历史版本说明。
 
 当前原型版本：**4.59.1**（2026-12-14）。已发布至原 GitHub Pages；补齐活动商品多日期、多时间段预约，并修复宽屏“更新报名”入口。
 
