@@ -1,0 +1,218 @@
+[
+  {
+    "cards": [
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 197
+      },
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 194
+      }
+    ],
+    "documentWidth": 375,
+    "images": [],
+    "main": "宸CLUB · 会所活动周末共读 · 会员携友体验2026-12-21 10:00—12:00北京宸园 · 二层雅集茶室选择活动时间预约日期2026-12-212026-12-22",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 1469,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "选择时段与报名信息 · 宸CLUB交互原型",
+    "url": "#/U44?id=MEMBER-ACT-bj-MXSL074N-17B4ZA3",
+    "viewport": 375
+  },
+  {
+    "cards": [
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 142
+      },
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 139
+      }
+    ],
+    "documentWidth": 320,
+    "images": [],
+    "main": "宸CLUB · 会所活动周末共读 · 会员携友体验2026-12-21 10:00—12:00北京宸园 · 二层雅集茶室选择活动时间预约日期2026-12-212026-12-22",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 1469,
+        "scrollWidth": 306,
+        "width": 306
+      }
+    ],
+    "title": "选择时段与报名信息 · 宸CLUB交互原型",
+    "url": "#/U44?id=MEMBER-ACT-bj-MXSL074N-17B4ZA3",
+    "viewport": 320
+  },
+  {
+    "cards": [],
+    "documentWidth": 375,
+    "images": [],
+    "main": "宸CLUB · 会所活动周末共读 · 会员携友体验2026-12-21 10:00—12:00北京宸园 · 二层雅集茶室请核对报名信息报名本人1 人携带人员2 人（免费）总参加人数",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 1028,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "确认活动报名 · 宸CLUB交互原型",
+    "url": "#/U45?id=MEMBER-ACT-bj-MXSL074N-17B4ZA3",
+    "viewport": 375
+  },
+  {
+    "cards": [],
+    "documentWidth": 375,
+    "images": [],
+    "main": "待参加报名成功已为报名本人及携带人员保留名额，请按所选场次到场。免费活动宸CLUB · 会所活动周末共读 · 会员携友体验2026-12-2110:00—12:00活动地点北京宸园",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 982,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "支付结果 · 宸CLUB交互原型",
+    "url": "#/U34?id=PAY-MXSOD2T7-2S00FBX",
+    "viewport": 375
+  },
+  {
+    "cards": [],
+    "documentWidth": 375,
+    "images": [],
+    "main": "我的会所时光每一场相聚，都在这里活动日历全部3待支付0待参加3已结束0已关闭0退款中0会所活动 · 3 人待参加报名本人 1 人 + 携带 2 人 · 携带免费周末共读 · 会员携",
+    "screens": [
+      {
+        "class": "v58-owner",
+        "height": 1053,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "我的活动 · 宸CLUB交互原型",
+    "url": "#/U47",
+    "viewport": 375
+  },
+  {
+    "cards": [],
+    "documentWidth": 375,
+    "images": [],
+    "main": "报名进行中会所活动宸CLUB · 会所时光茶香与好友 · 会员品茗雅集非会员价会员和非会员均可报名，按各自适用价格参加。¥88.00 / 报名本人活动时间3 个场次可选活动地点北京",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 1137,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "会所活动详情 · 宸CLUB交互原型",
+    "url": "#/U28?id=MEMBER-ACT-bj-MXSL074R-27BN06R&session=afternoon",
+    "viewport": 375
+  },
+  {
+    "cards": [
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 196
+      },
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 194
+      }
+    ],
+    "documentWidth": 375,
+    "images": [],
+    "main": "宸CLUB · 会所活动茶香与好友 · 会员品茗雅集2026-12-21 15:00—17:00北京宸园 · 二层雅集茶室选择活动时间预约日期2026-12-212026-12-2",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 1349,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "选择时段与报名信息 · 宸CLUB交互原型",
+    "url": "#/U44?id=MEMBER-ACT-bj-MXSL074R-27BN06R",
+    "viewport": 375
+  },
+  {
+    "cards": [],
+    "documentWidth": 375,
+    "images": [],
+    "main": "会所活动茶香与好友 · 会员品茗雅集2026-12-21 15:00—17:00北京宸园 · 二层雅集茶室报名 1 人 · 请在约 15 分钟内完成支付支付金额¥88.00请完成订",
+    "screens": [],
+    "title": "订单支付 · 宸CLUB交互原型",
+    "url": "#/U23?id=PAY-MXSOEIK6-2V986C3",
+    "viewport": 375
+  },
+  {
+    "cards": [],
+    "documentWidth": 375,
+    "images": [],
+    "main": "登录后查看、报名活动以手机号判断是否会员及适用价格。手机号验证码登录并继续",
+    "screens": [
+      {
+        "class": "v58-owner",
+        "height": 728,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "会员登录 · 宸CLUB交互原型",
+    "url": "#/U39?activityLogin=1",
+    "viewport": 375
+  },
+  {
+    "cards": [
+      {
+        "cardHeight": 55,
+        "radioHeight": 18,
+        "radioWidth": 18,
+        "timeHeight": 25,
+        "timeWidth": 194
+      }
+    ],
+    "documentWidth": 375,
+    "images": [],
+    "main": "宸CLUB · 会所活动茶香与好友 · 会员品茗雅集3 个场次可选北京宸园 · 二层雅集茶室选择活动时间预约日期2026-12-212026-12-22预约时段10:00—12:0",
+    "screens": [
+      {
+        "class": "v58-owner v61-mobile",
+        "height": 1284,
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "title": "选择时段与报名信息 · 宸CLUB交互原型",
+    "url": "#/U44?id=MEMBER-ACT-bj-MXSL074R-27BN06R&day=2026-12-22",
+    "viewport": 375
+  }
+]

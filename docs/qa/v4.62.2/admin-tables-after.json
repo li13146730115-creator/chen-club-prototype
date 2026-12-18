@@ -1,0 +1,56 @@
+[
+  {
+    "documentWidth": 1425,
+    "tables": [
+      {
+        "parentClass": "table-wrap",
+        "parentScrollWidth": 727,
+        "parentWidth": 727,
+        "width": 727
+      },
+      {
+        "parentClass": "table-wrap",
+        "parentScrollWidth": 727,
+        "parentWidth": 727,
+        "width": 727
+      }
+    ],
+    "viewport": 1440
+  },
+  {
+    "documentWidth": 1265,
+    "tables": [
+      {
+        "parentClass": "table-wrap",
+        "parentScrollWidth": 705,
+        "parentWidth": 567,
+        "width": 705
+      },
+      {
+        "parentClass": "table-wrap",
+        "parentScrollWidth": 567,
+        "parentWidth": 567,
+        "width": 567
+      }
+    ],
+    "viewport": 1280
+  },
+  {
+    "documentWidth": 1265,
+    "tables": [
+      {
+        "parentClass": "table-wrap",
+        "parentScrollWidth": 877,
+        "parentWidth": 877,
+        "width": 877
+      },
+      {
+        "parentClass": "table-wrap",
+        "parentScrollWidth": 877,
+        "parentWidth": 877,
+        "width": 877
+      }
+    ],
+    "viewport": 1280
+  }
+]

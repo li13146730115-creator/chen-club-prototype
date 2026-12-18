@@ -1,0 +1,1038 @@
+[
+  {
+    "id": "U01",
+    "title": "首页",
+    "role": "U",
+    "length": 32243,
+    "ok": true
+  },
+  {
+    "id": "U02",
+    "title": "身份与会籍",
+    "role": "U",
+    "length": 15589,
+    "ok": true
+  },
+  {
+    "id": "U03",
+    "title": "权益与资产",
+    "role": "U",
+    "length": 19406,
+    "ok": true
+  },
+  {
+    "id": "U04",
+    "title": "权益详情与记录",
+    "role": "U",
+    "length": 14110,
+    "ok": true
+  },
+  {
+    "id": "U05",
+    "title": "服务列表",
+    "role": "U",
+    "length": 17961,
+    "ok": true
+  },
+  {
+    "id": "U06",
+    "title": "服务详情",
+    "role": "U",
+    "length": 17675,
+    "ok": true
+  },
+  {
+    "id": "U07",
+    "title": "日期与时段",
+    "role": "U",
+    "length": 17566,
+    "ok": true
+  },
+  {
+    "id": "U08",
+    "title": "预约确认与支付",
+    "role": "U",
+    "length": 13664,
+    "ok": true
+  },
+  {
+    "id": "U09",
+    "title": "到场凭证",
+    "role": "U",
+    "length": 21170,
+    "ok": true
+  },
+  {
+    "id": "U10",
+    "title": "我的预约",
+    "role": "U",
+    "length": 15494,
+    "ok": true
+  },
+  {
+    "id": "U11",
+    "title": "扫码点单",
+    "role": "U",
+    "length": 15077,
+    "ok": true
+  },
+  {
+    "id": "U12",
+    "title": "我的",
+    "role": "U",
+    "length": 17036,
+    "ok": true
+  },
+  {
+    "id": "U13",
+    "title": "家庭成员",
+    "role": "U",
+    "length": 14838,
+    "ok": true
+  },
+  {
+    "id": "U14",
+    "title": "联系会所",
+    "role": "U",
+    "length": 14918,
+    "ok": true
+  },
+  {
+    "id": "S01",
+    "title": "商家工作台",
+    "role": "S",
+    "length": 10694,
+    "ok": true
+  },
+  {
+    "id": "S02",
+    "title": "会员查询与档案",
+    "role": "S",
+    "length": 11523,
+    "ok": true
+  },
+  {
+    "id": "S03",
+    "title": "代客下单",
+    "role": "S",
+    "length": 34845,
+    "ok": true
+  },
+  {
+    "id": "S04",
+    "title": "收款",
+    "role": "S",
+    "length": 10063,
+    "ok": true
+  },
+  {
+    "id": "S05",
+    "title": "核销与到场登记",
+    "role": "S",
+    "length": 10313,
+    "ok": true
+  },
+  {
+    "id": "S06",
+    "title": "权益绑定",
+    "role": "S",
+    "length": 9836,
+    "ok": true
+  },
+  {
+    "id": "S07",
+    "title": "工单处理",
+    "role": "S",
+    "length": 10936,
+    "ok": true
+  },
+  {
+    "id": "A01",
+    "title": "经营总览",
+    "role": "A",
+    "length": 17515,
+    "ok": true
+  },
+  {
+    "id": "A02",
+    "title": "项目与空间资源",
+    "role": "A",
+    "length": 11844,
+    "ok": true
+  },
+  {
+    "id": "A03",
+    "title": "商品管理",
+    "role": "A",
+    "length": 17515,
+    "ok": true
+  },
+  {
+    "id": "A04",
+    "title": "身份权益与价目",
+    "role": "A",
+    "length": 15943,
+    "ok": true
+  },
+  {
+    "id": "A05",
+    "title": "会籍卡管理",
+    "role": "A",
+    "length": 10122,
+    "ok": true
+  },
+  {
+    "id": "A06",
+    "title": "排期与预约规则",
+    "role": "A",
+    "length": 9980,
+    "ok": true
+  },
+  {
+    "id": "A07",
+    "title": "会员管理",
+    "role": "A",
+    "length": 23688,
+    "ok": true
+  },
+  {
+    "id": "A08",
+    "title": "订单管理",
+    "role": "A",
+    "length": 53157,
+    "ok": true
+  },
+  {
+    "id": "A09",
+    "title": "客户反馈",
+    "role": "A",
+    "length": 10089,
+    "ok": true
+  },
+  {
+    "id": "A10",
+    "title": "首页装修",
+    "role": "A",
+    "length": 43663,
+    "ok": true
+  },
+  {
+    "id": "A11",
+    "title": "财务与对账",
+    "role": "A",
+    "length": 22755,
+    "ok": true
+  },
+  {
+    "id": "A12",
+    "title": "权限管理",
+    "role": "A",
+    "length": 8491,
+    "ok": true
+  },
+  {
+    "id": "A13",
+    "title": "待确认与资料追溯",
+    "role": "A",
+    "length": 22874,
+    "ok": true
+  },
+  {
+    "id": "M01",
+    "title": "供方维护",
+    "role": "M",
+    "length": 9657,
+    "ok": true
+  },
+  {
+    "id": "M02",
+    "title": "分账分类",
+    "role": "M",
+    "length": 10014,
+    "ok": true
+  },
+  {
+    "id": "M03",
+    "title": "分账订单与回退",
+    "role": "M",
+    "length": 26830,
+    "ok": true
+  },
+  {
+    "id": "U15",
+    "title": "常用服务与设置",
+    "role": "U",
+    "length": 15268,
+    "ok": true
+  },
+  {
+    "id": "U16",
+    "title": "更多订单",
+    "role": "U",
+    "length": 73734,
+    "ok": true
+  },
+  {
+    "id": "U17",
+    "title": "全部标准权益",
+    "role": "U",
+    "length": 20139,
+    "ok": true
+  },
+  {
+    "id": "U18",
+    "title": "全部服务目录",
+    "role": "U",
+    "length": 20099,
+    "ok": true
+  },
+  {
+    "id": "S08",
+    "title": "项目订单",
+    "role": "S",
+    "length": 10000,
+    "ok": true
+  },
+  {
+    "id": "A14",
+    "title": "会员权益绑定",
+    "role": "A",
+    "length": 62297,
+    "ok": true
+  },
+  {
+    "id": "A15",
+    "title": "需求复核台账",
+    "role": "A",
+    "length": 47714,
+    "ok": true
+  },
+  {
+    "id": "M04",
+    "title": "服务管理",
+    "role": "M",
+    "length": 16411,
+    "ok": true
+  },
+  {
+    "id": "M05",
+    "title": "商品管理",
+    "role": "M",
+    "length": 25550,
+    "ok": true
+  },
+  {
+    "id": "M06",
+    "title": "人员与排班",
+    "role": "M",
+    "length": 12533,
+    "ok": true
+  },
+  {
+    "id": "M07",
+    "title": "订单管理",
+    "role": "M",
+    "length": 54909,
+    "ok": true
+  },
+  {
+    "id": "T01",
+    "title": "商家工作台",
+    "role": "T",
+    "length": 10694,
+    "ok": true
+  },
+  {
+    "id": "T02",
+    "title": "会员查询",
+    "role": "T",
+    "length": 11523,
+    "ok": true
+  },
+  {
+    "id": "T03",
+    "title": "代客下单",
+    "role": "T",
+    "length": 34845,
+    "ok": true
+  },
+  {
+    "id": "T04",
+    "title": "收款与线下登记",
+    "role": "T",
+    "length": 10063,
+    "ok": true
+  },
+  {
+    "id": "T05",
+    "title": "扫码核销",
+    "role": "T",
+    "length": 10313,
+    "ok": true
+  },
+  {
+    "id": "T06",
+    "title": "权益绑定",
+    "role": "T",
+    "length": 9836,
+    "ok": true
+  },
+  {
+    "id": "T07",
+    "title": "商家工单",
+    "role": "T",
+    "length": 10936,
+    "ok": true
+  },
+  {
+    "id": "T08",
+    "title": "本店订单",
+    "role": "T",
+    "length": 10000,
+    "ok": true
+  },
+  {
+    "id": "U19",
+    "title": "消息列表",
+    "role": "U",
+    "length": 16593,
+    "ok": true
+  },
+  {
+    "id": "U20",
+    "title": "我的卡包",
+    "role": "U",
+    "length": 21621,
+    "ok": true
+  },
+  {
+    "id": "S09",
+    "title": "我的",
+    "role": "S",
+    "length": 10097,
+    "ok": true
+  },
+  {
+    "id": "T09",
+    "title": "我的",
+    "role": "T",
+    "length": 10097,
+    "ok": true
+  },
+  {
+    "id": "A16",
+    "title": "内容管理",
+    "role": "A",
+    "length": 12826,
+    "ok": true
+  },
+  {
+    "id": "A17",
+    "title": "硬件管理",
+    "role": "A",
+    "length": 9816,
+    "ok": true
+  },
+  {
+    "id": "A18",
+    "title": "端到端覆盖核验",
+    "role": "A",
+    "length": 10720,
+    "ok": true
+  },
+  {
+    "id": "A19",
+    "title": "审计日志",
+    "role": "A",
+    "length": 10762,
+    "ok": true
+  },
+  {
+    "id": "M08",
+    "title": "工单管理",
+    "role": "M",
+    "length": 11838,
+    "ok": true
+  },
+  {
+    "id": "A20",
+    "title": "新增／编辑权益",
+    "role": "A",
+    "length": 9384,
+    "ok": true
+  },
+  {
+    "id": "A21",
+    "title": "新增／编辑会员",
+    "role": "A",
+    "length": 15005,
+    "ok": true
+  },
+  {
+    "id": "A22",
+    "title": "内容编辑",
+    "role": "A",
+    "length": 13536,
+    "ok": true
+  },
+  {
+    "id": "M09",
+    "title": "服务编辑",
+    "role": "M",
+    "length": 15597,
+    "ok": true
+  },
+  {
+    "id": "A23",
+    "title": "业务演示场景",
+    "role": "A",
+    "length": 17223,
+    "ok": true
+  },
+  {
+    "id": "U21",
+    "title": "会籍权益对比",
+    "role": "U",
+    "length": 17473,
+    "ok": true
+  },
+  {
+    "id": "U22",
+    "title": "确认点单",
+    "role": "U",
+    "length": 13577,
+    "ok": true
+  },
+  {
+    "id": "U23",
+    "title": "订单支付",
+    "role": "U",
+    "length": 13580,
+    "ok": true
+  },
+  {
+    "id": "U24",
+    "title": "我的订单",
+    "role": "U",
+    "length": 73729,
+    "ok": true
+  },
+  {
+    "id": "S10",
+    "title": "代客扫码点单",
+    "role": "S",
+    "length": 34858,
+    "ok": true
+  },
+  {
+    "id": "A24",
+    "title": "会籍展示配置",
+    "role": "A",
+    "length": 11904,
+    "ok": true
+  },
+  {
+    "id": "M10",
+    "title": "服务类型规则",
+    "role": "M",
+    "length": 11120,
+    "ok": true
+  },
+  {
+    "id": "U25",
+    "title": "健身私教推荐",
+    "role": "U",
+    "length": 15674,
+    "ok": true
+  },
+  {
+    "id": "U26",
+    "title": "私教课程介绍",
+    "role": "U",
+    "length": 14088,
+    "ok": true
+  },
+  {
+    "id": "U27",
+    "title": "私宴套餐详情",
+    "role": "U",
+    "length": 13584,
+    "ok": true
+  },
+  {
+    "id": "U28",
+    "title": "会所活动详情",
+    "role": "U",
+    "length": 14277,
+    "ok": true
+  },
+  {
+    "id": "U29",
+    "title": "购物车",
+    "role": "U",
+    "length": 14132,
+    "ok": true
+  },
+  {
+    "id": "U30",
+    "title": "订单详情",
+    "role": "U",
+    "length": 13728,
+    "ok": true
+  },
+  {
+    "id": "U32",
+    "title": "到店服务",
+    "role": "U",
+    "length": 14132,
+    "ok": true
+  },
+  {
+    "id": "A25",
+    "title": "代客下单",
+    "role": "A",
+    "length": 18300,
+    "ok": true
+  },
+  {
+    "id": "A26",
+    "title": "代客预约",
+    "role": "A",
+    "length": 18300,
+    "ok": true
+  },
+  {
+    "id": "A27",
+    "title": "创建代客订单",
+    "role": "A",
+    "length": 32654,
+    "ok": true
+  },
+  {
+    "id": "A28",
+    "title": "创建代客预约",
+    "role": "A",
+    "length": 32654,
+    "ok": true
+  },
+  {
+    "id": "A29",
+    "title": "会籍卡配置",
+    "role": "A",
+    "length": 13026,
+    "ok": true
+  },
+  {
+    "id": "A30",
+    "title": "会员档案",
+    "role": "A",
+    "length": 23686,
+    "ok": true
+  },
+  {
+    "id": "S11",
+    "title": "服务订单",
+    "role": "S",
+    "length": 35428,
+    "ok": true
+  },
+  {
+    "id": "S12",
+    "title": "工单详情",
+    "role": "S",
+    "length": 9794,
+    "ok": true
+  },
+  {
+    "id": "S13",
+    "title": "个人信息",
+    "role": "S",
+    "length": 10094,
+    "ok": true
+  },
+  {
+    "id": "S14",
+    "title": "核销成功",
+    "role": "S",
+    "length": 10030,
+    "ok": true
+  },
+  {
+    "id": "U31",
+    "title": "选择卡券",
+    "role": "U",
+    "length": 14072,
+    "ok": true
+  },
+  {
+    "id": "S15",
+    "title": "选择卡券",
+    "role": "S",
+    "length": 9791,
+    "ok": true
+  },
+  {
+    "id": "A31",
+    "title": "选择权益卡",
+    "role": "A",
+    "length": 7747,
+    "ok": true
+  },
+  {
+    "id": "U33",
+    "title": "商品详情",
+    "role": "U",
+    "length": 13779,
+    "ok": true
+  },
+  {
+    "id": "U34",
+    "title": "支付结果",
+    "role": "U",
+    "length": 13608,
+    "ok": true
+  },
+  {
+    "id": "A32",
+    "title": "服务页轮播装修",
+    "role": "A",
+    "length": 13860,
+    "ok": true
+  },
+  {
+    "id": "M11",
+    "title": "商品规格与详情维护",
+    "role": "M",
+    "length": 21545,
+    "ok": true
+  },
+  {
+    "id": "M12",
+    "title": "服务页轮播装修",
+    "role": "M",
+    "length": 15406,
+    "ok": true
+  },
+  {
+    "id": "A33",
+    "title": "营销卡券",
+    "role": "A",
+    "length": 15120,
+    "ok": true
+  },
+  {
+    "id": "A34",
+    "title": "营销卡券配置",
+    "role": "A",
+    "length": 14141,
+    "ok": true
+  },
+  {
+    "id": "A35",
+    "title": "商品会员价格",
+    "role": "A",
+    "length": 17513,
+    "ok": true
+  },
+  {
+    "id": "M13",
+    "title": "店铺优惠券",
+    "role": "M",
+    "length": 22546,
+    "ok": true
+  },
+  {
+    "id": "M14",
+    "title": "营销卡券配置",
+    "role": "M",
+    "length": 15429,
+    "ok": true
+  },
+  {
+    "id": "M15",
+    "title": "商品会员价格",
+    "role": "M",
+    "length": 23796,
+    "ok": true
+  },
+  {
+    "id": "M16",
+    "title": "代客下单",
+    "role": "M",
+    "length": 20043,
+    "ok": true
+  },
+  {
+    "id": "M17",
+    "title": "创建代客订单",
+    "role": "M",
+    "length": 34395,
+    "ok": true
+  },
+  {
+    "id": "M18",
+    "title": "选择营销卡券",
+    "role": "M",
+    "length": 9497,
+    "ok": true
+  },
+  {
+    "id": "U35",
+    "title": "意见反馈",
+    "role": "U",
+    "length": 14811,
+    "ok": true
+  },
+  {
+    "id": "U36",
+    "title": "我的关注",
+    "role": "U",
+    "length": 15990,
+    "ok": true
+  },
+  {
+    "id": "M19",
+    "title": "桌码与售卖菜单",
+    "role": "M",
+    "length": 11692,
+    "ok": true
+  },
+  {
+    "id": "M20",
+    "title": "售卖菜单配置",
+    "role": "M",
+    "length": 13736,
+    "ok": true
+  },
+  {
+    "id": "M21",
+    "title": "桌码配置",
+    "role": "M",
+    "length": 10329,
+    "ok": true
+  },
+  {
+    "id": "U37",
+    "title": "活动日历",
+    "role": "U",
+    "length": 26138,
+    "ok": true
+  },
+  {
+    "id": "U38",
+    "title": "公开邀请函",
+    "role": "U",
+    "length": 13599,
+    "ok": true
+  },
+  {
+    "id": "M22",
+    "title": "活动管理",
+    "role": "M",
+    "length": 18557,
+    "ok": true
+  },
+  {
+    "id": "M23",
+    "title": "活动编辑",
+    "role": "M",
+    "length": 18812,
+    "ok": true
+  },
+  {
+    "id": "U39",
+    "title": "会员登录",
+    "role": "U",
+    "length": 19309,
+    "ok": true
+  },
+  {
+    "id": "U40",
+    "title": "我的钱包",
+    "role": "U",
+    "length": 15931,
+    "ok": true
+  },
+  {
+    "id": "U41",
+    "title": "钱包流水",
+    "role": "U",
+    "length": 15886,
+    "ok": true
+  },
+  {
+    "id": "A36",
+    "title": "储值钱包管理",
+    "role": "A",
+    "length": 12103,
+    "ok": true
+  },
+  {
+    "id": "M24",
+    "title": "储值钱包管理",
+    "role": "M",
+    "length": 13450,
+    "ok": true
+  },
+  {
+    "id": "M26",
+    "title": "私教管理",
+    "role": "M",
+    "length": 13278,
+    "ok": true
+  },
+  {
+    "id": "M27",
+    "title": "私教资料编辑",
+    "role": "M",
+    "length": 13418,
+    "ok": true
+  },
+  {
+    "id": "M25",
+    "title": "标签管理",
+    "role": "M",
+    "length": 15113,
+    "ok": true
+  },
+  {
+    "id": "U42",
+    "title": "会所商城",
+    "role": "U",
+    "length": 13591,
+    "ok": true
+  },
+  {
+    "id": "M28",
+    "title": "会员管理",
+    "role": "M",
+    "length": 15040,
+    "ok": true
+  },
+  {
+    "id": "M29",
+    "title": "会员资料编辑",
+    "role": "M",
+    "length": 16143,
+    "ok": true
+  },
+  {
+    "id": "M30",
+    "title": "会员卡（平台分配）",
+    "role": "M",
+    "length": 10416,
+    "ok": true
+  },
+  {
+    "id": "A37",
+    "title": "店铺设置",
+    "role": "A",
+    "length": 8977,
+    "ok": true
+  },
+  {
+    "id": "M31",
+    "title": "店铺设置",
+    "role": "M",
+    "length": 9044,
+    "ok": true
+  },
+  {
+    "id": "U43",
+    "title": "领券中心",
+    "role": "U",
+    "length": 15522,
+    "ok": true
+  },
+  {
+    "id": "A38",
+    "title": "活动管理",
+    "role": "A",
+    "length": 17018,
+    "ok": true
+  },
+  {
+    "id": "A39",
+    "title": "活动编辑",
+    "role": "A",
+    "length": 17265,
+    "ok": true
+  },
+  {
+    "id": "U44",
+    "title": "选择时段与报名信息",
+    "role": "U",
+    "length": 14878,
+    "ok": true
+  },
+  {
+    "id": "U45",
+    "title": "确认活动报名",
+    "role": "U",
+    "length": 13784,
+    "ok": true
+  },
+  {
+    "id": "U46",
+    "title": "活动订单与凭证",
+    "role": "U",
+    "length": 13788,
+    "ok": true
+  },
+  {
+    "id": "U47",
+    "title": "我的活动",
+    "role": "U",
+    "length": 14728,
+    "ok": true
+  },
+  {
+    "id": "A40",
+    "title": "会员概览",
+    "role": "A",
+    "length": 24795,
+    "ok": true
+  },
+  {
+    "id": "M32",
+    "title": "会员概览",
+    "role": "M",
+    "length": 26149,
+    "ok": true
+  },
+  {
+    "id": "A41",
+    "title": "预约提醒",
+    "role": "A",
+    "length": 11115,
+    "ok": true
+  },
+  {
+    "id": "M33",
+    "title": "预约提醒",
+    "role": "M",
+    "length": 11010,
+    "ok": true
+  },
+  {
+    "id": "A42",
+    "title": "打印管理",
+    "role": "A",
+    "length": 8750,
+    "ok": true
+  },
+  {
+    "id": "M34",
+    "title": "打印管理",
+    "role": "M",
+    "length": 8645,
+    "ok": true
+  },
+  {
+    "id": "U48",
+    "title": "活动报名全流程",
+    "role": "U",
+    "length": 19274,
+    "ok": true
+  }
+]

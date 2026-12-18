@@ -1,0 +1,82 @@
+[
+  {
+    "id": "U01",
+    "brokenImages": [],
+    "documentWidth": 375,
+    "largeRadios": [],
+    "textLength": 944,
+    "title": "首页 · 宸CLUB交互原型",
+    "url": "#/U01",
+    "width": 375
+  },
+  {
+    "id": "U05",
+    "brokenImages": [],
+    "documentWidth": 375,
+    "largeRadios": [],
+    "textLength": 706,
+    "title": "服务列表 · 宸CLUB交互原型",
+    "url": "#/U05",
+    "width": 375
+  },
+  {
+    "id": "U07",
+    "brokenImages": [],
+    "documentWidth": 375,
+    "largeRadios": [],
+    "textLength": 332,
+    "title": "日期与时段 · 宸CLUB交互原型",
+    "url": "#/U07",
+    "width": 375
+  },
+  {
+    "id": "U20",
+    "brokenImages": [],
+    "documentWidth": 375,
+    "largeRadios": [],
+    "textLength": 666,
+    "title": "我的卡包 · 宸CLUB交互原型",
+    "url": "#/U20",
+    "width": 375
+  },
+  {
+    "id": "U48",
+    "brokenImages": [],
+    "documentWidth": 375,
+    "largeRadios": [],
+    "textLength": 365,
+    "title": "活动报名全流程 · 宸CLUB交互原型",
+    "url": "#/U48",
+    "width": 375
+  },
+  {
+    "id": "S01",
+    "brokenImages": [],
+    "documentWidth": 375,
+    "largeRadios": [],
+    "textLength": 352,
+    "title": "商家工作台 · 宸CLUB交互原型",
+    "url": "#/S01",
+    "width": 375
+  },
+  {
+    "id": "M05",
+    "brokenImages": [],
+    "documentWidth": 1425,
+    "largeRadios": [],
+    "textLength": 3342,
+    "title": "商品管理 · 宸CLUB交互原型",
+    "url": "#/M05",
+    "width": 1440
+  },
+  {
+    "id": "A03",
+    "brokenImages": [],
+    "documentWidth": 1425,
+    "largeRadios": [],
+    "textLength": 4537,
+    "title": "商品管理 · 宸CLUB交互原型",
+    "url": "#/A03",
+    "width": 1440
+  }
+]
