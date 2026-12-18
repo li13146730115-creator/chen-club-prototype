@@ -1,0 +1,84 @@
+[
+  {
+    "buttons": [
+      {
+        "height": 44,
+        "left": 21,
+        "name": "分享活动",
+        "right": 47,
+        "width": 26
+      },
+      {
+        "height": 22,
+        "left": 61,
+        "name": "我的活动",
+        "right": 109.5625,
+        "width": 49
+      },
+      {
+        "height": 46,
+        "left": 209,
+        "name": "选择场次，立即报名",
+        "right": 354,
+        "width": 145
+      }
+    ],
+    "documentWidth": 375,
+    "hash": "#/U28?id=MEMBER-ACT-bj-MXPW72BQ-1FFNK13",
+    "screen": [
+      {
+        "scrollWidth": 361,
+        "width": 361
+      }
+    ],
+    "tools": [
+      {
+        "direction": "row",
+        "height": 44,
+        "width": 89
+      }
+    ],
+    "viewport": 375
+  },
+  {
+    "buttons": [
+      {
+        "height": 44,
+        "left": 21,
+        "name": "分享活动",
+        "right": 47,
+        "width": 26
+      },
+      {
+        "height": 22,
+        "left": 61,
+        "name": "我的活动",
+        "right": 109.5625,
+        "width": 49
+      },
+      {
+        "height": 46,
+        "left": 154,
+        "name": "选择场次，立即报名",
+        "right": 299,
+        "width": 145
+      }
+    ],
+    "documentWidth": 320,
+    "hash": "#/U28?id=MEMBER-ACT-bj-MXSL074N-17B4ZA3&project=bj&share=1",
+    "screen": [
+      {
+        "scrollWidth": 306,
+        "width": 306
+      }
+    ],
+    "tools": [
+      {
+        "direction": "row",
+        "height": 44,
+        "width": 89
+      }
+    ],
+    "viewport": 320
+  }
+]
