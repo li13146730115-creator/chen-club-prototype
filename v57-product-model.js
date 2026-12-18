@@ -154,7 +154,7 @@ function calendarRows(project=A.S.project,published=true){
  return all(project).filter(p=>p.product_type==='activity'&&p.activity&&(!published||saleState(p).code==='on')&&(!A.route?.startsWith('U')||canView(p))).flatMap(p=>sessions(p).map(s=>({...p,calendarSessionId:s.id,activity:{...p.activity,start:s.start,end:s.end},v57Product:true,summary:p.intro||'',eventDate:s.start.slice(0,10),eventTime:s.start.slice(11),eventEnd:s.end.slice(11),address:p.activity.address})));
 }
 function activityStatus(p){const choices=p.calendarSessionId?[p.calendarSessionId]:sessions(p).map(s=>s.id),states=choices.map(id=>sessionStatus(p,id)),open=states.filter(s=>s.ok);if(open.length)return {ok:true,available:Math.min(remaining(p),open.reduce((n,s)=>n+s.available,0)),reason:'可报名'};return states[0]||{ok:false,reason:'暂无可报名时段'};}
-A.v57Products={all,plans,stamp,local,saleState,canView,assertSale,validateFields,sweep,toggle,remaining,ordered,redeem,calendarRows,activityStatus,sessions,session,sessionRemaining,sessionStatus};
+A.v57Products={activePlanIds,all,plans,stamp,local,saleState,canView,assertSale,validateFields,sweep,toggle,remaining,ordered,redeem,calendarRows,activityStatus,sessions,session,sessionRemaining,sessionStatus};
 document.addEventListener('club:before-render',()=>sweep());
 // 定时只推进本地原型状态；列表、详情、下单和付款入口仍实时校验。
 if(typeof window.setInterval==='function')window.setInterval(()=>{if(sweep())A.render();},30000);

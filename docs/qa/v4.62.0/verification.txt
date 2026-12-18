@@ -1,0 +1,17 @@
+2026-12-18 V4.62.0
+node --test tests/*.test.cjs
+1111 tests / 1111 pass / 0 fail
+
+node --test tests/v62-activity-scope-pricing-share.test.cjs
+17 tests / 17 pass / 0 fail
+
+node scripts/validate-page-rules.cjs
+version4.62.0 / 148pages / missing[] / invalid[]
+
+node --check v62-activity-policy.js
+node --check v62-activity-admin.js
+node --check v62-activity-sharing.js
+git diff --check
+全部退出码0，index本地依赖无缺项。
+
+浏览器：三范围与收费携带互斥；会员58元；分享游客登录门槛；非会员手机号登录返回88元，完成模拟支付1人；免费携带2人共3人0元报名成功，My活动显示两条报名。
