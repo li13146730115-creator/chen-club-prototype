@@ -1,0 +1,152 @@
+[
+  {
+    "id": "WEEK-ACT-bj-20261221-winter-tea",
+    "name": "冬日茶叙 · 邻里暖心局",
+    "date": "2026-12-22",
+    "sessions": [
+      {
+        "id": "session-1",
+        "start": "2026-12-22T10:00",
+        "end": "2026-12-22T11:30",
+        "capacity": 18
+      },
+      {
+        "id": "session-2",
+        "start": "2026-12-22T14:00",
+        "end": "2026-12-22T15:30",
+        "capacity": 18
+      }
+    ],
+    "audience": "all",
+    "feeEnabled": false,
+    "cardPrices": {
+      "V07-PLAN-bj-0": 0,
+      "V07-PLAN-bj-1": 0,
+      "V07-PLAN-bj-2": 0
+    },
+    "nonMemberPrice": 0,
+    "companions": 2,
+    "bookingEnd": "2026-12-22T09:30"
+  },
+  {
+    "id": "WEEK-ACT-bj-20261221-yoga-intro",
+    "name": "舒展晨光 · 瑜伽体验课",
+    "date": "2026-12-23",
+    "sessions": [
+      {
+        "id": "session-1",
+        "start": "2026-12-23T09:30",
+        "end": "2026-12-23T10:30",
+        "capacity": 12
+      }
+    ],
+    "audience": "nonmembers",
+    "feeEnabled": false,
+    "cardPrices": {
+      "V07-PLAN-bj-0": 0,
+      "V07-PLAN-bj-1": 0,
+      "V07-PLAN-bj-2": 0
+    },
+    "nonMemberPrice": 0,
+    "companions": 0,
+    "bookingEnd": "2026-12-23T09:00"
+  },
+  {
+    "id": "WEEK-ACT-bj-20261221-craft-workshop",
+    "name": "手作时光 · 冬日香氛工坊",
+    "date": "2026-12-24",
+    "sessions": [
+      {
+        "id": "session-1",
+        "start": "2026-12-24T14:00",
+        "end": "2026-12-24T15:30",
+        "capacity": 16
+      },
+      {
+        "id": "session-2",
+        "start": "2026-12-24T16:00",
+        "end": "2026-12-24T17:30",
+        "capacity": 16
+      }
+    ],
+    "audience": "all",
+    "feeEnabled": true,
+    "cardPrices": {
+      "V07-PLAN-bj-0": 58,
+      "V07-PLAN-bj-1": 68,
+      "V07-PLAN-bj-2": 68
+    },
+    "nonMemberPrice": 88,
+    "companions": 0,
+    "bookingEnd": "2026-12-24T13:30"
+  },
+  {
+    "id": "WEEK-ACT-bj-20261221-music-evening",
+    "name": "暖冬乐聚 · 午后音乐沙龙",
+    "date": "2026-12-25",
+    "sessions": [
+      {
+        "id": "session-1",
+        "start": "2026-12-25T15:00",
+        "end": "2026-12-25T16:30",
+        "capacity": 24
+      }
+    ],
+    "audience": "all",
+    "feeEnabled": false,
+    "cardPrices": {
+      "V07-PLAN-bj-0": 0,
+      "V07-PLAN-bj-1": 0,
+      "V07-PLAN-bj-2": 0
+    },
+    "nonMemberPrice": 0,
+    "companions": 1,
+    "bookingEnd": "2026-12-25T14:30"
+  },
+  {
+    "id": "WEEK-ACT-bj-20261221-weekend-reading",
+    "name": "周末共读 · 会员书友会",
+    "date": "2026-12-26",
+    "sessions": [
+      {
+        "id": "session-1",
+        "start": "2026-12-26T10:00",
+        "end": "2026-12-26T12:00",
+        "capacity": 20
+      }
+    ],
+    "audience": "members",
+    "feeEnabled": false,
+    "cardPrices": {
+      "V07-PLAN-bj-0": 0,
+      "V07-PLAN-bj-1": 0,
+      "V07-PLAN-bj-2": 0
+    },
+    "nonMemberPrice": 0,
+    "companions": 2,
+    "bookingEnd": "2026-12-26T09:30"
+  },
+  {
+    "id": "WEEK-ACT-bj-20261221-sunday-floral",
+    "name": "花间相聚 · 会员花艺雅集",
+    "date": "2026-12-27",
+    "sessions": [
+      {
+        "id": "session-1",
+        "start": "2026-12-27T14:00",
+        "end": "2026-12-27T16:00",
+        "capacity": 16
+      }
+    ],
+    "audience": "members",
+    "feeEnabled": true,
+    "cardPrices": {
+      "V07-PLAN-bj-0": 98,
+      "V07-PLAN-bj-1": 108,
+      "V07-PLAN-bj-2": 108
+    },
+    "nonMemberPrice": 0,
+    "companions": 0,
+    "bookingEnd": "2026-12-27T13:30"
+  }
+]
