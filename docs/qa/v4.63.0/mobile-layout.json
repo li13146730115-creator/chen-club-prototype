@@ -1,0 +1,32 @@
+{
+  "amounts": [
+    "¥78.00",
+    "¥78.00"
+  ],
+  "couponFields": [
+    {
+      "className": "v58-section v63-fees",
+      "clientWidth": 361,
+      "scrollWidth": 361,
+      "tag": "SECTION",
+      "width": 361
+    },
+    {
+      "className": "",
+      "clientWidth": 291,
+      "scrollWidth": 291,
+      "tag": "SELECT",
+      "width": 293
+    },
+    {
+      "className": "v58-dock",
+      "clientWidth": 361,
+      "scrollWidth": 361,
+      "tag": "FOOTER",
+      "width": 361
+    }
+  ],
+  "document": 375,
+  "route": "#/U44?id=MEMBER-ACT-bj-MY0WOT1W-20LEDJ0",
+  "viewport": 375
+}

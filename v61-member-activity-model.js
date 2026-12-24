@@ -29,8 +29,8 @@ const validate=P.validateFields;P.validateFields=(values={},previous={})=>{
 const toggle=P.toggle;P.toggle=(id,...args)=>{const p=N.raw(id);if(is(p)&&p.status==='草稿')throw Error('请在活动编辑页补全完整信息并立即发布');if(is(p)&&p.status!=='已上架'){if(!p.image||!text(p.detail?.replace(/<[^>]*>/g,''))||!text(p.activity.notice))throw Error('请先补全活动海报、详情和报名须知后发布');P.validateFields(p);}return toggle(id,...args);};
 const quote=M.quote;M.quote=d=>{
  const p=d.kind==='retail'&&d.lines?.length===1?N.raw(d.lines[0].item):null;if(!is(p))return quote(d);
- const revised=A.v62Activities?.is(p),offer=revised?A.v62Activities.offer(p,d):null;if(!revised)member(d);validatePeople(p,d.lines[0].qty);if(d.coupons?.length)throw Error('会员活动按本人适用价格收费，不叠加卡券');if(p.activity.feeEnabled)category(p.activity.splitCategory);
- const q=quote(d),l=q.lines[0],unit=revised?offer.amount:p.activity.feeEnabled?l.price:0;l.priceSource=offer?.source||'';l.price=unit;l.gross=unit;l.discount=0;l.companions=Number(l.qty)-1;l.memberCount=1;l.chargedQuantity=1;l.couponUses=[];Object.assign(q,{gross:unit,total:unit,discount:0,used:[]});return q;
+ const revised=A.v62Activities?.is(p),offer=revised?A.v62Activities.offer(p,d):null;if(!revised)member(d);validatePeople(p,d.lines[0].qty);if(d.coupons?.length&&!A.v63ActivityCoupons)throw Error('会员活动按本人适用价格收费，不叠加卡券');if(p.activity.feeEnabled)category(p.activity.splitCategory);
+ const q=quote({...d,coupons:[]}),l=q.lines[0],unit=revised?offer.amount:p.activity.feeEnabled?l.price:0;l.priceSource=offer?.source||'';l.price=unit;l.gross=unit;l.discount=0;l.companions=Number(l.qty)-1;l.memberCount=1;l.chargedQuantity=1;l.couponUses=[];Object.assign(q,{gross:unit,total:unit,discount:0,used:[]});return A.v63ActivityCoupons?A.v63ActivityCoupons.apply(q,d,p):q;
 };
 const submit=M.submit;M.submit=d=>{
  const p=d.kind==='retail'&&d.lines?.length===1?N.raw(d.lines[0].item):null;

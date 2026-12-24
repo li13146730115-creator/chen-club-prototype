@@ -15,7 +15,7 @@ function validate(values,previous,base){const e={...previous.activity,...values.
  e.maxPeople=1+e.maxCompanions;e.redemptionMinutes=0;e.memberScope='all';return base({...values,activity:e,visibility:'all',visibleCardIds:[]},previous);
 }
 function guardPeople(p,n){if(p.activity.feeEnabled&&Number(n)!==1)throw Error('收费活动仅限报名本人，不允许携带人员');}
-function payment(g){const p=N.raw(g.lines?.[0]?.item);if(!is(p))return false;const current=offer(p,{operator:true,accountPhone:g.activityAccountPhone});if(current.amount!==g.total||current.member!==g.activityIdentity?.member)throw Error('当前身份或活动价格已变化，请取消后重新报名');return true;}
+function payment(g){const p=N.raw(g.lines?.[0]?.item);if(!is(p))return false;const current=offer(p,{operator:true,accountPhone:g.activityAccountPhone});if(current.amount!==(g.gross??g.total)||current.member!==g.activityIdentity?.member)throw Error('当前身份或活动价格已变化，请取消后重新报名');return true;}
 const product=F.product;F.product=id=>{const p=product(id);if(is(p))authorize(p);return p;};
 A.v62Activities={is,needsLogin,identity,authorize,offer,validate,guardPeople,payment,cents,copy};
 })();
